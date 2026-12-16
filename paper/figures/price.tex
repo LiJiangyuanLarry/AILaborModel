@@ -1,0 +1,20 @@
+\documentclass[border=3pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.2cm},
+    panel,xmin=0.8,xmax=2,x dir=reverse,xtick={0.8,1.1,1.4,1.7,2},
+    xlabel={Effective AI price $q$ (decreasing)}]
+\nextgroupplot[title={(a) Employment index},ymin=54,ymax=104,ytick={60,70,80,90,100}]
+\addplot[threshold] coordinates {(1.288795,54)(1.288795,104)};
+\addplot[actual] table[x=x,y=jobs]{price.dat};
+\addplot[alternative] table[x=x,y=target]{price.dat};
+\legend{On impact,Frictionless}
+\nextgroupplot[title={(b) Weekly hours per worker},ymin=35,ymax=40,ytick={35,36,37,38,39,40}]
+\addplot[threshold] coordinates {(1.288795,35)(1.288795,40)};
+\addplot[alternative] table[x=x,y=retained]{price.dat};
+\addplot[actual] table[x=x,y=hours]{price.dat};
+\legend{Fixed headcount,On impact}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

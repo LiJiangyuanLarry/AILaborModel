@@ -1,0 +1,16 @@
+\documentclass[border=3pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.2cm},
+    panel,xmin=0,xmax=0.30,xtick={0,0.1,0.2,0.3},xlabel={Firing cost $F$}]
+\nextgroupplot[title={(a) Employment index},ymin=78,ymax=103,ytick={80,85,90,95,100}]
+\addplot[actual] table[x=x,y=jobs]{firing.dat};
+\nextgroupplot[title={(b) Weekly hours per worker},ymin=36,ymax=39,ytick={36,37,38,39},
+    legend pos=north east]
+\addplot[alternative] table[x=x,y=floor]{firing.dat};
+\addplot[actual] table[x=x,y=hours]{firing.dat};
+\legend{Firing boundary,On impact}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}
