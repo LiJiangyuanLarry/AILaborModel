@@ -1,0 +1,21 @@
+\documentclass[border=3pt]{standalone}
+\input{style}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=1.2cm},
+    panel,xmin=35.3,xmax=39.5,x dir=reverse,xtick={36,37,38,39},
+    xlabel={Weekly hours if all workers stay}]
+\nextgroupplot[title={(a) Employment retained (\%)},ymin=68,ymax=103,ytick={70,80,90,100}]
+\addplot[threshold] coordinates {(38,68)(38,103)};
+\addplot[actual] table[x=fixed,y=ai_jobs]{demand.dat};
+\addplot[alternative] table[x=fixed,y=demand_jobs]{demand.dat};
+\legend{Cheaper AI,Lower demand}
+\nextgroupplot[title={(b) Weekly hours per worker},ymin=37.6,ymax=39.5,
+    ytick={38,38.5,39,39.5},legend pos=north east]
+\addplot[threshold] coordinates {(38,37.6)(38,39.5)};
+\addplot[actual] table[x=fixed,y=ai_hours]{demand.dat};
+\addplot[alternative] table[x=fixed,y=demand_hours]{demand.dat};
+\legend{Cheaper AI,Lower demand}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

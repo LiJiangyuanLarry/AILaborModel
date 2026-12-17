@@ -1,0 +1,53 @@
+% Alternative introduction. See docs/design/ai-novelty-review.md for build instructions.
+% The matched-schedule result and staffing floor bounds are derived in the review notes.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=2.7cm,right=2.7cm,top=2.7cm,bottom=2.65cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,setspace,microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Leisure, Unemployment, and Artificial Intelligence -- Proposed Introduction}}
+\newcommand{\refchoice}[2]{#1}
+\setlength{\bibsep}{5pt}
+\setlength{\bibhang}{1.5em}
+\renewcommand{\bibfont}{\normalfont\normalsize\doublespacing\interlinepenalty=10000}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\begin{document}
+\begin{center}
+{\Large\bfseries Leisure, Unemployment, and Artificial Intelligence\par}
+\medskip
+{\small\itshape Proposed introduction\par}
+\end{center}
+\doublespacing
+
+\noindent A firm employs 100 people five days a week. With artificial intelligence (AI), it can now complete the same work in four days. It could give everyone Friday off. It could also dismiss 20 people and keep the other 80 on five-day schedules. Both plans save 100 days of human work each week. If everyone could work a little less, why would the firm pay to dismiss anyone?
+
+\citet{Keynes} saw scope for both technological unemployment and a much shorter working week. Some labor costs survive a day off. A firm that shortens the week may still pay an insurance premium for each employee, a cost that \citet{CM} link to longer hours among covered workers. But dismissals are costly too. When orders recover the firm may have to recruit and train replacements. AI changes how much that reserve of workers is worth.
+
+Suppose orders arrive in occasional surges. An extra hour of human work is especially expensive when employees are already working long weeks. Access to AI that can handle assignments independently is therefore particularly valuable on busy days. \citet{Liao} describe a health insurance platform that assigned sales calls to AI on weekends and holidays when trained staff were scarce. Our model asks what access to that capacity does to staffing decisions on a quiet day.
+
+To isolate this effect, consider two firms that would choose exactly the same shorter week if required to keep their entire workforce. One has permanently lost orders. The other can now buy AI services, and substitution outweighs the expansion of sales. At that common schedule and with identical labor costs, an additional employee would have the same effect on current operating profit at either firm. Yet the firm with AI can dismiss workers while the firm that lost orders keeps everyone. When both dismiss, the firm with AI keeps fewer workers and asks each of them to work longer. It also gives up more profit per unit of time by postponing dismissals, even after allowing for the savings from deferring severance payments.
+
+We derive these results in an extension of the dynamic labor demand model of \citet{BB}. Hiring and dismissal are costly, workers leave at an exogenous rate, and demand is uncertain. The firm combines human hours and AI services with a constant elasticity of substitution. It adjusts both inputs as orders change. It can also expand sales when costs fall. As in the robot model of \citet{KP}, the relative magnitudes of the elasticities of substitution and product demand determine whether substitution dominates expansion. We hold initial staffing and demand fixed and compare unexpected access to AI at different permanent prices. The separate comparison with a loss of orders changes the demand level at the firm without AI to match the schedule at the inherited headcount.
+
+Our main result concerns the shortest week the firm is willing to offer before cutting jobs. We allow any smooth, strictly convex schedule cost satisfying our regularity conditions. As AI becomes cheaper, that week gets longer. A permanent fall in demand alone leaves it unchanged. The reason is that the firm values an employee at the dismissal threshold partly for the work that employee could perform if demand recovers. We show that the movement in the staffing limit reflects a weighted average of the effects of cheaper AI across the states in which the firm keeps its staff. Every busier state gives AI a larger role than it has at the short schedule that triggers dismissals. The firm therefore cuts employment by more than would be needed to restore that schedule.
+
+This movement of the threshold changes who gains time. Suppose the firm starts at standard hours and it costs less to dismiss an employee than to carry an idle position until the employee leaves. With a modest innovation, everyone stays and works less. The workweek reaches its unique minimum at the price that just brings the firm to the dismissal threshold. Further price cuts reduce total human hours, yet the workers who remain work longer than they would after a smaller innovation in the dismissal region. In the model they still work less than before adoption. Their combined gain in time peaks exactly at the threshold.
+
+The distinction matters for measurement. In one illustration, a larger innovation raises the weekly hours saved per 100 initial employees from 243 to 714. The part received by continuing employees as shorter weeks falls from 186 to 157. Most of that decline comes from having fewer people to share the time. In this comparison the individual workweek rises by only four minutes. A fall in the combined gain alone would be weak evidence for the change in individual schedules.
+
+How much would the firm give up to preserve jobs? At the lower of the two prices the firm eliminates almost 14 positions per 100 on impact. Keeping at least 100 positions for a year, including replacing departures, costs about 0.97\% of the initial annual labor bill. Some of that cost would arise even without AI. Allowing the firm to expand in either case, we bound the additional cost attributable to access to AI at roughly 0.86\% to 0.87\% of that bill. These calculations allow the firm to choose hours, purchases, and sales throughout the commitment. Simply dividing the work left after dismissals among all initial employees would overstate the operating loss.
+
+Our argument concerns a specific use of AI. In \citet{BLR}, a human agent can accept or ignore a suggestion. Our mechanism requires a service that can carry out assignments on its own. The same mechanism could operate with other inputs that firms can buy on demand. \citet{JPXZ} associate exposure to AI with longer workdays and study incentives and monitoring. Here the prediction concerns a narrower group of firms. Among firms already cutting positions, a lower price reduces both jobs and total hours while lengthening the schedules of those who stay.
+
+The distinction between paying for an hour and maintaining a position is central to \citet{Oi} and \citet{Hamermesh}. \citet{CF} and \citet{Piccirilli} study the hours at which firms hire and fire. \citet{CFAgency} show how access to agency labor can widen the range of employment levels at which a firm leaves permanent staffing unchanged. We show how the price of a flexible substitute moves the hiring and dismissal schedules toward one another even as the proportional range of employment widens. A firm can therefore cut more jobs at adoption and subsequently hire and dismiss at lower average rates.
+
+Work sharing also depends on institutions. \citet{BW} study the incentives created by short-time compensation, \citet{GL} examine the effects of subsidizing retention during a recession, and \citet{Notice} estimate production losses from delaying layoffs. We value the employer's commitment to keep positions after a permanent change in technology. That private cost is only one input into a policy assessment. Shorter schedules leave room for leisure, but employees may want more paid hours. Dismissed workers face unemployment risk, but some find work immediately. Where \citet{WW} model the search for new jobs, we study the employer's decision that exposes workers to that risk.
+
+Sections 2 and 3 describe labor costs and the demand for human hours. Section 4 derives the dismissal threshold and the minimum workweek. Sections 5 and 6 value and quantify retention. Section 7 compares AI with a demand contraction and derives implications for subsequent hiring and firing. Section 8 concludes.
+\clearpage
+\bibliographystyle{finance}
+\bibliography{ai_labor}
+\end{document}

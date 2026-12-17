@@ -1,0 +1,24 @@
+\documentclass[border=4pt]{standalone}
+\input{style}
+\input{thresholds}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+    panel,width=15.5cm,height=7.7cm,
+    xmin=0.8,xmax=2,x dir=reverse,xtick={0.8,1,1.2,1.4,1.6,1.8,2},
+    ymin=0,ymax=34,ytick={0,5,...,30},
+    xlabel={Effective AI price $q$ (decreasing)},
+    ylabel={Share of initial weekly hours saved (\%)},
+    stack plots=y,area style,legend pos=north west,legend style={font=\small}]
+\addplot[draw=ink,fill=ink!80,line width=0.9pt]
+    table[x=x,y=shorter]{price.dat} \closedcycle;
+\addplot[draw=copper,fill=copper!45,line width=0.9pt]
+    table[x=x,y=lost]{price.dat} \closedcycle;
+\legend{Shorter weeks for retained workers,Fewer positions}
+\draw[black!80,densely dashed] (axis cs:\qFire,0) -- (axis cs:\qFire,22.5)
+    node[anchor=east,font=\small,align=right,fill=white]{Firing threshold\\$q_c=1.289$};
+\draw[black!80,densely dotted,thick] (axis cs:\qHalf,0) -- (axis cs:\qHalf,27.5)
+    node[anchor=west,font=\small,align=left,fill=white]{Equal contributions\\$q_{1/2}=1.177$};
+\end{axis}
+\end{tikzpicture}
+\end{document}
