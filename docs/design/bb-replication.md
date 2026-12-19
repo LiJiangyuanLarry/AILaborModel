@@ -2,7 +2,7 @@
 
 ## 复现范围
 
-Bentolila 与 Bertola（1990），[原文](../literature/bb.pdf)，第 383–390、395–397 页。运行以下命令，从表 1 参数重新计算表 2 和第 397 页报告的均值变化。
+Bentolila 与 Bertola（1990），[原文](../literature/Firing%20Costs%20and%20Labour%20Demand%20How%20Bad%20is%20Eurosclerosis/bb.pdf)，第 383–390、395–397 页。运行以下命令，从表 1 参数重新计算表 2 和第 397 页报告的均值变化。
 
 ~~~powershell
 uv run --locked python -c "from ai_labor.experiments.historical import replicate_bb; print(*replicate_bb(), sep='\n')"
