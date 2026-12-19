@@ -1,6 +1,6 @@
 # 第二轮模拟审稿意见｜Leisure, Unemployment, and Artificial Intelligence
 
-**审阅对象**　第二轮大修前的 40 页版本，页码按当时正文印刷页。另附[技术推导与数值核查](ai-novelty-checks.md)、[当时的英文引言候选稿](../../outputs/ai_introduction.tex)及[新增书目](../../outputs/ai_intro_additions.bib)。后续[主稿](../../paper/ai_labor.tex)已改用 38 小时对照，主要修改与估值更新见[第二轮大修说明](ai-second-revision.md)。
+**审阅对象**　第二轮大修前的 40 页版本，页码按当时正文印刷页。另附[技术推导与数值核查](ai-novelty-checks.md)、[当时的英文引言候选稿](../../paper/old_version/ai_introduction.tex)及[新增书目](../../paper/old_version/ai_intro_additions.bib)。后续[主稿](../../paper/ai_labor.tex)已改用 38 小时对照，主要修改与估值更新见[第二轮大修说明](ai-second-revision.md)。
 
 ## 一、给编辑的判断
 
@@ -126,7 +126,7 @@ $out = (New-Item -ItemType Directory -Force -Path .cache/introduction).FullName
 $paper = (Resolve-Path paper).Path
 $oldBib = $env:BIBINPUTS
 $oldBst = $env:BSTINPUTS
-Push-Location outputs
+Push-Location paper/old_version
 try {
     $env:BIBINPUTS = "$paper;"
     $env:BSTINPUTS = "$paper;"
