@@ -12,7 +12,7 @@ In his celebrated essay *Economic Possibilities for Our Grandchildren*, Keynes (
 
 [^risk]: Frank et al. (2019) review the debate over whether AI will cause widespread technological unemployment. In a 2021 survey covering 38 European countries, respondents tended to expect AI and automation to eliminate more jobs than they would create (Granulo, Raff, and Fuchs, 2026).
 
-[凯恩斯原文](https://www.economicsnetwork.ac.uk/archive/keynes_persuasion/Economic_Possibilities_for_our_Grandchildren.htm)同时提到缩短工时和技术性失业。由后者进入今天的讨论，正文用 [Amodei 的访谈](https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic)和 [Wang 和 Wong 的搜寻模型](https://doi.org/10.1016/j.jmoneco.2026.103905)分别呈现业界警告和学术解释。脚注用 [Frank 等（2019）](https://doi.org/10.1073/pnas.1900949116)概括技术性失业之争，用 [Granulo、Raff 和 Fuchs（2026）](https://doi.org/10.1073/pnas.2523508123)说明公众对岗位净减少的预期。失业保险记录的研究放在第 7 节，与地区就业和被解雇者的再就业相区分。
+[凯恩斯原文](https://www.economicsnetwork.ac.uk/archive/keynes_persuasion/Economic_Possibilities_for_our_Grandchildren.htm)同时提到缩短工时和技术性失业。由后者进入今天的讨论，正文用 [Amodei 的访谈](https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic)和 [Wang 和 Wong 的搜寻模型](https://doi.org/10.1016/j.jmoneco.2026.103905)分别呈现业界警告和学术解释。脚注用 [Frank 等（2019）](https://doi.org/10.1073/pnas.1900949116)概括技术性失业之争，用 [Granulo、Raff 和 Fuchs（2026）](https://doi.org/10.1073/pnas.2523508123)说明公众对岗位净减少的预期。失业保险记录的研究放在第 4.7 节，与地区就业和被解雇者的再就业相区分。
 
 ### 第 2 段　为什么不能让每个人都少工作一点
 
@@ -43,6 +43,18 @@ This threshold depends on the value of retaining one more employee. Shortening t
 
 引言优先保留两组数值。一组是全员条件周工时均为 38 小时的对照。另一组是基准价格下约 14% 的初始岗位削减与约 0.86%–0.87% 的一年保岗增量成本，后者以初始年度用工成本为分母。其余敏感性实验留在正文和附录。
 
+## 正文主线
+
+引言提出企业为何在全员可以缩时的情况下仍会裁员。正文按 **Model Setup → Model Solution → Quantitative Analysis** 展开，贯穿三节的是多保留一名员工的价值。
+
+| 主稿位置 | 这一节要回答的问题 | 结果如何进入下一步 |
+|---|---|---|
+| 第 2 节 Model Setup | 企业在订单不确定时能调整什么，调整要付出什么代价？ | 交代岗位成本、需求、生产技术和意外获得 AI 服务的时点，以给定初始人数和需求的企业价值最大化问题收束 |
+| 第 3 节 Model Solution | 什么情况下企业宁可裁员，也不再继续缩短全员工时？ | 从无摩擦目标、给定人数的投入选择推到岗位当期边际收益 $m$ 和动态边际价值 $D$。由招聘与解雇边界推出最低工时、工时分解和后续调整，再比较订单减少和 AI 采用，最后给保岗承诺定价 |
+| 第 4 节 Quantitative Analysis | 工时和人数各变多少，哪些变化能在数据中区分？ | 明确参数来源和示例性质。先固定初始需求看临界价格与工时分解，再用全员每周 38 小时的条件匹配两家企业，保岗估值时恢复相同需求过程。最后讨论成本和初始负荷的影响及识别所需的数据 |
+
+第 3 节保留解释机制所需的加权平均公式和分段用工规则。命题 3、推论 1 与命题 4 的证明分别见附录 A.4、A.5 和 A.7。数值结果与相应命题、图表的对应关系见[主稿阅读指引](ai-second-revision.md#先读哪几处)。
+
 ## 结构参考
 
-从 [Bolton, Chen, and Wang (2011)](https://nengwang-economics.com/research/papers/Bolton_Chen_Wang_JF_2011.pdf) 借鉴用核心边际价值解释联合决策的组织方式。从 [Bolton, Wang, and Yang (2019, JF)](https://nengwang-economics.com/publications/papers/Bolton_Wang_Yang_JF_2019.pdf) 借鉴由基准和摩擦引出状态变量与决策边界的顺序。从 [Bolton, Wang, and Yang (2019, JET)](https://nengwang-economics.com/publications/papers/Bolton_Wang_Yang_JET_2019.pdf) 借鉴按决策区域解释非单调结果的写法。每项发现紧接经济直觉。
+[Bolton, Wang, and Yang（2019，JF）](https://nengwang-economics.com/publications/papers/Bolton_Wang_Yang_JF_2019.pdf#page=8) 在第 I–III 节依次给出模型、无摩擦基准和存在承诺约束时的解，第 V 节展开定量分析。[同一作者组（2019，JET）](https://nengwang-economics.com/publications/papers/Bolton_Wang_Yang_JET_2019.pdf#page=6) 在第 2–4 节从模型和基准解推进到外部融资有成本时的决策，第 5 节先列参数再解释各区间的决策。本文将基准与有摩擦的解放在同一节，方便直接比较两种情形下企业如何分配工时。引言仍借鉴 [Bolton, Chen, and Wang（2011）](https://nengwang-economics.com/research/papers/Bolton_Chen_Wang_JF_2011.pdf) 用边际价值解释联合决策的写法。

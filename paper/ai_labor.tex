@@ -91,13 +91,13 @@ This result holds for a class of technologies with variable substitution elastic
 
 When displacement is stronger at longer hours, the price at which dismissals begin has a second meaning. It gives employees their shortest possible week across all the innovations we compare. At that price everyone still has a job. Further price reductions save more human hours in total, yet fewer employees share the shorter week and each gains less time. For a firm starting at standard hours, the combined reduction in continuing employees' schedules peaks at exactly the same price. We are comparing alternative innovations from a common starting point. The pattern need not describe a single firm over time.
 
-How does access to AI differ from a loss of orders? We compare two firms, one that gains access to AI and another that faces a fall in demand. We choose the decline in orders so that both firms would offer the same workweek if they kept their entire staff. That choice equalizes the marginal operating profit of a position today. Whenever the firm with AI dismisses workers, it retains fewer people, assigns each a longer week, and uses fewer human hours than the firm facing the loss of orders. Its initial cost of delaying dismissals is also higher. In our illustration, at a common conditional week of thirty-eight hours, the employer that lost orders keeps everyone. The employer with AI cuts employment by 1.18\% and schedules just under seven additional minutes per remaining employee.
+Consider two AI prices at which the firm cuts jobs. In our illustration, the firm saves 6.08\% of its initial human hours at the higher price and 17.84\% at the lower price. Yet the contribution of shorter schedules falls from 4.64 to 3.92 percentage points. Most of this decline reflects the drop in employment. The individual workweek lengthens by only four minutes.
 
-The difference in minutes is small enough to matter for how one would test the theory. In a comparison of two AI prices that both lead to dismissals, the reduction in human hours rises from 6.08\% to 17.84\% of the original total. The contribution of shorter schedules falls from 4.64 to 3.92 percentage points. Most of this decline reflects the decline in employment. The individual workweek lengthens by only four minutes.
+How does access to AI differ from a loss of orders? We compare two firms, one that gains access to AI and another that faces a fall in demand. We choose the decline in orders so that both firms would offer the same workweek if they kept their entire staff. That choice equalizes the marginal operating profit of a position today. Whenever the firm with AI dismisses workers, it retains fewer people, assigns each a longer week, and uses fewer human hours than the firm facing the loss of orders. Its initial cost of delaying dismissals is also higher. In our illustration, at a common conditional week of thirty-eight hours, the employer that lost orders keeps everyone. The employer with AI cuts employment by 1.18\% and schedules just under seven additional minutes per remaining employee.
 
 What would it cost the employer to preserve the jobs? To answer this question we need only assume that cheaper AI displaces labor at every workload. For any positive term, a fall in the AI price raises the cost of maintaining a staffing floor, even when the firm can expand. It also makes any extension of the promise more expensive. The workweek can keep falling, as in our counterexample, and the price of retaining jobs can still rise.
 
-At the lower of the two illustrative prices, the employer immediately eliminates almost 14\% of positions. A one-year commitment to maintain at least the original headcount, with freedom to expand, costs about 0.97\% of the initial annual labor bill. The commitment is costly even without AI. Subtracting that benchmark places the extra cost attributable to AI between 0.86\% and 0.87\% of the bill. These are bounds from an illustrative model. They allow the firm to change schedules, AI purchases, and sales throughout the year.
+At the lower of the two illustrative AI prices, the employer immediately eliminates almost 14\% of positions. A one-year commitment to maintain at least the original headcount, with freedom to expand, costs about 0.97\% of the initial annual labor bill. The commitment is costly even without AI. Subtracting that benchmark places the extra cost attributable to AI between 0.86\% and 0.87\% of the bill. These are bounds from an illustrative model. They allow the firm to change schedules, AI purchases, and sales throughout the year.
 
 \subsection{Related literature}
 
@@ -111,31 +111,19 @@ The time saved on a task need not translate into a shorter workweek. In a random
 
 \citet{BW} study how short-time compensation affects layoffs, and \citet{Notice} estimate production losses from delaying layoffs. We value an employer's commitment to maintain staffing after a permanent change in technology. We take pay schedules and departures as given. Shorter weeks leave room for leisure, although workers may want more paid hours. Dismissed employees face unemployment risk, although some find jobs immediately. \citet{KM} and \citet{WW} study how automation affects unemployment in labor markets with search frictions. We ask when an employer chooses to eliminate positions even though shorter schedules would preserve them.
 
-Sections~\ref{sec:model} and~\ref{sec:solution} describe labor costs and input demand. Section~\ref{sec:statics} derives the minimum workweek and compares AI with a demand contraction. Section~\ref{sec:retention} values retention. Section~\ref{sec:quant} measures the effects in the model, and Section~\ref{sec:evidence} discusses how to test them.
+Section~\ref{sec:model} sets up the firm's problem. Section~\ref{sec:solution} derives the hiring and dismissal thresholds, shows how they determine the shortest workweek, and values a commitment to preserve jobs. Section~\ref{sec:quant} quantifies these effects, compares AI adoption with a loss of orders, and discusses how to distinguish the two in the data. Section~\ref{sec:conclusion} concludes.
 
-\section{The Cost of Sharing Work}\label{sec:model}
+\section{Model Setup}\label{sec:model}
 
-\subsection{Where the hours go}
+A firm facing uncertain demand chooses how many workers to employ, how many hours each works, and how much AI service to buy. It can change schedules and AI purchases at no adjustment cost. Changing the number of employees is costly. A firm deciding whether to keep a worker through a slow week must therefore consider how it would meet a recovery in demand.
 
-Consider an innovation that reduces a firm's use of human labor. Let $N_0$ and $N_1$ denote the workforce immediately before and after the innovation. Let $h_i$ denote hours per worker in units of a standard week and let $\ell_i=\bar\ell h_i$ denote the weekly hours on the clock, where $\bar\ell$ is the length of a standard week. \citet{AP} find that hours vary more across job changes than within jobs. We treat the schedule as a feature of a position and assign identical schedules to identical employees. \citet[Figure~4]{KLT} distinguish changes in hours among continuing workers from hours gained or lost through worker flows in matched scheduling data. We apply this distinction to a single firm at the instant of adoption. When it retains or reduces its workforce, the reduction in weekly hours can be written as
-\begin{equation}\label{eq:accounting}
- \Delta = N_0\ell_0-N_1\ell_1
- = \underbrace{(N_0-N_1)\ell_0}_{\Delta_N}
-   +\underbrace{N_1(\ell_0-\ell_1)}_{\Delta_h}.
-\end{equation}
-The first term counts the hours formerly scheduled in positions that disappear. The second sums the change in schedules over employees who remain. This convention answers a question about people. How much less work does the firm ask of the employees it keeps? For $\Delta>0$ define the share attributable to fewer positions as
-\begin{equation}\label{eq:share}
- \omega_N=\Delta_N/\Delta .
-\end{equation}
-Both contributions are nonnegative when $N_1\le N_0$ and $\ell_1\le\ell_0$. A rise in $\ell_1$ above the initial schedule would make $\Delta_h$ negative. We establish below when a shortening of the week relative to its initial length coexists with a rise relative to the week at the dismissal threshold.
+\subsection{Working hours and the cost of a position}
 
-Equation~\eqref{eq:accounting} describes changes in the firm's use of human labor on impact. It places no restriction on the size of $\Delta$. In particular, a firm required to keep all employees may choose a different amount of human work. To understand the incentive to concentrate work in fewer positions, we first hold human hours fixed.
+The firm employs $N$ workers on a common schedule of $\ell$ hours per week. We measure labor in units of a standard week of $\bar\ell$ hours. Each employee supplies $h=\ell/\bar\ell$ units, for a total of $L=Nh$. \citet{AP} find that hours vary more across job changes than within jobs. We treat the schedule as a feature of the position. Employees are identical, and convex costs make equal schedules efficient.
 
-\subsection{The cost of a position}
+The firm pays $C(h)$ per employee per unit of time. We take the cost schedule as given. It may include benefits and equipment as well as wages. The distinction between recurring and one-time expenses matters. A health insurance premium can remain due each month for a covered employee even when the employer shortens the workweek. \citet{CM} find that higher health insurance costs were associated with longer hours among covered workers. We include a recurring payment in $C(0)$ only if eliminating the position would save it. Recruiting and initial training costs instead enter the hiring charge.
 
-An employee working a fraction $h$ of the standard week costs the firm $C(h)$ per unit of time. We take the cost schedule as given. It may include benefits and equipment as well as wages. The distinction between recurring and one-time expenses matters. A health insurance premium can remain due each month for a covered employee even when the employer shortens the workweek. \citet{CM} find that higher health insurance costs were associated with longer hours among covered workers. We include a recurring payment in $C(0)$ only if eliminating the position would save it. Recruiting and initial training costs instead enter the hiring charge.
-
-Why should an extra hour cost more on a longer schedule? \citet{HT} find that extending daily overtime premiums to men in California reduced daily overtime. \citet{Trejo} finds no discernible overtime response to changes in federal coverage after accounting for industry trends. We hold the pay schedule fixed to study the firm's response before wage renegotiation. A statutory overtime premium creates a kink, as in the model of \citet{CF}. We use a smooth approximation to rising marginal costs so that hours and the value of a position respond continuously to demand.
+\citet{HT} find that extending daily overtime premiums to men in California reduced daily overtime. \citet{Trejo} finds no discernible overtime response to changes in federal coverage after accounting for industry trends. We hold the pay schedule fixed to study the firm's response before wage renegotiation. A statutory overtime premium creates a kink, as in the model of \citet{CF}. We use a smooth approximation to rising marginal costs so that hours and the value of a position respond continuously to demand.
 
 \medskip
 \noindent\textbf{Assumption 1 (Cost of a position).}
@@ -145,23 +133,6 @@ The function $C$ is continuous on $[0,\infty)$ and twice continuously differenti
  \lim_{h\to\infty} C'(h)=\infty .
 \end{equation}
 The derivative restrictions apply to positive hours. The firm can employ people on any schedule, including overtime. The normalization fixes the units of time and cost at the schedule that minimizes cost per hour. Strict curvature at every positive schedule is a maintained restriction. It gives a unique choice of hours and makes substitution into AI strictly more attractive at busier states. Evidence on overtime alone does not identify curvature on a short week.
-
-Write $L=Nh$ for total human labor in standard weeks. With $L$ fixed, the change in total cost from adding one position and spreading the same work over the larger team is
-\begin{equation}\label{eq:fixed}
- \frac{\partial}{\partial N}\{NC(L/N)\}=C(h)-hC'(h).
-\end{equation}
-This expression vanishes at $h=1$ and decreases in $h$ at rate $hC''(h)$. At short hours an extra position increases cost even after the firm has spread the work over more employees. With long schedules the saving in overtime costs justifies an extra position. Equivalently, strict convexity and the tangent at one give $C(h)\ge h$, with equality only at one.
-
-For measurement we use the family
-\begin{equation}\label{eq:family}
- C_{c,p}(h)=(1-c)h+c\left(1-\frac1p+\frac{h^p}{p}\right),
- \qquad 0<c\le1,\quad p>1 .
-\end{equation}
-Here $k=c(1-1/p)$ and $C''(1)=c(p-1)$. The linear term accommodates a regular hourly wage. We can change the curvature at a given fixed cost by varying both parameters. The numerical benchmark sets $c=1$ and $p=2$. Under purely proportional pay ($c=0$) every allocation of a fixed volume of work costs the same. The strict results below exclude that limiting case.
-
-Two limiting cases clarify the importance of staffing decisions. At a fixed headcount all savings come through shorter schedules. With free hiring and firing the firm always assigns standard hours, so a firm starting at $h_0=1$ realizes any reduction entirely through fewer positions. In between, retaining an employee on a short schedule is costly today and may save the firm the expense of hiring tomorrow. Before valuing that option, we ask when AI reduces the firm's demand for human labor in the first place.
-
-\section{AI and the Demand for Human Hours}\label{sec:solution}
 
 \subsection{Product demand and technology}
 
@@ -174,13 +145,24 @@ where $W_t$ is a standard Brownian motion and $\nu>0$. The firm observes the cur
 
 AI can enter production in two different ways. In the customer support setting of \citet[pp.~900--901]{BLR}, workers can edit or ignore the assistant's suggestions. In the insurance experiment of \citet{Liao}, AI handles calls itself. This second use motivates an input that can perform work independently. A metered service has a natural unit price. For example, \citet{OpenAI} quotes separate rates per million input and output tokens. We hold the mix of services fixed and abstract from setup costs, volume discounts, and capacity limits.
 
-Convex costs make equal schedules across the $N$ employees efficient. The firm buys $K$ units of AI services at price $v$ per unit. One purchased unit provides $B$ units of effective service. Write $S=BK$ and $q=v/B$. Production is
+The firm buys $K$ units of AI services at price $v$ per unit. One purchased unit provides $B$ units of effective service. Write $S=BK$ and $q=v/B$. Production is
 \begin{equation}\label{eq:ces}
  Q=A\,G(L,S),\qquad
  G(L,S)=(L^\rho+S^\rho)^{1/\rho},\qquad
  \rho=1-1/\sigma,\quad \sigma>1 .
 \end{equation}
 We first use CES to separate the response of the input mix from the response of sales. \citet[Section~3.1, equation~(1)]{BC} use a CES aggregate of AI services and routine labor within automatable tasks. We focus on a production unit where either input can perform the work. The restriction $\sigma>1$ allows strictly positive output when either input is absent. Essential human tasks would limit the scope for substitution. The choice of units for effective services absorbs their relative weight in the aggregator. This normalization makes $q$ an effective price specific to the production process. Comparing levels of $q$ across technologies requires a common unit of effective service.
+
+Let $P(w,q)$ be the minimum cost of one unit of $G$ when a unit of human labor costs $w$ and a unit of effective AI service costs $q$. For the CES technology in \eqref{eq:ces},
+\begin{equation}\label{eq:P}
+ P(w,q)=(w^{1-\sigma}+q^{1-\sigma})^{1/(1-\sigma)} .
+\end{equation}
+
+The CES specification ties the response of labor demand to a single substitution elasticity. To isolate the role of substitution at different workloads, we also allow for a broader class of technologies described by their unit costs.
+
+\medskip
+\noindent\textbf{Assumption 2 (Technology).}
+The composite input has a positive, twice continuously differentiable, concave unit cost $P(w,q)$ on positive prices. It is homogeneous of degree one, with $P_w,P_q>0$. We normalize $P(w,\infty)=w$ and $P(\infty,q)=q$. The first limit and $P_w\to1$ hold locally uniformly in $w>0$.
 
 When $S=0$, the firm produces $AL$. A tool that raises output per hour in this benchmark increases $A$. Once both inputs are present, $A$ raises their joint productivity, whereas an increase in $B$ makes effective AI services cheaper. Our main experiment gives the firm unexpected access to a permanent price $q$ starting from zero AI use. After the shock the firm chooses $S$ continuously at that price. Comparing unanticipated permanent prices holds the inherited workforce fixed and isolates the response to the price level. Anticipated price changes could induce firms to stop replacing departures before adoption. Our experiment rules out that channel and keeps the dynamic problem one-dimensional after normalization.
 
@@ -192,13 +174,40 @@ Define the scale of the labor-only firm by
 \end{equation}
 We assume $r>\max(0,g)$, where $r$ is the discount rate, so the present value of frictionless operating profits is finite.
 
-\subsection{Frictionless employment}
+\subsection{Employment adjustment and the firm's objective}
 
-The unit cost of producing a unit of $G$ at an hourly labor price $w$ and effective AI price $q$ is
-\begin{equation}\label{eq:P}
- P(w,q)=(w^{1-\sigma}+q^{1-\sigma})^{1/(1-\sigma)} .
+Let $I_t$ and $J_t$ be cumulative hiring and firing. They are adapted nondecreasing processes. Employment evolves as
+\begin{equation}
+ \dd N_t=\dd I_t-\dd J_t-\delta N_t\dd t,\qquad \delta\geq 0 .
 \end{equation}
-In the frictionless benchmark, $h=1$ makes the cost per unit of human labor equal to one. We use a star for this benchmark. It is a useful measure of desired employment even when adjustment costs prevent the firm from attaining it.
+Following \citet[pp.~383--384]{BB}, we assign a cost $H$ to each hire and $F$ to each dismissal. Natural departures occur at the exogenous proportional rate $\delta$ and carry no dismissal charge. A per-worker charge captures the cost of training a replacement or making a severance payment. Proportionality permits partial adjustment without a fixed cost of opening a recruitment or layoff round. The deterministic outflow approximates independent quits in a large workforce. We take $H,F>0$ in the dynamic analysis and examine the frictionless case separately.
+
+Admissible policies keep employment nonnegative and have finite expected discounted costs. We treat employment as divisible. The firm discounts cash flows at the same rate across experiments. \citet{BDLL} find a substantial role for time-varying discount rates in aggregate hiring. Holding $r$ fixed makes the value of future cash flows comparable across AI prices.
+
+\citet[p.~388]{BB} compare the cost of dismissal with the discounted wage bill of an idle worker. In our setting hours can fall to zero, so only the recurring expense $k$ remains. We impose $(r+\delta)F<k$ for a finite firing boundary. A position kept idle until natural separation costs at most $k/(r+\delta)$ in present value. If the dismissal charge exceeds that bound, the firm can save money by waiting for attrition.
+
+Let $N_0$ denote the workforce the firm inherits when it learns the AI price. The firm observes demand and can adjust employment immediately. Given the initial scale $X$ and workforce $N_0$, it chooses hours, AI services, hiring, and dismissals to maximize the present value of profits,
+\begin{equation}\label{eq:obj}
+ V(X,N_0;q)=\sup_{h,S,I,J}
+ \E_0\int_0^\infty e^{-rt}
+ \left\{\left[Z_t^{1-\mu}Q_t^\mu-N_tC(h_t)-qS_t\right]\dd t
+                 -H\dd I_t-F\dd J_t\right\}.
+\end{equation}
+An initial hire or dismissal enters the integral at date zero. In the labor-only benchmark, denoted by $q=\infty$, the firm sets $S=0$ and incurs no AI expense.
+
+\section{Model Solution}\label{sec:solution}
+
+Starting from a standard week, a firm that can adjust employment freely saves human hours entirely by cutting jobs. A firm that faces adjustment costs can also shorten schedules. A position that costs more than it contributes today may still be worth keeping if the firm would have to hire a replacement when orders recover.
+
+\subsection{The frictionless benchmark}
+
+Set $H=F=0$. For a given amount of human labor $L$, the firm chooses how many workers share the work. The change in total cost from adding one position is
+\begin{equation}\label{eq:fixed}
+ \frac{\partial}{\partial N}\{NC(L/N)\}=C(h)-hC'(h).
+\end{equation}
+This expression vanishes at $h=1$ and decreases in $h$ at rate $hC''(h)$. At short hours an extra position increases cost even after the firm has spread the work over more employees. With long schedules the saving in overtime costs justifies an extra position. Equivalently, strict convexity and the tangent at one give $C(h)\ge h$, with equality only at one.
+
+Thus the firm sets $h=1$ at every demand state and pays one per unit of human labor. Under CES, the price of the composite input is $P(1,q)$ in \eqref{eq:P}. We use a star to denote the frictionless allocation.
 
 \begin{proposition}\label{prop:target}
 At a fixed demand state, frictionless employment and its elasticity with respect to AI efficiency are
@@ -222,9 +231,9 @@ An improvement in AI expands the scale of production by $\eps\ssai$ percent per 
 \end{equation}
 With both channels present, a high substitution elasticity alone does not ensure a reduction in employment.
 
-\subsection{Choices at a given headcount}
+\subsection{Hours and AI purchases at a given headcount}
 
-Consider the firm immediately after an innovation, before it changes employment. Write $y=\log(X/N)$ and $u=\log h$. For any given workforce, the first-order conditions for hours and AI purchases are $R_L=C'(h)$ and $R_S=q$. The marginal cost of another human hour now plays the role of $w$ in the unit cost formula. Set $w=C'(e^u)$ and define
+With costly hiring and dismissal, the inherited workforce can differ from the frictionless target. For any given $N>0$, define log workload per employee as $y=\log(X/N)$ and log hours as $u=\log h$. A higher $y$ means that demand is stronger relative to the staff available to meet it. At a given headcount, the first-order conditions for hours and AI purchases are $R_L=C'(h)$ and $R_S=q$. The marginal cost of another human hour now plays the role of $w$ in the unit cost formula. Set $w=C'(e^u)$ and define
 \begin{align}
  y &= \Phi(u,q)
      \equiv u+\sigma\log w+(\eps-\sigma)\log P(w,q),\label{eq:Phi}\\
@@ -243,31 +252,11 @@ Let $\pi(X,N;q)$ denote maximized operating profit after choosing hours and AI. 
 \begin{equation}\label{eq:m}
  m(y,q)\equiv\pi_N=hC'(h)-C(h),\qquad m_y=h^2 C''(h)u_y>0 .
 \end{equation}
-The range of $m$ is $(-k,\infty)$. At zero hours $hC'(h)$ tends to zero. For $h\ge1$, $hC'(h)-C(h)=\int_1^h tC''(t)\,\dd t\ge C'(h)-1$. Thus the current gain from an additional position is negative on short schedules and positive on long ones. Whether a negative current return justifies dismissal depends on the value of that position in future states.
+The current return to a position is the negative of the cost derivative in \eqref{eq:fixed}. Its range is $(-k,\infty)$. At zero hours $hC'(h)$ tends to zero. For $h\ge1$, $hC'(h)-C(h)=\int_1^h tC''(t)\,\dd t\ge C'(h)-1$. Thus the current gain from an additional position is negative on short schedules and positive on long ones. Whether a negative current return justifies dismissal depends on the value of that position in future states.
 
-\section{Shorter Workweeks or Fewer Jobs?}\label{sec:statics}
+\subsection{Hiring and dismissal boundaries}\label{sec:statics}
 
-\subsection{Dynamic labor demand}
-
-Let $I_t$ and $J_t$ be cumulative hiring and firing. They are adapted nondecreasing processes. Employment evolves as
-\begin{equation}
- \dd N_t=\dd I_t-\dd J_t-\delta N_t\dd t,\qquad \delta\geq 0 .
-\end{equation}
-Following \citet[pp.~383--384]{BB}, we assign a cost $H$ to each hire and $F$ to each dismissal. Natural departures occur at the exogenous proportional rate $\delta$ and carry no dismissal charge. A per-worker charge captures the cost of training a replacement or making a severance payment. Proportionality permits partial adjustment without a fixed cost of opening a recruitment or layoff round. The deterministic outflow approximates independent quits in a large workforce. We take $H,F>0$ in the dynamic analysis and examine the frictionless case separately. The firm maximizes
-\begin{equation}\label{eq:obj}
- \E_0\int_0^\infty e^{-rt}
- \left\{\left[Z_t^{1-\mu}Q_t^\mu-N_tC(h_t)-qS_t\right]\dd t
-                 -H\dd I_t-F\dd J_t\right\}.
-\end{equation}
-We hold the discount rate fixed across experiments. \citet{BDLL} find a substantial role for time-varying discount rates in aggregate hiring. Fixing $r$ here keeps the valuation of future cash flows comparable across AI prices.
-
-Admissible policies keep employment nonnegative and have finite expected discounted costs. We treat employment as divisible. All schedules, including overtime, are available at the costs in \eqref{eq:cost}.
-
-\citet[p.~388]{BB} compare the cost of dismissal with the discounted wage bill of an idle worker. In our setting hours can fall to zero, so only the recurring expense $k$ remains. We impose $(r+\delta)F<k$ for a finite firing boundary. A position kept idle until natural separation costs at most $k/(r+\delta)$ in present value. If the dismissal charge exceeds that bound, the firm can save money by waiting for attrition.
-
-\subsection{Employment boundaries}
-
-Let $V(X,N;q)$ be the value in \eqref{eq:obj}. The revenue and cost functions imply homogeneity of degree one in $(X,N)$ after optimizing $h$ and $S$. The ratio $X/N$ therefore determines the marginal value $D(y,q)=V_N(X,N;q)$. Because the firm may hire or dismiss immediately, $-F\le D\le H$. In the interior of this interval the firm waits. Its marginal value satisfies
+The firm's hiring and dismissal decisions depend on the marginal value of a position, $D=V_N$, where $V$ solves \eqref{eq:obj}. Homogeneity of degree one in $(X,N)$ implies that $D$ depends on scale and employment only through $y$. Because the firm may hire or dismiss immediately, $-F\le D(y,q)\le H$. In the interior of this interval the firm waits. Its marginal value satisfies
 \begin{equation}\label{eq:ode}
  \mathcal{L}D+m=0,\qquad
  \mathcal{L}=\tfrac12\nu^2\partial_{yy}+b\partial_y-\lambda,\quad
@@ -286,29 +275,25 @@ Let $\alpha_+>0>\alpha_-$ solve $\nu^2\alpha^2/2+b\alpha-\lambda=0$. The two thr
  \alpha\int_{y_F}^{y_H}e^{-\alpha y}m(y,q)\,\dd y+
  \lambda\big(F e^{-\alpha y_F}+H e^{-\alpha y_H}\big)=0 .
 \end{equation}
-At a change of regime, write $N_-=N_0$ for the inherited workforce. The optimal workforce $N^+=N_1$ is
+Write $N_-=N_0$ for the inherited workforce and $N^+=N_1$ for employment immediately after the initial adjustment. The firm's policy is
 \begin{equation}\label{eq:projection}
  N^+=\min\{Xe^{-y_F},\max\{N_-,Xe^{-y_H}\}\}.
 \end{equation}
 The thresholds are continuously differentiable in $\log q$ for finite prices and converge to the labor-only boundaries as $q\to\infty$.
 \end{proposition}
 
-The two intervention values and the policy of reflecting the state between two boundaries follow the logic of \citet[pp.~384--388]{BB}. At fixed $q$ the marginal equation is closely related to the discounted two-sided control problem of \citet[Section~6]{DY}. Here $m(y,q)$ incorporates optimal hours and AI purchases. Appendix~\ref{app:control} proves existence, uniqueness and optimality for this marginal profit function. A low $y$ means many workers relative to demand. The firm dismisses if the inherited $y_-$ is strictly below $y_F$ and hires if it is strictly above $y_H$. At equality there is no initial jump. Within the band the firm adjusts hours and AI purchases while the workforce declines through natural departures. Write $h_j=\exp u(y_j,q)$ for the schedule at endpoint $j$. At the two endpoints,
+The two intervention values and the policy of reflecting the state between two boundaries follow the logic of \citet[pp.~384--388]{BB}. At fixed $q$ the marginal equation is closely related to the discounted two-sided control problem of \citet[Section~6]{DY}. Here $m(y,q)$ incorporates optimal hours and AI purchases. Appendix~\ref{app:control} proves existence, uniqueness and optimality for this marginal profit function. A low $y$ means many workers relative to demand. The firm dismisses if the inherited workload $y_-=\log(X/N_0)$ is strictly below $y_F$ and hires if it is strictly above $y_H$. At equality there is no initial jump. Within the band the firm adjusts hours and AI purchases while the workforce declines through natural departures. Write $h_j=\exp u(y_j,q)$ for the schedule at endpoint $j$. At the two endpoints,
 \begin{equation}\label{eq:strict}
  m(y_F,q)<-\lambda F<0<\lambda H<m(y_H,q),
  \qquad h_F<1<h_H .
 \end{equation}
 The firm tolerates a negative current return on an extra position before paying to eliminate it. In particular, $y=0$ is strictly inside the no-AI band.
 
-\subsection{When does cheaper AI lengthen the workweek?}\label{sec:general}
+\subsection{The minimum workweek}\label{sec:general}
 
-At a fixed workforce cheaper AI can save human hours. At a smaller workforce the firm may want longer schedules. To see which effect dominates, we allow the elasticity of substitution to vary with the relative cost of inputs.
+Suppose substitution dominates the expansion of sales. Cheaper AI shortens schedules at the inherited workforce, but any cut in jobs raises the workload of those who stay. Which effect dominates depends on how much labor AI displaces when demand is high relative to when it is low.
 
-\medskip
-\noindent\textbf{Assumption 2 (Technology).}
-The composite input has a positive, twice continuously differentiable, concave unit cost $P(w,q)$ on positive prices. It is homogeneous of degree one, with $P_w,P_q>0$. We normalize $P(w,\infty)=w$ and $P(\infty,q)=q$. The first limit and $P_w\to1$ hold locally uniformly in $w>0$. Demand, costs of employment and the adjustment problem are unchanged.
-
-Let $x=w/q$ and define the AI share at marginal prices, the local elasticity of substitution, and the net response of human labor by
+To compare workloads, consider the general technology in Assumption 2. Let $x=w/q$ and define the AI share at marginal prices, the local elasticity of substitution, and the net response of human labor by
 \begin{equation}\label{eq:netshift}
  s=\frac{qP_q}{P},\qquad
  \sigma_{\rm loc}=\frac{\dd\log(P_q/P_w)}{\dd\log x}
@@ -325,6 +310,12 @@ Conditional labor demand is $L=XP^{-\eps}P_w$. Substituting $w=C'(e^u)$ and diff
 \end{equation}
 Since $\eps+a=\eps(1-s)+\sigma_{\rm loc}s>0$, the inverse exists globally. The envelope formula \eqref{eq:m} and Proposition~\ref{prop:band} continue to hold (Appendix~\ref{app:control}). With slight abuse of notation write $a(y,q)=a(C'(h(y,q))/q)$ and $a_j=a(y_j,q)$. Because marginal labor cost increases in hours, a rising $a(x)$ is also increasing in workload at any fixed price.
 
+The inverse of \eqref{eq:dualPhi} and the envelope in \eqref{eq:m} imply
+\begin{equation}\label{eq:shift}
+ u_\tau=a u_y,\qquad m_\tau=a m_y .
+\end{equation}
+At a fixed workforce, a small fall in the AI price therefore has the same effect on hours and the current return to a position as a fall in workload scaled by $a$. Under CES, $a=(\sigma-\eps)x^{\sigma-1}/(1+x^{\sigma-1})$. When $\sigma>\eps$, this displacement elasticity increases with workload.
+
 \begin{proposition}[The minimum workweek]\label{prop:reversal}
 Under Assumptions 1 and 2, suppose $a(x)>0$ is strictly increasing for $x>0$. This holds for CES when $\sigma>\eps$. At every finite price, the responses $\xi_j=-\dd y_j/\dd\log q$ satisfy
 \begin{equation}\label{eq:bounds}
@@ -333,51 +324,26 @@ Under Assumptions 1 and 2, suppose $a(x)>0$ is strictly increasing for $x>0$. Th
 As $q$ falls, the log employment range $y_H-y_F$ widens while $h_F$ rises and $h_H$ falls. Fix $y_-=\log(X/N_0)$ strictly inside the no-AI band. There is a unique $q_c>0$ with $y_F(q_c)=y_-$. As the price falls to $q_c$ the firm retains everyone and shortens the week. Below $q_c$ further price cuts reduce employment and lengthen the week. The workweek is uniquely minimized at $q_c$.
 \end{proposition}
 
-The three comparisons in \eqref{eq:bounds} have distinct implications. At the dismissal boundary the firm cuts more jobs than necessary to keep the previous dismissal schedule unchanged. The hiring boundary moves even farther in log employment, widening the interval in proportional terms. Yet there the direct reduction in the demand for hours is larger still, so the firm begins hiring at a shorter week. A parallel movement in the two employment limits would miss these differences.
-
-\begin{proof}
-For CES, $a=(\sigma-\eps)x^{\sigma-1}/(1+x^{\sigma-1})$ has the required properties. More generally, the inverse of \eqref{eq:dualPhi} and the envelope in \eqref{eq:m} imply
-\begin{equation}\label{eq:shift}
- u_\tau=a u_y,\qquad m_\tau=a m_y .
-\end{equation}
-Thus the price change acts like a shift in workload, with the size of the shift depending on the state.
-
-Write $f=y_F$, $t=y_H$, $\xi_j=-\dd y_j/\dd\tau$ and let
-$A_F=-m(f,q)-\lambda F$, $A_H=m(t,q)-\lambda H$. Both are positive by \eqref{eq:strict}. For either $w_\pm(y)=e^{-\alpha_\pm y}$, integration by parts in \eqref{eq:moment} gives the first equality below. Differentiating the original moment with respect to $\tau$ and using \eqref{eq:shift} gives the second.
-\begin{align}
- A_F w(f)+A_H w(t)&=\int_f^t w(y)m_y(y,q)\,\dd y,\label{eq:weighted}\\
- A_F w(f)\xi_F+A_H w(t)\xi_H&=\int_f^t w(y)a(y)m_y(y,q)\,\dd y.\notag
-\end{align}
-These identities also hold for linear combinations of the two weights. Let $R_w=w_+/w_-$, a strictly decreasing function. Set
-\[
- K_F(y)=w_-(y)[R_w(y)-R_w(t)],\qquad
- K_H(y)=w_-(y)[R_w(f)-R_w(y)] .
-\]
-Each weight is positive inside the band and zero at the opposite endpoint. Substitution in \eqref{eq:weighted} gives
+The firm bases its dismissal decision on the value of a worker across future demand states. Write $f=y_F$ and $t=y_H$. Differentiating the two conditions in \eqref{eq:moment} gives a weighted average of displacement for each boundary,
 \begin{equation}\label{eq:average}
  \xi_j=\frac{\int_f^t K_j(y)a(y)m_y(y,q)\,\dd y}
               {\int_f^t K_j(y)m_y(y,q)\,\dd y},\qquad j\in\{F,H\}.
 \end{equation}
-The outer inequalities in \eqref{eq:bounds} follow from strict monotonicity of $a$. For the middle one, under the probability density proportional to $K_F m_y$, the strictly increasing functions $a$ and $K_H/K_F$ have strictly positive covariance. The ratio is integrable under this density because the factor $K_F$ cancels. Reweighting by the ratio therefore raises the mean of $a$.
+The weights $K_j m_y$ are positive inside the band. The hiring boundary puts relatively more weight on high workloads. Appendix~\ref{app:reversal} derives the weights and proves Proposition~\ref{prop:reversal}.
 
-Both workload thresholds rise as the price falls, with the larger response at hiring. The total derivative at an endpoint is
-\[
- \frac{\dd\log h_j}{\dd\tau}=u_y(y_j,q)[a(y_j)-\xi_j].
-\]
-It is negative at firing and positive at hiring. These signs hold at every finite price by Proposition~\ref{prop:band}.
+At the dismissal boundary, employees work short weeks and another hour of their time is cheap. Retaining an employee gives the firm capacity when orders recover, precisely when AI displaces more work. The average $\xi_F$ therefore exceeds $a_F$, the response needed to keep the old dismissal schedule unchanged. The firm cuts enough jobs to lengthen the week. At the hiring boundary, displacement is strongest, so even the larger response $\xi_H$ falls short of $a_H$. The firm begins hiring at a shorter week.
 
-For the global claim, fix $q_0>0$ and put $\bar h=h_F(q_0)$, $\bar w=C'(\bar h)$. For $q\le q_0$ the endpoint schedule is at least $\bar h$. Integrating \eqref{eq:dualPhi} at this fixed schedule gives
-\[
- y_F(q)\ \ge\ \Phi(\log\bar h,q)
- \ \ge\ \Phi(\log\bar h,q_0)+a(\bar w/q_0)\log(q_0/q)
- \ \longrightarrow\ +\infty .
-\]
-The no-AI limit of $y_F$ lies below $y_-$. Continuity and strict monotonicity imply a unique crossing. The hiring threshold stays above $y_-$. Projection and \eqref{eq:shift} give the two branches, which meet continuously.
-\end{proof}
+For a firm initially inside the no-AI band, \eqref{eq:projection} gives the fraction of jobs retained and the workweek at adoption,
+\begin{equation}\label{eq:impact}
+ \left(\frac{N_1}{N_0},h_1\right)
+ =\begin{cases}
+   \big(1,\exp u(y_-,q)\big), & q\ge q_c,\\
+   \big(\exp[y_- - y_F(q)],h_F(q)\big), & q<q_c .
+ \end{cases}
+\end{equation}
+The two schedules coincide at $q_c$. Above that price the inherited workforce determines workload. Below it the firm cuts employment until workload reaches $y_F(q)$.
 
-The weights in \eqref{eq:average} explain why orders that have yet to arrive matter for today's dismissal decision. At $f$ the schedule is short and additional human hours are cheap. Retaining a worker provides capacity at higher workloads, where AI displaces more labor. The firm values the position across this entire interval. This raises $\xi_F$ above $a_F$, the response that would leave the dismissal schedule unchanged.
-
-\paragraph{How much variation is necessary?}
+\paragraph{A local condition for the reversal.}
 The weighted formula requires no monotonicity of $a$. The exact local condition is
 \begin{equation}\label{eq:local}
  \frac{\dd\log h_F}{\dd\log q}<0
@@ -394,27 +360,25 @@ Take $\eps=2$ and
 \end{equation}
 Here the AI share $1-z$ rises with workload and $\sigma_{\rm loc}=3+2z$ always exceeds product demand elasticity. Yet $a=1+z-2z^2$ decreases with workload when $z<1/4$. In that region a larger AI share is more than offset by a smaller elasticity gap. If the whole band lies there, the inequality in \eqref{eq:local} reverses. Appendix~\ref{app:counter} verifies the technology and gives parameters for which the week shortens throughout the firing region. Dismissals still begin at a unique price, but the workweek has no minimum there.
 
-\subsection{How much time do retained workers gain?}
+\subsection{The allocation of hours saved}\label{sec:allocation}
 
-Even a small rise in hours per retained worker can accompany a large change in how the firm saves time. We show how Proposition~\ref{prop:reversal} determines both components of \eqref{eq:accounting}.
+A longer workweek at the dismissal boundary can still be shorter than the week employees worked before adoption. To measure the time gained by those who stay, let $\ell_i=\bar\ell h_i$ be weekly hours per employee immediately before ($i=0$) and after ($i=1$) adoption. \citet[Figure~4]{KLT} distinguish schedule changes among continuing workers from the hours gained or lost through worker flows. When our firm retains or reduces its workforce, its reduction in weekly human hours is
+\begin{equation}\label{eq:accounting}
+ \Delta = N_0\ell_0-N_1\ell_1
+ = \underbrace{(N_0-N_1)\ell_0}_{\Delta_N}
+   +\underbrace{N_1(\ell_0-\ell_1)}_{\Delta_h}.
+\end{equation}
+The first term counts the former hours of employees who lose their jobs. The second adds up the reduction in the schedules of those who stay. For $\Delta>0$, the share of hours saved through job cuts is
+\begin{equation}\label{eq:share}
+ \omega_N=\Delta_N/\Delta .
+\end{equation}
+This share can exceed one if retained employees work longer than before adoption. Starting from a standard week rules out this possibility under Proposition~\ref{prop:reversal}.
 
 \begin{corollary}[The allocation of hours saved]\label{cor:allocation}
 Under the conditions of Proposition~\ref{prop:reversal}, let $X=N_0$, so $h_0=1$. For finite prices above $q_c$, cheaper AI increases $\Delta_h=\Delta$ and $\omega_N=0$. Below $q_c$, cheaper AI strictly increases $\Delta$ and $\Delta_N$ and strictly decreases $\Delta_h$. Thus $\Delta_h$ is uniquely maximized at $q_c$. There is a unique $q_{1/2}\in(0,q_c)$ below which fewer positions account for more than half of the hours saved.
 \end{corollary}
 
-\begin{proof}
-For a fixed workforce, \eqref{eq:shift} implies that a lower $q$ reduces $h_1$. Starting from $X=N_0$, the workweek is shorter than standard at every finite price in the inaction region. Equation~\eqref{eq:accounting} gives the first claim.
-
-In the firing region $N_1=Xe^{-y_F}$ and $h_1=\exp u(y_F,q)$. Write $\tau=\log q$ and $\xi_F=-\dd y_F/\dd\tau$. By \eqref{eq:bounds}, $\xi_F>a(y_F)>0$. The response of total hours is
-\begin{equation}\label{eq:net-hours}
- \frac{\dd\log(N_1 h_1)}{\dd\tau}
- =\xi_F+u_y\big[a(y_F)-\xi_F\big]
- =(1-u_y)\xi_F+u_y a(y_F)>0,
-\end{equation}
-where $u_y=1/\Phi_u\in(0,1)$ at the firing boundary. Thus a lower price reduces total hours even though each remaining worker works longer.
-
-Since $h_F<1$ by \eqref{eq:strict}, $N_1$ and the positive difference $\ell_0-\ell_1$ both fall as $q$ falls in the firing region. Their product $\Delta_h$ decreases, while $\Delta_N$ increases. The two branches agree at the crossing, where $N_1=N_0$. Hence $\Delta_h$ is maximized there. As $q\downarrow0$, $N_1=Xe^{-y_F}\to0$. The share $\omega_N$ therefore rises continuously and strictly from zero at $q_c$ to a limit of one, proving the last claim.
-\end{proof}
+At $q_c$ everyone still works for the firm. Below $q_c$ both the number of employees sharing the shorter week and the time each gains decline. Total human hours nevertheless fall because the workforce shrinks proportionately more than individual hours rise. Appendix~\ref{app:allocation} proves these claims.
 
 The location of the peak survives alternative accounting conventions. Value a lost position at $\theta\ell_0+(1-\theta)\ell_1$ for $0\le\theta\le1$. The remaining component is
 \[
@@ -422,9 +386,39 @@ The location of the peak survives alternative accounting conventions. Value a lo
 \]
 Above $q_c$ this equals $\Delta$. Below $q_c$ its first factor weakly decreases and its second falls strictly as AI becomes cheaper. Thus every convention puts the peak at $q_c$. Only $\theta=1$ counts the time gained by actual continuing employees. The share and its limiting value can change with the weights. Equal contributions at $q_{1/2}$ mark no new decision by the firm.
 
-\subsection{AI and a loss of orders at the same conditional workweek}\label{sec:matched}
+The dismissal boundary also determines how many workers are exposed to job loss across firms. Consider firms with the same CES technology and $\sigma>\eps$. They differ only in initial scale and workload, start inside the labor-only band, and face the same permanent AI price. Let $G_E$ be the distribution of $y_-$ weighted by initial employment. From \eqref{eq:projection} the fraction of initial employees dismissed is
+\begin{equation}\label{eq:exposure}
+ \int_{y<y_F(q)}\left[1-\exp\{y-y_F(q)\}\right]\,\dd G_E(y).
+\end{equation}
+A lower price can bring more firms to the firing boundary and raises the fraction dismissed at firms already cutting jobs. The first effect depends on how many firms were near the boundary. The second applies even if no additional firm crosses it.
 
-Consider two employers who would choose the same shorter workweek if everyone stayed. Let $h_R\in(0,1]$ denote the week each would offer if required to retain the inherited workforce $N_0$ today. To compare different prices at a common $h_R$, choose demand in each case so that
+\subsection{Hiring and dismissals after adoption}\label{sec:flows}
+
+An immediate cut in jobs moves the firm to the dismissal boundary. Subsequent hiring and firing depend on the distance between the two boundaries. \citet[p.~395, footnote~8]{BB} caution that a wider band alone is inconclusive about turnover when the volatility of demand also changes. Here the AI price moves the boundaries while the drift and volatility of log workload are held fixed. Excluding the initial adjustment, define cumulative proportional dismissals and hires by
+\[
+ K_F(T)=\int_{(0,T]}\frac{\dd J_s}{N_s},\qquad
+ K_H(T)=\int_{(0,T]}\frac{\dd I_s}{N_s}.
+\]
+The denominator is employment at the time of each intervention. We measure adjustment volumes and exclude natural departures. Let $\kappa_j=\lim_{T\to\infty}\E[K_j(T)]/T$.
+
+\begin{corollary}[Adjustment after adoption]\label{cor:turnover}
+Write $d=y_H-y_F$. At a permanent price, the long-run mean rates satisfy
+\begin{equation}\label{eq:flows}
+ \kappa_F=
+ \begin{cases}
+ b/(\exp(2bd/\nu^2)-1),& b\ne0,\\
+ \nu^2/(2d),&b=0,
+ \end{cases}
+ \qquad \kappa_H=\kappa_F+b.
+\end{equation}
+Under Proposition~\ref{prop:reversal}, cheaper AI reduces both rates by the same amount. Moreover, compare $q_2<q_1\le q_c$ at a common inherited state and with the same future demand path. Excluding the initial adjustment, both proportional and absolute cumulative hires and dismissals are weakly smaller at $q_2$ over any subsequent time interval.
+\end{corollary}
+
+The long-run calculation uses standard reflection rates. For the finite comparison, after the initial adjustments both firms start at the lower end of their respective workload intervals. With common demand shocks, each time the firm with the wider interval has to hire, the other firm is also at its hiring boundary. The same is true of dismissals. Appendix~\ref{app:flows} proves the ordering of adjustment volumes.
+
+\subsection{AI adoption and a loss of orders}\label{sec:matched}
+
+A fall in orders can also shorten the workweek. To isolate what changes when the firm can buy AI services, we compare two employers who would choose the same shorter week if everyone stayed. Let $h_R\in(0,1]$ denote the week each would offer if required to retain the inherited workforce $N_0$ today. To compare different prices at a common $h_R$, choose demand in each case so that
 \begin{equation}\label{eq:match}
  y_R(q)=\log[X(q)/N_0]=\Phi(\log h_R,q).
 \end{equation}
@@ -437,24 +431,15 @@ Let $a(x)$ be positive and strictly increasing as in Proposition~\ref{prop:rever
 \]
 \end{proposition}
 
-\begin{proof}
-Since $h_R\le1<h_H$, neither hires. The retained fraction is $n=N_1/N_0=\min\{1,\exp(y_R-y_F)\}$. A firm dismisses exactly when $h_R<h_F(q)$. This region is an interval of lower prices because $h_F$ rises as $q$ falls. Write $a_R=a(y_R,q)$. Along the matching curve $\dd y_R/\dd\tau=-a_R$. In the dismissal region $a_R<a_F<\xi_F$ and $h_1=h_F$, so
-\begin{align*}
- \frac{\dd\log n}{\dd\tau}&=\xi_F-a_R>0,\\
- \frac{\dd\log h_1}{\dd\tau}&=u_y(f,q)(a_F-\xi_F)<0,\\
- \frac{\dd\log(nh_1)}{\dd\tau}
-   &=(1-u_y(f,q))(\xi_F-a_F)+(a_F-a_R)>0 .
-\end{align*}
-Outside this region $n=1$ and $h_1=h_R$. Continuity at its endpoint and at the no-AI limit gives the stated rankings.
-\end{proof}
+The firm dismisses if the proposed week $h_R$ falls below $h_F(q)$. By Proposition~\ref{prop:reversal}, cheaper AI raises this threshold. Thus the same proposed schedule can induce dismissals at only one firm, even though the two positions earn the same current return. Appendix~\ref{app:match} establishes the rankings when one or both employers dismiss.
 
 There are two reasons for the employment difference. At a given dismissal schedule, a different input mix changes the staff needed to reach that schedule. The optimal dismissal schedule itself also changes. Matching $m_R$ fixes the return at one headcount. It leaves the rest of the marginal profit curve free to differ. Section~\ref{sec:matchnum} measures both effects and shows why matching frictionless employment can reverse the ranking.
 
-\section{What Does It Cost to Keep the Jobs?}\label{sec:retention}
+\subsection{The cost of preserving jobs}\label{sec:retention}
 
-\subsection{The price of waiting}
+The comparison at $h_R$ concerns an immediate decision. How much would the employer have to receive to keep the jobs for a given period? Using Italian administrative data, \citet[Sections~3--5]{GL} find that subsidized short-time work reduced hours and preserved employment during a recession. They also show why the persistence of the shock matters for reallocation. Our main contract requires the firm to keep \emph{at least} its original number of positions for a fixed term. It may hire more people whenever it chooses.
 
-Short-time work provides a practical example of retaining jobs by reducing schedules. Using Italian administrative data, \citet[Sections~3--5]{GL} find that subsidized short-time work reduced hours and preserved employment during a recession. They also show why the persistence of the shock matters for reallocation. Our main contract requires the firm to keep \emph{at least} its original number of positions for a fixed term. It may hire more people whenever it chooses. How much more expensive does this promise become after AI arrives? We first price a brief delay and then bound the value of the full contract at each price, including the no-AI benchmark.
+\subsubsection{The price of waiting}
 
 The schedule a firm would choose at its inherited headcount is a static comparison. To value a commitment we need a duration. A restriction at a single instant can be evaded by waiting an arbitrarily short time. Instead, suppose that for $T$ years the firm suspends hiring and dismissal, allowing natural departures, and then resumes its optimal policy. Denote the value loss relative to unrestricted adjustment by $L^{\mathrm{wait}}(T)$. Hours, AI purchases and output remain flexible throughout.
 
@@ -472,7 +457,7 @@ At fixed $X$ and $N_0$ starting inside the no-AI band, the loss rate rises stric
 \begin{proof}
 In the firing region $V_N=-F$ and $\mathcal R_N=m+\lambda F$. Integrating from the boundary where $\mathcal R=0$ gives \eqref{eq:delay}. The integrand is strictly positive by \eqref{eq:strict} and monotonicity of $m$. A lower $q$ lowers $N_F$ and raises the integrand since $m_\tau=a m_y>0$. At each fixed $n>0$, $\Phi(u,q)$ tends to infinity for any fixed $u$ as $q\downarrow0$, so optimal hours tend to zero and $m\to-k$. Extend the integrand by zero below $N_F$ and apply dominated convergence using $k-\lambda F$ as an upper bound.
 
-For the matched firms, express $\Gamma/N_0$ as the integral of $-m(y_R-\log v,q)-\lambda F$ from $v=n$ to $1$. At any retained fraction $v<1$, along \eqref{eq:match},
+For the matched firms, let $n=N_1/N_0$ and $a_R=a(y_R,q)$. Along \eqref{eq:match}, $\dd y_R/\dd\tau=-a_R$. Write $\Gamma/N_0$ as the integral of $-m(y_R-\log v,q)-\lambda F$ from $v=n$ to $1$. At any retained fraction $v<1$,
 \[
  \frac{\dd m(y_R-\log v,q)}{\dd\tau}
  =m_y(y_R-\log v,q)[a(y_R-\log v,q)-a_R]>0 .
@@ -489,7 +474,7 @@ The matched ranking concerns the initial rate. This argument alone does not rank
 \end{equation}
 The first two inequalities follow from \eqref{eq:delay}. For the last one, the firm can always use this allocation when required to keep everyone. It can strictly improve upon it. The marginal revenue of another hour at the unchanged inputs is $C'(h_F)$, whereas the marginal cost at the shorter schedule is $C'(N_F h_F/N_0)<C'(h_F)$. The firm therefore wants to use more human hours. Simply dividing the remaining work equally overstates the operating cost of keeping the jobs.
 
-\subsection{Preserving positions over a finite horizon}
+\subsubsection{Preserving positions over a finite horizon}
 
 To obtain a feasible upper bound, first require the firm to keep exactly $N_0$ positions until $T$, replacing each departure immediately at cost $H$. It cannot expand during the commitment. Write the loss as $L^{\mathrm{fix}}(T)$. For these two prescribed paths discounted It\^o integration up to the date at which the firm regains discretion gives
 \begin{align}
@@ -500,7 +485,7 @@ To obtain a feasible upper bound, first require the firm to keep exactly $N_0$ p
 \end{align}
 For \eqref{eq:wait}, using the unrestricted continuation value at $T$ cancels the terminal term. In \eqref{eq:fix} replacement removes the drift $-\delta N_0$ and entails a flow expense $\delta HN_0$. This adds the cost of hiring over the value of the worker hired. In the firing region the initial rate under fixed employment is therefore $\Gamma+\delta N_0(H+F)$. Even within the band, where $\Gamma=0$, replenishing the workforce can be costly.
 
-\subsection{Allowing expansion and measuring the incremental cost}\label{sec:floor}
+\subsubsection{The incremental cost of a staffing floor}\label{sec:floor}
 
 Let $B_s$ denote a staffing floor for $0\le s<T$, with unrestricted adjustment at $T$. We consider $B_s=N_0$ and $B_s=N_0e^{-\delta s}$. The first preserves positions, including replacing departures as needed. The second permits natural attrition. Both allow expansion and later reductions back to the floor. Denote the loss under $N_s=B_s$ by $L^B$, given by \eqref{eq:fix} or \eqref{eq:wait}, and the infimum of losses over admissible policies satisfying $N_s\ge B_s$ by $L^{\ge B}$. Each is measured against unrestricted adjustment at the same price and initial state.
 
@@ -526,7 +511,7 @@ At any common workforce the marginal operating profit of a position is strictly 
 
 This comparison uses the ordering of marginal returns familiar from \citet{Topkis}. \citet{DQS} study comparative statics with adjustment costs. Here the object being ordered is the employer's loss from extending a restriction on the entire staffing path. A firm that can buy a substitute cheaply has less to gain from the positions it must maintain during a downturn. The result continues to apply to \eqref{eq:counter}. The argument concerns headcount guarantees. After an expansion the larger of two paths could fall while still respecting the floor.
 
-\subsection{How large is the increment?}
+\subsubsection{Bounds on the cost of preserving jobs}
 
 The ordering does not give the level of compensation. To bound it, we start with the cost of following the floor exactly and ask how much the firm could recover by expanding in good states.
 
@@ -565,9 +550,18 @@ Proposition~\ref{prop:increment} signs the increment even when the lower endpoin
 
 With an enforceable contract and an unconditional payment at signing that leaves marginal prices unchanged, $L^{\ge B}$ is the break-even payment. A larger payment allows a strict gain, while no smaller payment covers the loss. The increment in \eqref{eq:increment} measures the change in that payment. A subsidy per hour forgone would also change the firm's choices. Pricing such a subsidy or computing its welfare effects would require additional analysis.
 
-\section{Where Do the Saved Hours Go?}\label{sec:quant}
+\section{Quantitative Analysis}\label{sec:quant}
+
+How much time do employees gain before the firm starts cutting jobs? We solve the model for a firm that initially offers a forty-hour week. We vary the permanent price of AI, holding demand fixed on impact, and then compare adoption with a fall in orders that would induce the same schedule at the original headcount. To price a commitment to preserve jobs, we return to the same demand process with and without AI. The calculations illustrate the mechanism and its sensitivity to labor costs and initial staffing.
 
 \subsection{Parameter choices}
+
+We use the CES technology in \eqref{eq:ces} and specify the cost of a position as
+\begin{equation}\label{eq:family}
+ C_{c,p}(h)=(1-c)h+c\left(1-\frac1p+\frac{h^p}{p}\right),
+ \qquad 0<c\le1,\quad p>1 .
+\end{equation}
+Here $k=c(1-1/p)$ and $C''(1)=c(p-1)$. The linear term accommodates a regular hourly wage. We can change the curvature at a given fixed cost by varying both parameters. Under purely proportional pay ($c=0$) every allocation of a fixed volume of work costs the same. Assumption 1 excludes that limiting case.
 
 We measure time in years and monetary costs in units of annual compensation at standard hours. Table~\ref{tab:parameters} reports the benchmark. We take $\mu$, $r$, and $H$ from \citet[p.~395, Table~1]{BB}. Their one-month hiring cost becomes 0.083 in units of annual labor cost at standard hours. We use their historical values to make the labor-only benchmark comparable. We set both growth rates to zero to isolate a change in the price of AI. With relatively low dismissal costs and attrition, both full retention and job cuts occur over the plotted price range.
 
@@ -596,49 +590,47 @@ $\theta_z,\theta_a$ & 0.00 & Demand and common productivity growth\\
 \figtext{Hiring and firing costs are expressed in years of standard labor cost per employee. The AI price is varied across experiments. The bottom panel contains no estimates from AI adoption data.}
 \end{table}
 
-A standard schedule is 40 hours. The benchmark implies $\eps=2.5$ and $k=0.5$. Each firm starts at the labor-only frictionless allocation, $N_-=X=1$, which is inside the pre-adoption band. We hold $X$ fixed on impact. The effective price $q$ is expressed relative to the marginal cost of labor at standard hours. The unit of AI service is chosen so that at $q=1$ a frictionless firm spends equal amounts on AI and labor.
+We set $\bar\ell=40$. The benchmark implies $\eps=2.5$ and $k=0.5$. The benchmark firm starts at the labor-only frictionless allocation, $N_-=X=1$, which is inside the pre-adoption band. The effective price $q$ is expressed relative to the marginal cost of labor at standard hours. The unit of AI service is chosen so that at $q=1$ a frictionless firm spends equal amounts on AI and labor.
 
-We set $\sigma=4$ to put substitution above the demand elasticity of 2.5 and vary it in Table~\ref{tab:sensitivity}. The quadratic case $p=2$, $c=1$ is convenient because its no-AI solution maps directly to BB (Appendix~\ref{app:numerics}). It implies that fixed expenses account for half the cost of a standard week and that marginal pay approaches zero on very short schedules. The studies of insurance and overtime motivate the two cost components but pin down neither magnitude. Table~\ref{tab:costs} therefore changes the linear wage component and also varies curvature at a common fixed cost.
+We set $\sigma=4$ to put substitution above the demand elasticity of 2.5 and vary it in Appendix~\ref{app:params}. The quadratic case $p=2$, $c=1$ is convenient because its no-AI solution maps directly to BB (Appendix~\ref{app:numerics}). It implies that fixed expenses account for half the cost of a standard week and that marginal pay approaches zero on very short schedules. The studies of insurance and overtime motivate the two cost components but pin down neither magnitude. We therefore change the linear wage component and vary curvature at a common fixed cost.
 
-\subsection{Two employers considering a thirty-eight-hour week}\label{sec:matchnum}
+For each price we solve \eqref{eq:moment} for the two employment boundaries and apply \eqref{eq:projection} to the inherited workforce. We then use \eqref{eq:Phi} and \eqref{eq:inputs} to recover hours and AI purchases. Repeating the last step at the original workforce gives the schedule under full retention. Appendix~\ref{app:numerics} describes the numerical procedure.
 
-We first implement the comparison in the introduction. For each AI price we compute $h_R$ at the inherited workforce. At the firm without AI we multiply demand by $h_R^{3.5}$, which matches that schedule by \eqref{eq:match}. Growth and volatility are unchanged. Table~\ref{tab:matched} shows what each employer then chooses.
+\subsection{Employment, hours, and output at adoption}
 
-\begin{table}[!htb]
-\centering
-\caption{Identical schedules under full retention, different staffing decisions}\label{tab:matched}
-\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
-\toprule
- & & \multicolumn{2}{c}{Employment (\%)} & \multicolumn{2}{c}{Weekly hours} & \multicolumn{2}{c}{$\Gamma$ (\%)}\\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
-$q$ & $40h_R$ & Orders & AI & Orders & AI & Orders & AI \\
-\midrule
-\tableinput tables/matched.tex
-\bottomrule
-\end{tabular*}
-\figtext{Orders denotes a demand contraction without AI. The AI firm has unchanged demand. The second column gives both firms' hours per employee if all stay. Employment is the percentage of initial positions retained. Actual hours are per remaining employee. The loss from delaying dismissals is annualized as a percentage of initial labor cost. The second price is chosen to give exactly 38 hours before rounding.}
-\end{table}
-
-The price that gives a thirty-eight-hour week under full retention is $q\simeq1.2567$. The matched fall in orders is 16.43\%. The dismissal schedule at the firm that lost orders is 37.964 hours. At the AI firm it is 38.114 hours. The same proposed schedule therefore lies on opposite sides of the two thresholds. Only the AI firm cuts jobs, eliminating 1.18\% of positions. Its net loss from putting off that decision starts at an annual rate of 0.046\% of the initial labor bill.
+Figure~\ref{fig:price} traces the two branches of \eqref{eq:impact} as the price falls from left to right. Until the price reaches $q_c=1.289$ the firm absorbs the entire reduction in human hours by shortening the week. At the threshold all employees still have their jobs and work 38.11 hours. Below it, employment falls and the workweek turns upward.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=.98\linewidth]{figures/demand.pdf}
-\caption{AI and a demand contraction at the same full-retention schedule}\label{fig:demand}
-\figtext{Larger shocks lie farther to the right. The dotted lines mark the thirty-eight-hour comparison. The two employers make identical choices for small shocks. Once both dismiss, only the firm facing a change in technology raises the workweek as the shock grows.}
+\includegraphics[width=.98\linewidth]{figures/price.pdf}
+\caption{The employment threshold and the minimum workweek}\label{fig:price}
+\figtext{The effective price falls from left to right. The dotted line marks $q_c=1.289$. Panel (a) compares actual and frictionless employment. Panel (b) compares actual weekly hours with the hours the firm would choose at its inherited workforce. The schedules coincide to the left of the threshold.}
 \end{figure}
 
-Figure~\ref{fig:demand} shows how narrow the range is in which only the AI firm dismisses. It runs from $q\simeq1.24656$, where the demand firm just reaches its boundary, to $q_c\simeq1.28880$, excluded. At $q=1.25$, full retention would put the demand firm less than one minute above its firing schedule. Classifying these cases empirically would require precise information about hours.
+The response of individual hours is small. As the price falls from $q_c$ to $0.80$, the actual workweek rises by only about eight minutes, from 38.11 to 38.24 hours. It remains shorter than the original 40 hours. At the original headcount, hours would continue to fall, reaching 35.40.
 
-At $q=1$ both firms cut jobs. Relative to the demand firm, the AI firm retains 3.89 percentage points fewer positions. It assigns about thirteen minutes more work per employee each week but uses only 82.16\% of initial human hours, against 85.39\%. Its initial loss rate from delay is 0.728\% against 0.549\%. What accounts for the employment gap?
+Table~\ref{tab:adoption} compares actual employment with the frictionless target in Proposition~\ref{prop:target}. At $q=1.50$ the frictionless target falls by 12.17 percent, yet the firm retains everyone and shortens the week by 1.33 hours. At $q=1$ output rises by 89.24 percent while human hours fall by 17.84 percent. The firm retains 86.08 percent of initial positions and schedules 38.18 hours per employee.
 
-For an accounting comparison, first change the mapping from hours to employment while keeping the old dismissal schedule. Under AI this gives $N/N_0=\exp[-\Phi(\log h_F(\infty),1)]=0.88150$. Moving to the optimal AI schedule then gives 0.86077. Thus the mapping accounts for 1.815 percentage points and the change in the boundary for another 2.073. The intermediate allocation is hypothetical and the split depends on the order of the changes. It would be misleading to attribute the entire gap to a change in the future value of staff.
+\begin{table}[!htb]
+\centering
+\caption{Employment, hours, and output on impact}\label{tab:adoption}
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Employment} & \multicolumn{2}{c}{Human hours} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+AI price & Frictionless & Actual & Per worker & Total & Output\\
+\midrule
+\tableinput tables/adoption.tex
+\bottomrule
+\end{tabular*}
+\figtext{Employment, total hours, and output are indices with a pre-adoption value of 100. Hours per worker are weekly hours. The last three columns describe the firm with adjustment costs. Each price is permanent after adoption.}
+\end{table}
 
-The choice of comparison matters. If we instead match frictionless employment at 70.71\% of initial staffing, the firm that lost orders retains 84.89\%, \emph{less} than the AI firm. Under either match the AI firm begins dismissing at a longer workweek. The employment ranking in Proposition~\ref{prop:match} is specific to equalizing the current marginal return at the original workforce.
+At $q=1$ the unrestricted firm uses 82.16\% of initial human hours. Sharing that work across the original staff would give everyone a 32.86-hour week. With all positions in place the marginal cost of another hour is low. The firm would choose 36.83 hours and change both its input mix and its sales. Allowing dismissals reduces total human hours by a further 9.93\% of the initial amount, yet lengthens the week of each remaining employee by about 81 minutes relative to full retention.
 
-\subsection{Who receives the time saved?}
+\subsection{Hours saved and subsequent employment adjustment}
 
-Now hold demand fixed and compare alternative AI prices. Figure~\ref{fig:savings} expresses both components in \eqref{eq:accounting} relative to initial weekly hours. At the dismissal threshold $q_c=1.289$ the week falls to 38.11 hours and the entire workforce shares a 4.73\% reduction. As the price falls further, total savings grow but the contribution from shorter weeks contracts. At $q_{1/2}=1.177$ the two components are equal.
+A small change in individual schedules can accompany a large change in who receives the time saved. Figure~\ref{fig:savings} decomposes the reduction in weekly hours using Corollary~\ref{cor:allocation}. At $q_c$ the entire workforce shares a 4.73\% reduction. As the price falls further, total savings grow but the contribution from shorter weeks contracts. At $q_{1/2}=1.177$ the two components are equal.
 
 \begin{figure}[!htb]
 \centering
@@ -673,39 +665,47 @@ About four fifths of the decline comes from having fewer workers sharing the sho
 
 The accounting convention matters for the level of this share. Valuing each lost position at the \emph{final} schedule instead puts its contribution at 74.50 percent at $q=1$. Splitting the interaction between changes in employment and hours equally gives 76.28 percent. We use the original schedule because the other component then counts the actual reduction in the hours of those who remain. None of these shares measures the fraction of workers who become unemployed.
 
-\subsection{How short would the week be if everyone stayed?}
+The initial cut in jobs and subsequent turnover move in opposite directions. At $q=1$ the firm eliminates 13.92 percent of positions on impact. Yet by \eqref{eq:flows}, the wider inaction band lowers the long-run annual dismissal rate from 0.844 to 0.741 percent and the hiring rate from 2.344 to 2.241 percent. A permanent change in the level of demand alone leaves both rates unchanged. This comparison with no AI concerns long-run means. The finite-interval result in Corollary~\ref{cor:turnover} requires two firms that start at their respective dismissal boundaries after adjustment. It cannot be applied to an untreated firm starting inside its band.
 
-Table~\ref{tab:adoption} reports the choices underlying the decomposition. At $q=1.50$ the frictionless target falls by 12.17 percent, yet the firm retains everyone and shortens the week by 1.33 hours. At $q=1$ output rises by 89.24 percent while human hours fall by 17.84 percent. The firm retains 86.08 percent of initial positions and schedules 38.18 hours per employee.
+\subsection{Two employers considering a thirty-eight-hour week}\label{sec:matchnum}
+
+The two shocks also differ on impact. To implement Proposition~\ref{prop:match}, we first compute the schedule $h_R$ that the firm would choose at its inherited workforce for each AI price. We then multiply demand at the firm without AI by $h_R^{3.5}$, which matches that schedule by \eqref{eq:match}. Growth and volatility are unchanged. Table~\ref{tab:matched} shows what each employer then chooses.
 
 \begin{table}[!htb]
 \centering
-\caption{Employment, hours, and output on impact}\label{tab:adoption}
-\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\caption{Identical schedules under full retention, different staffing decisions}\label{tab:matched}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{Employment} & \multicolumn{2}{c}{Human hours} & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-AI price & Frictionless & Actual & Per worker & Total & Output\\
+ & & \multicolumn{2}{c}{Employment (\%)} & \multicolumn{2}{c}{Weekly hours} & \multicolumn{2}{c}{$\Gamma$ (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+$q$ & $40h_R$ & Orders & AI & Orders & AI & Orders & AI \\
 \midrule
-\tableinput tables/adoption.tex
+\tableinput tables/matched.tex
 \bottomrule
 \end{tabular*}
-\figtext{Employment, total hours, and output are indices with a pre-adoption value of 100. Hours per worker are weekly hours. The last three columns describe the firm with adjustment costs. Each price is permanent after adoption.}
+\figtext{Orders denotes a demand contraction without AI. The AI firm has unchanged demand. The second column gives both firms' hours per employee if all stay. Employment is the percentage of initial positions retained. Actual hours are per remaining employee. The loss from delaying dismissals is annualized as a percentage of initial labor cost. The second price is chosen to give exactly 38 hours before rounding.}
 \end{table}
 
-At $q=1$ the unrestricted firm uses 82.16\% of initial human hours. Sharing that work across the original staff would give everyone a 32.86-hour week. With all positions in place the marginal cost of another hour is low. The firm would choose 36.83 hours and change both its input mix and its sales. Allowing dismissals reduces total human hours by a further 9.93\% of the initial amount, yet lengthens the week of each remaining employee by about 81 minutes relative to full retention.
+The price that gives a thirty-eight-hour week under full retention is $q\simeq1.2567$. The matched fall in orders is 16.43\%. The dismissal schedule at the firm that lost orders is 37.964 hours. At the AI firm it is 38.114 hours. The same proposed schedule therefore lies on opposite sides of the two thresholds. Only the AI firm cuts jobs, eliminating 1.18\% of positions. Its net loss from putting off that decision starts at an annual rate of 0.046\% of the initial labor bill.
 
 \begin{figure}[!htb]
 \centering
-\includegraphics[width=.98\linewidth]{figures/price.pdf}
-\caption{The employment threshold and the minimum workweek}\label{fig:price}
-\figtext{The effective price falls from left to right. The dotted line marks $q_c=1.289$. Panel (a) compares actual and frictionless employment. Panel (b) compares actual weekly hours with the hours the firm would choose at its inherited workforce. The schedules coincide to the left of the threshold.}
+\includegraphics[width=.98\linewidth]{figures/demand.pdf}
+\caption{AI and a demand contraction at the same full-retention schedule}\label{fig:demand}
+\figtext{Larger shocks lie farther to the right. The dotted lines mark the thirty-eight-hour comparison. The two employers make identical choices for small shocks. Once both dismiss, only the firm facing a change in technology raises the workweek as the shock grows.}
 \end{figure}
 
-Figure~\ref{fig:price} separates this comparison at a common price from the response to a further price reduction. Across prices from $q_c$ to $0.80$, the actual workweek rises by only about eight minutes, from 38.11 to 38.24 hours. It remains shorter than the original 40 hours. The schedule at a fixed headcount continues to fall, reaching 35.40 hours. Much of the decline in the aggregate time gained by retained workers comes from the shrinking number of people who share the shorter week.
+Figure~\ref{fig:demand} shows how narrow the range is in which only the AI firm dismisses. It runs from $q\simeq1.24656$, where the demand firm just reaches its boundary, to $q_c\simeq1.28880$, excluded. At $q=1.25$, full retention would put the demand firm less than one minute above its firing schedule. Classifying these cases empirically would require precise information about hours.
 
-\subsection{How costly is a commitment to keep positions?}
+At $q=1$ both firms cut jobs. Relative to the demand firm, the AI firm retains 3.89 percentage points fewer positions. It assigns about thirteen minutes more work per employee each week but uses only 82.16\% of initial human hours, against 85.39\%. Its initial loss rate from delay is 0.728\% against 0.549\%. What accounts for the employment gap?
 
-Table~\ref{tab:retention} compares the instantaneous incentive in Proposition~\ref{prop:cost} with the costs of actual commitments. Appendix~\ref{app:loss} describes the calculation. All entries are relative to the annual cost of the initial workforce at standard hours. At $q=1$, assigning the 32.86-hour week to everyone would cost an extra 1.502 percent per year at unchanged output and AI use. Choosing the 36.83-hour week and adjusting AI purchases and sales brings the operating loss down to 0.846 percent. Waiting saves 0.118 percent in interest and expected dismissal costs. The initial net cost of delay is therefore 0.728 percent per year. Replacing everybody who leaves raises the initial rate to 0.994 percent.
+For an accounting comparison, first change the mapping from hours to employment while keeping the old dismissal schedule. Under AI this gives $N/N_0=\exp[-\Phi(\log h_F(\infty),1)]=0.88150$. Moving to the optimal AI schedule then gives 0.86077. Thus the mapping accounts for 1.815 percentage points and the change in the boundary for another 2.073. The intermediate allocation is hypothetical and the split depends on the order of the changes. It would be misleading to attribute the entire gap to a change in the future value of staff.
+
+The choice of comparison matters. If we instead match frictionless employment at 70.71\% of initial staffing, the firm that lost orders retains 84.89\%, \emph{less} than the AI firm. Under either match the AI firm begins dismissing at a longer workweek. The employment ranking in Proposition~\ref{prop:match} is specific to equalizing the current marginal return at the original workforce.
+
+\subsection{The cost of preserving employment}
+
+To price a commitment, we return to a common demand process across AI prices. Table~\ref{tab:retention} compares the initial loss rate in Proposition~\ref{prop:cost} with the cost of delaying adjustment for three months or a year. Appendix~\ref{app:loss} describes the calculation. All entries are relative to the annual cost of the initial workforce at standard hours. At $q=1$, assigning the 32.86-hour week to everyone would cost an extra 1.502 percent per year at unchanged output and AI use. Choosing the 36.83-hour week and adjusting AI purchases and sales brings the operating loss down to 0.846 percent. Waiting saves 0.118 percent in interest and expected dismissal costs. The initial net cost of delay is therefore 0.728 percent per year. Replacing everybody who leaves raises the initial rate to 0.994 percent.
 
 \begin{table}[!htb]
 \centering
@@ -749,8 +749,11 @@ Allowing attrition lowers the one-year increment to 0.664\%. For the original fl
 
 The employer would eliminate 13.92\% of positions immediately at $q=1$ if left free to adjust. Dividing the commitment cost by this initial reduction would ignore how long those jobs would otherwise have lasted. The value calculations price a particular promise to the firm. Estimating a cost per additional job-year would also require the employment paths under both policies.
 
-\subsection{Which costs favor sharing the work?}
+\subsection{Labor costs and initial conditions}
 
+All firms in the benchmark start at standard hours and face the same cost schedule. We relax these assumptions in turn, holding the price of AI fixed at $q=1$ when comparing the allocation of hours saved.
+
+\paragraph{Labor costs.}
 Table~\ref{tab:costs} changes the cost schedule in \eqref{eq:family}. The first five rows hold the exponent at two. As the linear share increases, the firm saves less by eliminating a position and can distribute the work across more employees. At $c=0.25$ shorter schedules already account for most hours saved. At $c=0.05$ everybody stays and works 29.52 hours per week. The AI price is identical throughout and the frictionless target is always 70.71 percent of initial employment.
 
 \begin{table}[!htb]
@@ -770,8 +773,7 @@ At a fixed exponent, changing $c$ changes both the level of curvature and the fi
 
 Adjustment charges also matter. Raising $F$ from 0.05 to 0.15 at the benchmark increases the retained share by about nine percentage points and shortens the week by 0.90 hours. At $F=0.25$ the firm keeps everyone. Appendix~\ref{app:params} reports these experiments and varies the elasticity of substitution. Even with $\sigma=3>\eps$, the change at $q=1$ need not suffice to eliminate any position.
 
-\subsection{How much spare capacity did the firm have?}
-
+\paragraph{Initial workload.}
 A firm starting just above the labor-only firing schedule of 37.96 hours needs only a small change in the work it wishes to offer before it dismisses. Table~\ref{tab:initial} holds $X$ fixed and varies the inherited workforce within the no-AI band. The first two numerical columns identify the shock at the onset of dismissals. The remaining columns give the response to a common price of one.
 
 \begin{table}[!htb]
@@ -789,57 +791,22 @@ Initial hours & $q_c$ & Output gain (\%) & Jobs & Hours & $\Delta_h$\\
 \figtext{Each row uses its own pre-adoption output and workforce as the base. Jobs are a percentage of initial employment. The contribution $\Delta_h$ is a percentage of the firm's own initial weekly hours. Weekly hours at $q=1$ coincide because all firms then dismiss at the same boundary.}
 \end{table}
 
-The benchmark requires almost 50 percent more output before the firm cuts jobs. At an initial 38.5 hours the corresponding expansion is only 11 percent. Even the sign of the change in schedules from the initial week can differ. At 38 hours the firm is initially just inside the band. It dismisses enough workers at $q=1$ that those remaining work \emph{more} than before adoption. The signed contribution $\Delta_h$ is negative and $\omega_N$ exceeds one. The standard starting schedule in Corollary~\ref{cor:allocation} is consequential.
+The benchmark requires almost 50 percent more output before the firm cuts jobs. At an initial 38.5 hours the corresponding expansion is only 11 percent. Even the sign of the change in schedules from the initial week can differ. At 38 hours the firm is initially just inside the band. It dismisses enough workers at $q=1$ that those remaining work \emph{more} than before adoption. The signed contribution $\Delta_h$ is negative and $\omega_N$ exceeds one. The standard starting schedule in Corollary~\ref{cor:allocation} is consequential. Equation~\eqref{eq:exposure} shows how the distribution of these initial workloads translates into the fraction of employees who lose their jobs.
 
+\paragraph{Output and productivity.}
 The scale response is large. In the lowest-price CES benchmark, sales volume exceeds two and a half times its original level. This outcome follows from an isoelastic product market, a constant substitution elasticity, and an unlimited supply of AI services at a posted price. Capacity limits or declining demand elasticities would change the scale response. A credible quantitative application would have to fit output gains, spending on AI, cancellable expenses per position and the marginal cost of a shorter week jointly. Observing a reduction in headcount alone could not discipline these parameters.
 
 An innovation may also improve employees' productivity. At $q=1$, raising $A$ by 10.51\% in the benchmark suffices to avoid dismissals. It takes about 26\% to restore the frictionless target (Appendix~\ref{sec:joint}). A firm can preserve all positions well before the expansion of sales has offset the entire substitution effect.
 
-\section{What Could Distinguish the Mechanism?}\label{sec:evidence}
+\subsection{Observable implications and unemployment risk}\label{sec:evidence}
 
-
-
-\subsection{Does a larger initial cut mean more dismissals later?}\label{sec:flows}
-
-A firm can eliminate many jobs when it first gains access to AI and subsequently make fewer changes to its workforce. \citet[p.~395, footnote~8]{BB} caution that a wider band alone is inconclusive about turnover when the volatility of demand also changes. Here the AI price moves the boundaries while the drift and volatility of log workload are held fixed. To see it, exclude the initial adjustment and define cumulative proportional dismissals and hires by
-\[
- K_F(T)=\int_{(0,T]}\frac{\dd J_s}{N_s},\qquad
- K_H(T)=\int_{(0,T]}\frac{\dd I_s}{N_s}.
-\]
-The denominator is employment at the time of each intervention. These are flows, not counts of adjustment episodes. Natural departures are excluded. Let $\kappa_j=\lim_{T\to\infty}\E[K_j(T)]/T$.
-
-\begin{corollary}[Adjustment after adoption]\label{cor:turnover}
-Write $d=y_H-y_F$. At a permanent price, the long-run mean rates satisfy
-\begin{equation}\label{eq:flows}
- \kappa_F=
- \begin{cases}
- b/(\exp(2bd/\nu^2)-1),& b\ne0,\\
- \nu^2/(2d),&b=0,
- \end{cases}
- \qquad \kappa_H=\kappa_F+b.
-\end{equation}
-Under Proposition~\ref{prop:reversal}, cheaper AI reduces both rates by the same amount. Moreover, compare $q_2<q_1\le q_c$ at a common inherited state and with the same future demand path. Excluding the initial adjustment, both proportional and absolute cumulative hires and dismissals are weakly smaller at $q_2$ over any subsequent time interval.
-\end{corollary}
-
-The long-run calculation uses standard reflection rates. For the finite comparison, after the initial adjustments both firms start at the lower end of their respective workload intervals. With common demand shocks, each time the firm with the wider interval has to hire, the other firm is also at its hiring boundary. The same is true of dismissals. Appendix~\ref{app:flows} proves the ordering of adjustment volumes.
-
-In the benchmark, access at $q=1$ eliminates 13.92 percent of positions on impact. Yet the long-run annual dismissal rate falls from 0.844 to 0.741 percent and the hiring rate from 2.344 to 2.241 percent. A permanent change in the level of demand alone leaves both rates unchanged. This comparison with no AI concerns long-run means. The finite-interval result requires two firms that start at their respective dismissal boundaries after adjustment. It cannot be applied to an untreated firm starting inside its band.
-
-\subsection{From schedules to unemployment risk}
-
-The central prediction concerns a joint movement in hours and jobs. For firms starting near the standard workweek, a fall in total human hours may coincide with a smaller aggregate reduction in the schedules of continuing employees. The model predicts this pattern across sufficiently large innovations on the firing side of the threshold. For a firm retaining everyone, each hour saved must appear in a shorter schedule.
+The benchmark gives two reasons to track individual workers. A change of only a few minutes in the weekly schedule can accompany a large reduction in headcount. A firm that cuts jobs on adoption can subsequently have a lower long-run dismissal rate. Employment measured at two dates can obscure both margins.
 
 Linked payroll and scheduling records would allow a direct accounting exercise. Sum the initial hours of workers who leave, add the decline in hours for workers who stay, and subtract the hours of new hires. This gives the change in total hours even when schedules differ across workers. Separating employer-initiated dismissals from quits and retirements is essential. Changes in average hours may also reflect who left.
 
 Hiring data alone cannot identify dismissals. \citet{AAHR} find that U.S.\ establishments more exposed to AI posted fewer vacancies for non-AI jobs. They find no detectable relationship between AI exposure and employment growth at the occupation or industry level. A firm can shrink without dismissing anyone simply by replacing fewer departing workers.
 
 Evidence from auditing illustrates why the unit of observation matters. \citet{FHKF} link a rising share of AI specialists at U.S.\ audit firms to lower accounting employment three to four years later, especially in junior positions. \citet{LS} find that after a local office hired its first AI specialist, its auditor headcount rose relative to offices that had yet to hire one. The studies track different groups of employees at different levels of the organization. Neither change in headcount tells us how many incumbent employees were dismissed.
-
-Initial utilization also determines how many workers are exposed to displacement across firms. Suppose firms differ only in initial scale and workload, all inside the labor-only band, and face the same permanent price with $\sigma>\eps$. Let $G_E$ be the distribution of $y_-$ weighted by initial employment. From \eqref{eq:projection} the fraction of initial employees dismissed is
-\begin{equation}\label{eq:exposure}
- \int_{y<y_F(q)}\left[1-\exp\{y-y_F(q)\}\right]\,\dd G_E(y).
-\end{equation}
-A lower price can bring more firms to the firing boundary and raises the fraction dismissed at firms already cutting jobs. The first effect depends on how many firms were near the boundary. The second applies even if no additional firm crosses it.
 
 A test could combine an unexpected, persistent supplier price cut with predetermined exposure to tasks that AI can carry out independently. Pre-shock schedules and departures help predict distance to the dismissal boundary. The conditional week $h_R$ is unobserved once employment changes. One could estimate schedule responses in periods of stable staffing, account for selection into those periods, and predict $h_R$ for a separate sample. Comparing realized layoffs at equal observed \emph{post-adjustment} schedules would condition on a choice the model seeks to explain.
 
@@ -849,11 +816,13 @@ A decline in local employment need not imply a rise in unemployment if workers f
 
 To connect a firm's dismissals to unemployment, we need to follow the workers who leave. Let $p_U(s)$ be the externally given probability that a dismissed employee is unemployed and looking for work $s$ months later. The expected number of such employees from the initial dismissal cohort is $(N_0-N_1)^+p_U(s)$. It vanishes under immediate reemployment even if the firm eliminates positions. This calculation does not measure net job creation elsewhere, nor does it identify an economy-wide unemployment effect. Time-use evidence reinforces the distinction on the hours side. \citet{AHK} find that households allocate part of the market work forgone during the Great Recession to home production and job search. Linking job histories to time diaries and desired hours would help distinguish welcome leisure from unwanted reductions in paid work.
 
-\section{Conclusion}
+\section{Conclusion}\label{sec:conclusion}
 
-Two employers can agree on a thirty-eight-hour week if everyone stays and disagree about whether everyone should stay. At a firm that has lost orders, a return of demand restores the value of spare staff. At a firm that has gained access to AI, the service can take over work precisely when human hours are most expensive. A permanent change in that option moves the workweek at which the employer starts to dismiss.
+An employer that shortens the workweek can call on the same employees when demand recovers. Access to AI makes that option less valuable when cheaper AI displaces more human work at busy times, even after allowing for an expansion in sales. The firm then starts dismissing employees at a longer workweek.
 
-When net displacement is stronger at longer schedules, the last price at which everyone stays gives continuing employees the largest collective reduction in working time, starting from a standard week. Beyond that point total human hours continue to fall, but fewer people share the shorter week and each gains less time. The counterexample shows that a reduction in labor demand alone does not guarantee this result.
+If net displacement is positive and increases with workload, a firm starting inside its inaction band offers its shortest week at the threshold for dismissals. For a firm starting at standard hours, this is also where continuing employees gain the most time in total. Beyond that point total human hours continue to fall, but fewer people share the shorter week and each gains less time. The counterexample shows that a reduction in labor demand alone does not guarantee this result.
+
+In our illustration two employers would both offer a thirty-eight-hour week if everyone stayed. The firm that loses orders keeps everyone. The firm that gains access to AI cuts 1.18\% of positions and asks each remaining employee to work about seven minutes more. The small difference in schedules conceals a difference in who bears the reduction in human work.
 
 Preserving positions has a private price even if the firm can expand. Its increment depends on what the same obligation would cost without AI and on whether the firm must replace departures. The price increment grows strictly with the term of the promise whenever cheaper AI displaces labor at every workload. This conclusion survives even when the workweek never turns upward. The employer's response identifies who remains on a shorter schedule and who is exposed to job loss. How much of the time becomes leisure, and how much job loss becomes unemployment, depends on what workers and other employers do next.
 
@@ -916,14 +885,52 @@ Recover $v$ from $v-v'=D$ and choose the constant multiplying $e^y$ to impose $\
 
 For completeness, the candidate has at most linear growth in $X+N$ by homogeneity on the compact band and the linear extensions. Apply the discounted It\^o formula, with localization, to the controlled state. The gradient bounds cover both continuous interventions and finite jumps by integration along each jump. The expected discounted terminal term vanishes since $r>g$ and the expected discounted cumulative hires are finite. For the latter term use $N_t\leq N_0+I_t$ and dominated convergence for $\int_0^t e^{-r(t-s)}e^{-rs}\dd I_s$. The candidate consequently bounds the payoff of every admissible policy. Minimal reflection of log workload at the two endpoints attains equality. To see that its discounted intervention costs are finite, let $K$ be the sum of the two regulators of reflected log workload after the initial projection. On $[n,n+1]$ the volume of intervention is bounded by a constant times $\sup_{[n,n+1]}X_t$ times the increment of $K$, since $N=Xe^{-y}$. Apply It\^o's formula to a quadratic in $y$ with derivatives $1$ and $-1$ at the lower and upper endpoints. Its drift and diffusion coefficients are bounded on the band, so the increment of $K$ has uniformly bounded conditional second moment. The conditional second moment of the supremum of $X$ over the same interval is bounded by a constant times $X_n^2$. Conditional Cauchy--Schwarz thus bounds the expected discounted cost on that interval by a constant times $e^{-rn}\E[X_n]$, summable since $r>g$. Hours and AI use per worker are bounded on the band. Expected discounted operating costs after the initial projection are consequently finite as well. This verifies the policy in Proposition~\ref{prop:band}.
 
-\subsection{A change in the cost of dismissal}\label{app:F}
+\subsection{Proof of Proposition~\ref{prop:reversal}}\label{app:reversal}
 
-Differentiate the two moment equations with respect to $F$, holding other parameters fixed. With the notation of Proposition~\ref{prop:reversal} each gives
+\begin{proof}
+Write $f=y_F$, $t=y_H$, $\xi_j=-\dd y_j/\dd\tau$ and let
+$A_F=-m(f,q)-\lambda F$, $A_H=m(t,q)-\lambda H$. Both are positive by \eqref{eq:strict}. For either $w_\pm(y)=e^{-\alpha_\pm y}$, integration by parts in \eqref{eq:moment} gives the first equality below. Differentiating the original moment with respect to $\tau$ and using \eqref{eq:shift} gives the second.
+\begin{align}
+ A_F w(f)+A_H w(t)&=\int_f^t w(y)m_y(y,q)\,\dd y,\label{eq:weighted}\\
+ A_F w(f)\xi_F+A_H w(t)\xi_H&=\int_f^t w(y)a(y)m_y(y,q)\,\dd y.\notag
+\end{align}
+These identities also hold for linear combinations of the two weights. Let $R_w=w_+/w_-$, a strictly decreasing function. Set
 \[
- A_F\,\partial_F f+A_H e^{-\alpha(t-f)}\partial_F t
-       =-\lambda/\alpha .
+ K_F(y)=w_-(y)[R_w(y)-R_w(t)],\qquad
+ K_H(y)=w_-(y)[R_w(f)-R_w(y)] .
 \]
-Subtracting the positive-root equation from the negative-root equation gives $\partial_F t>0$. Substitution gives $\partial_F f<0$. In the firing region, a larger $F$ therefore raises $N_F$ and lowers $h_F$. It increases total human hours since $\partial_F\log(N_F h_F)=(u_y-1)\partial_F f>0$. At a standard starting schedule the contribution of shorter weeks increases and that of lost positions falls. As $F\uparrow k/\lambda$, \eqref{eq:strict} forces $f\to-\infty$. Thus a firm that dismisses at some $F$ crosses uniquely into inaction as $F$ rises, provided it starts below the hiring threshold. The ordered-pair argument also applies at $F=0$ when $H>0$, the endpoint used in Figure~\ref{fig:firing}.
+Each weight is positive inside the band and zero at the opposite endpoint. Substitution in \eqref{eq:weighted} gives \eqref{eq:average}. The outer inequalities in \eqref{eq:bounds} follow from strict monotonicity of $a$. For the middle one, under the probability density proportional to $K_F m_y$, the strictly increasing functions $a$ and $K_H/K_F$ have strictly positive covariance. The ratio is integrable under this density because the factor $K_F$ cancels. Reweighting by the ratio therefore raises the mean of $a$.
+
+Both workload thresholds rise as the price falls, with the larger response at hiring. The total derivative at an endpoint is
+\[
+\frac{\dd\log h_j}{\dd\tau}=u_y(y_j,q)[a_j-\xi_j].
+\]
+It is negative at firing and positive at hiring. These signs hold at every finite price by Proposition~\ref{prop:band}.
+
+For the global claim, fix $q_0>0$ and put $\bar h=h_F(q_0)$, $\bar w=C'(\bar h)$. For $q\le q_0$ the endpoint schedule is at least $\bar h$. Integrating \eqref{eq:dualPhi} at this fixed schedule gives
+\[
+ y_F(q)\ \ge\ \Phi(\log\bar h,q)
+ \ \ge\ \Phi(\log\bar h,q_0)+a(\bar w/q_0)\log(q_0/q)
+ \ \longrightarrow\ +\infty .
+\]
+The no-AI limit of $y_F$ lies below $y_-$. Continuity and strict monotonicity imply a unique crossing. The hiring threshold stays above $y_-$. Projection and \eqref{eq:shift} give the two branches, which meet continuously.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:allocation}}\label{app:allocation}
+
+\begin{proof}
+For a fixed workforce, \eqref{eq:shift} implies that a lower $q$ reduces $h_1$. Starting from $X=N_0$, the workweek is shorter than standard at every finite price in the inaction region. Equation~\eqref{eq:accounting} gives the first claim.
+
+In the firing region $N_1=Xe^{-y_F}$ and $h_1=\exp u(y_F,q)$. Write $\tau=\log q$ and $\xi_F=-\dd y_F/\dd\tau$. By \eqref{eq:bounds}, $\xi_F>a(y_F)>0$. The response of total hours is
+\begin{equation}\label{eq:net-hours}
+ \frac{\dd\log(N_1 h_1)}{\dd\tau}
+ =\xi_F+u_y\big[a(y_F)-\xi_F\big]
+ =(1-u_y)\xi_F+u_y a(y_F)>0,
+\end{equation}
+where $u_y=1/\Phi_u\in(0,1)$ at the firing boundary. Thus a lower price reduces total hours even though each remaining worker works longer.
+
+Since $h_F<1$ by \eqref{eq:strict}, $N_1$ and the positive difference $\ell_0-\ell_1$ both fall as $q$ falls in the firing region. Their product $\Delta_h$ decreases, while $\Delta_N$ increases. The two branches agree at the crossing, where $N_1=N_0$. Hence $\Delta_h$ is maximized there. As $q\downarrow0$, $N_1=Xe^{-y_F}\to0$. The share $\omega_N$ therefore rises continuously and strictly from zero at $q_c$ to a limit of one, proving the last claim.
+\end{proof}
 
 \subsection{Proof of Corollary~\ref{cor:turnover}}\label{app:flows}
 
@@ -938,6 +945,28 @@ For the finite-horizon comparison both firms start after projection at $x_i=0$, 
 
 If firm 2 dismisses, both states are at zero. If it hires, both are at their upper limits. For every real $c$, the restriction of the signed measure $\dd R$ to $\{s:R_s=c\}$ is zero.\footnote{Apply the chain rule to a primitive of a continuous function bounded by one, equal to one at the specified level and vanishing outside a shrinking neighborhood. The primitive's oscillation tends to zero. Dominated convergence against the variation measure gives the claim on every time interval.} Hence on the simultaneous lower contacts the two proportional dismissal measures agree, and on simultaneous upper contacts the proportional hiring measures agree. Firm 1 can additionally adjust alone. This gives $\dd K_{j,2}\le\dd K_{j,1}$ for each $j$. Finally $N_i=X\exp(-y_{F,i}-x_i)$ and $y_{F,2}>y_{F,1}$ imply $N_2<N_1$. Weighting the measures by their respective headcounts proves the result in levels.
 \end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:match}}\label{app:match}
+
+\begin{proof}
+Write $f=y_F$. Since $h_R\le1<h_H$, neither hires. The retained fraction is $n=N_1/N_0=\min\{1,\exp(y_R-y_F)\}$. A firm dismisses exactly when $h_R<h_F(q)$. This region is an interval of lower prices because $h_F$ rises as $q$ falls. Write $a_R=a(y_R,q)$. Along the matching curve $\dd y_R/\dd\tau=-a_R$. In the dismissal region $a_R<a_F<\xi_F$ and $h_1=h_F$, so
+\begin{align*}
+ \frac{\dd\log n}{\dd\tau}&=\xi_F-a_R>0,\\
+ \frac{\dd\log h_1}{\dd\tau}&=u_y(f,q)(a_F-\xi_F)<0,\\
+ \frac{\dd\log(nh_1)}{\dd\tau}
+   &=(1-u_y(f,q))(\xi_F-a_F)+(a_F-a_R)>0 .
+\end{align*}
+Outside this region $n=1$ and $h_1=h_R$. Continuity at its endpoint and at the no-AI limit gives the stated rankings.
+\end{proof}
+
+\subsection{A change in the cost of dismissal}\label{app:F}
+
+Differentiate the two moment equations with respect to $F$, holding other parameters fixed. With the notation of Proposition~\ref{prop:reversal} each gives
+\[
+ A_F\,\partial_F f+A_H e^{-\alpha(t-f)}\partial_F t
+       =-\lambda/\alpha .
+\]
+Subtracting the positive-root equation from the negative-root equation gives $\partial_F t>0$. Substitution gives $\partial_F f<0$. In the firing region, a larger $F$ therefore raises $N_F$ and lowers $h_F$. It increases total human hours since $\partial_F\log(N_F h_F)=(u_y-1)\partial_F f>0$. At a standard starting schedule the contribution of shorter weeks increases and that of lost positions falls. As $F\uparrow k/\lambda$, \eqref{eq:strict} forces $f\to-\infty$. Thus a firm that dismisses at some $F$ crosses uniquely into inaction as $F$ rises, provided it starts below the hiring threshold. The ordered-pair argument also applies at $F=0$ when $H>0$, the endpoint used in Figure~\ref{fig:firing}.
 
 \section{A technology for which the reversal fails}\label{app:counter}
 
