@@ -6,6 +6,10 @@ __pycache__/
 .ruff_cache/
 .mypy_cache/
 .pyright/
+.cache
+build/
+dist/
+*.egg-info/
 
 # 本地配置和凭据
 configs/local.yaml

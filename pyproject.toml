@@ -1,24 +1,103 @@
 [project]
-name = "research-template"
+name = "AILaborModel"
 version = "0.1.0"
-description = "A reusable template for data-driven research projects."
-readme = "README.md"
-requires-python = ">=3.12,<3.13"
-dependencies = []
+description = "Leisure, Unemployment, and Artificial Intelligence"
+requires-python = ">=3.13.15"
+dependencies = ["matplotlib>=3.10"]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
-    "ruff>=0.6",
+  "pyright>=1.1.409",
+  "pytest>=8.0.0",
+  "ruff>=0.6.0",
+  "ty>=0.0.56",
 ]
 
-[tool.pytest.ini_options]
-pythonpath = ["src", "."]
-testpaths = ["tests"]
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["ai_labor*"]
 
 [tool.ruff]
+target-version = "py313"
 line-length = 100
-target-version = "py312"
+src = ["src"]
+include = ["src/**/*.py", "scripts/**/*.py", "tests/**/*.py", "pyproject.toml"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I"]
+select = [
+  "E",   # pycodestyle 错误
+  "F",   # Pyflakes 逻辑问题
+  "I",   # import 排序
+  "B",   # flake8-bugbear 常见 bug
+  "UP",  # Python 版本升级建议
+  "SIM", # 简化明显冗余写法
+  "RUF", # Ruff 自身规则
+]
+ignore = [
+  "E501", # 行宽交给 formatter 和人工判断，避免研究代码中的长路径/SQL 被机械拆分。
+  "RUF002", # 项目要求中文注释与文档字符串，允许其中使用中文标点。
+  "RUF003", # 项目要求中文注释，允许注释中使用中文标点。
+]
+unfixable = ["F401"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+docstring-code-format = true
+
+[tool.pyright]
+include = ["src", "scripts", "tests"]
+exclude = [
+  "**/__pycache__",
+  "**/.*",
+  "**/node_modules",
+  ".venv",
+  "data",
+  "out",
+  "paper",
+  "review",
+  "tmp",
+]
+extraPaths = ["src"]
+pythonVersion = "3.13"
+pythonPlatform = "Darwin"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.ty.environment]
+python = ".venv"
+python-version = "3.13"
+python-platform = "darwin"
+extra-paths = ["src"]
+
+[tool.ty.src]
+include = ["src", "scripts", "tests"]
+exclude = [
+  ".venv",
+  "data",
+  "out",
+  "paper",
+  "review",
+  "tmp",
+]
+respect-ignore-files = true
+
+[tool.ty.terminal]
+output-format = "concise"
+error-on-warning = false
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = [
+  "-ra",
+  "--strict-config",
+  "--strict-markers",
+]
