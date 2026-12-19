@@ -140,7 +140,9 @@ def _floor_costs(q: float, years: float, panels: int) -> tuple[Interval, Interva
     # For the fixed floor, integrate H d(N-1) by parts and use V_N <= H at T.
     # Ignoring subsequent dismissal costs, the gain from extra staff is at
     # most the discounted pointwise profit gain net of (r+delta)H per job.
-    # This is the hiring tail extended down to m(y*)=(r+delta)H.
+    # L^B = D_B + P_B + hire_fixed. The same tail above y_H enters U_B,
+    # so it cancels in L^B - U_B. Here extra = U_B - hire_fixed integrates
+    # only from y_* (where m = (r+delta)H) to y_H.
     start = tech.workload(log1p(DISCOUNT * HIRE / tech.fixed_cost) / tech.power)[0]
     extra = 0.0
     if start < min(hire, radius):

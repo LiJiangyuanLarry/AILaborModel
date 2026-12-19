@@ -1035,7 +1035,13 @@ For a prescribed path \(B\), the first term evaluated at \(B\) and integrated in
   X_s\int_{y_*}^{\infty}e^{-z}[m(z)-\lambda H]\,
   \mathbf{1}_{\{\log(X_s/B_s)>z\}}\,\dd z .
 \]
-Since \(m(t)>\lambda H\), the lower limit is below \(t\). The replacement term follows from \(H-D(y)=\int_f^t D_y(z)\mathbf{1}_{\{y<z\}}\,\dd z\). All integrands are nonnegative. Applying the discounted It\^o formula under each restriction and using \(V\) at horizon \(T\) gives \eqref{eq:wait} and \eqref{eq:fix}. Continuity of their expected integrands at zero justifies the derivative in Proposition~\ref{prop:cost}. In particular \(\pi\) is bounded above by frictionless profit proportional to \(X\) and below by \(-kN\). Together with the linear extensions of \(V\) this bounds the residual by a constant times \(X+N\).
+Since \(m(t)>\lambda H\), we have \(y_*<t\). Subtracting \(U_B\) from \(L^B\) cancels the common hiring loss above \(t\), leaving
+\[
+  L^B-U_B=D_B+P_B-\E\int_0^T e^{-rs}X_s
+  \int_{y_*}^{t} e^{-z}[m(z)-\lambda H]\,
+  \mathbf{1}_{\{\log(X_s/B_s)>z\}}\,\dd z\,\dd s .
+\]
+The replacement term follows from \(H-D(y)=\int_f^t D_y(z)\mathbf{1}_{\{y<z\}}\,\dd z\). All integrands are nonnegative. Applying the discounted It\^o formula under each restriction and using \(V\) at horizon \(T\) gives \eqref{eq:wait} and \eqref{eq:fix}. Continuity of their expected integrands at zero justifies the derivative in Proposition~\ref{prop:cost}. In particular \(\pi\) is bounded above by frictionless profit proportional to \(X\) and below by \(-kN\). Together with the linear extensions of \(V\) this bounds the residual by a constant times \(X+N\).
 
 Let \(b_i=\delta-\nu^2/2\) under the pause and \(b_i=-\nu^2/2\) at fixed employment. For time \(s>0\), \(y_s\) has mean \(b_i s\) and variance \(\nu^2s\). Completing the square gives
 \[
