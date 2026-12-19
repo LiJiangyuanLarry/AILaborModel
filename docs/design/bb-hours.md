@@ -93,10 +93,10 @@ $$
 
 ## 三、数值例子与检验
 
-运行[计算程序](../../src/research/bb_hours.py)生成[四国两期共 40 组情景](../../data/results/bb_hours.csv)。
+用[保底工时模型](../../src/ai_labor/models/orders.py)计算四国两期的 40 组情景。在仓库根目录运行以下命令，逐行查看 [`order_shocks()`](../../src/ai_labor/experiments/historical.py) 返回的结果。
 
 ~~~powershell
-uv run --no-project --python 3.12 -m src.research.bb_hours
+uv run --locked python -c "from ai_labor.experiments.historical import order_shocks; print(*order_shocks(), sep='\n')"
 ~~~
 
 借用 BB 表 1 的需求参数作为订单增速和波动率，其余参数沿用复现值。这里改变了需求变量的经济含义，结果仅用于机制比较。下表使用法国第一期参数，$g=0.006$，$\sigma=0.065$，$\delta=0.127$，$H=0.083$，$F=0.687$，$r=0.15$。生产率提高 25%，每周标准工时取 40 小时。

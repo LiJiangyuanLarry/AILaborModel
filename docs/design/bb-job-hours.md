@@ -86,10 +86,10 @@ $$
 
 ## 3. 数值对照
 
-运行[计算程序](../../src/research/bb_job_hours.py)生成[60 组结果](../../data/results/bb_job_hours.csv)。
+用[无 AI 就业与工时模型](../../src/ai_labor/models/job_hours.py)计算60 组需求与生产率冲击。在仓库根目录运行以下命令，逐行查看 [`job_shocks()`](../../src/ai_labor/experiments/historical.py) 返回的结果。
 
 ~~~powershell
-uv run --no-project --python 3.12 -m src.research.bb_job_hours
+uv run --locked python -c "from ai_labor.experiments.historical import job_shocks; print(*job_shocks(), sep='\n')"
 ~~~
 
 取 $\mu=0.6,r=0.15,H=0.083$。初始 $N_-=X_0=1$、每周 40 小时。表中取 $p=2$，保持 $A$ 不变，一次改变需求水平 $Z$，未来增速与波动率保持原值。示例参数为 $\theta_z=\theta_a=0,\sigma_z=0.10,\delta=0.02$。调整成本以标准年度报酬计。

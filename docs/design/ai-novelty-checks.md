@@ -1,6 +1,6 @@
 # 第二轮审稿技术附记
 
-[回到审稿报告](ai-novelty-review.md) · [现稿](../../paper/ai_labor.tex) · [对照实验脚本](../../scripts/ai_matched_review.py) · [保岗成本界限脚本](../../scripts/retention_bounds.py)
+[回到审稿报告](ai-novelty-review.md) · [现稿](../../paper/ai_labor.tex) · [配对实验](../../src/ai_labor/experiments/comparisons.py) · [保岗成本界限](../../src/ai_labor/models/retention.py)
 
 本文保留审稿时的推导、编号和数值。主稿已进一步推广命题 3，收紧固定人数下限的成本界，并解出自然流失下限的精确成本。最新结果见[第二轮大修说明](ai-second-revision.md)。数值均使用本项目参数，不是实证估计。
 
@@ -119,11 +119,10 @@ $$
 
 ## 复核方式
 
-在仓库根目录运行以下一次性脚本，不会改写主稿或原始结果表。
+以下数值记录了审稿时两项独立复核的结果。一次性脚本已移除。在仓库根目录运行下列命令，可检查现有模型的配对条件和保岗成本界限。
 
 ```powershell
-uv run --no-project --python 3.12 -m scripts.ai_matched_review
-uv run --no-project --python 3.12 -m scripts.retention_bounds
+uv run --locked pytest -q tests/experiments/test_comparisons.py tests/models/test_retention.py
 ```
 
 第一项检查六组参数、六个价格的匹配结果和符号，1,024 与 2,048 分段的最大变动约 $1.12\times10^{-11}$。第二项对两个期限、四个价格和无 AI 比较两条路径的界，256 与 512 分段下报告量的最大变动约 $1.36\times10^{-8}$ 个百分点。网格变化仅为数值稳定性检查。第三、四节为解析推导。

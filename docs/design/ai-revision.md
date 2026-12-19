@@ -2,7 +2,7 @@
 
 > 首轮修订记录。最新模型、引言、数表和保岗成本口径见[第二轮大修说明](ai-second-revision.md)。文末保留复现命令。
 
-2026-12-17　[论文 PDF](../../paper/ai_labor.pdf) · [LaTeX 源稿](../../paper/ai_labor.tex) · [大修前的模拟审稿意见](ai-referee-report.md)
+2026-12-17　[编译论文](../../README.md#编译论文) · [LaTeX 源稿](../../paper/ai_labor.tex) · [大修前的模拟审稿意见](ai-referee-report.md)
 
 ## 一、这篇文章回答什么问题
 
@@ -86,30 +86,11 @@ $$
 
 ## 五、复现
 
-从仓库根目录执行，使用 Python 3.12。首条命令生成 54 组基础结果，第二条生成正文表格和作图数据。长期流量由 [adjustment_rates](../../src/research/bb_ai.py) 计算，有限期价值由 [bb_retention.py](../../src/research/bb_retention.py) 计算。测试包括重新生成并比对表格、边界比较静态、积分收敛、短期极限及不同漂移下的流量公式。
+在仓库根目录生成 12 张表的数据行和 4 张矢量图，再运行测试。长期流量见 [adjustment_rates](../../src/ai_labor/models/adjustment.py)，有限期价值见 [retention.py](../../src/ai_labor/models/retention.py)。测试覆盖边界比较静态、积分收敛、短期极限、不同漂移下的流量公式和论文图表。
 
-```powershell
-uv run --no-project --python 3.12 -m src.research.bb_ai
-uv run --no-project --python 3.12 -m src.research.paper_ai
-uv run --frozen python -m pytest -q
+```sh
+uv run --locked python scripts/generate_paper.py
+uv run --locked pytest -q
 ```
 
-主稿引用的四张矢量图已附。若重新生成图形数据，在仓库根目录运行以下 PowerShell 命令。主稿已使用 BibTeX，文献依据和三刊格式切换见[模型假设的依据与引文格式](ai-references.md)。
-
-```powershell
-$out = (New-Item -ItemType Directory -Force -Path outputs/out/revision).FullName
-Push-Location paper/figures
-try {
-    foreach ($name in 'savings','price','demand','firing') {
-        pdflatex -interaction=nonstopmode -halt-on-error "-output-directory=$out" "$name.tex"
-        if ($LASTEXITCODE -ne 0) { throw "Figure failed $name" }
-        Copy-Item -LiteralPath "$out/$name.pdf" -Destination .
-    }
-} finally { Pop-Location }
-Push-Location paper
-try {
-    latexmk -pdf -halt-on-error "-outdir=$out" ai_labor.tex
-    if ($LASTEXITCODE -ne 0) { throw "Paper compilation failed" }
-    Copy-Item -LiteralPath "$out/ai_labor.pdf" -Destination .
-} finally { Pop-Location }
-```
+编译主稿需要 LaTeX 和 BibTeX。参见[主稿编译步骤](../../README.md#编译论文)与[三刊文献格式说明](ai-references.md)。

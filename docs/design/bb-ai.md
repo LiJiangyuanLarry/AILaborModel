@@ -88,10 +88,10 @@ $$
 
 ## 4. 数值例子
 
-运行[求解程序](../../src/research/bb_ai.py)生成[54 组独立实验](../../data/results/bb_ai.csv)。
+用[动态就业模型](../../src/ai_labor/models/adjustment.py)计算三种环境、三种替代弹性和六种 AI 价格下的 54 组算例。在仓库根目录运行以下命令，逐行查看 [`adoption_grid()`](../../src/ai_labor/experiments/adoption.py) 返回的结果。
 
 ~~~powershell
-uv run --no-project --python 3.12 -m src.research.bb_ai
+uv run --locked python -c "from ai_labor.experiments.adoption import adoption_grid; print(*adoption_grid(), sep='\n')"
 ~~~
 
 沿用主线一的初始条件 $X=N=h=1$，每周 40 小时，$\mu=0.6,p=2,r=0.15,H=0.083$。低解雇成本示例取 $\theta_z=\theta_a=0,\sigma_z=0.10,\delta=0.02,F=0.05$。表中 $\sigma=4$，$q$ 相对于标准人工边际成本计价。初始岗位和产出均设为 100，目标岗位指无招聘和解雇成本时的选择。

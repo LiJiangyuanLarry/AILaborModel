@@ -2,13 +2,13 @@
 
 ## 复现范围
 
-Bentolila 与 Bertola（1990），[原文](../literature/bb.pdf)，第 383–390、395–397 页。运行以下命令，从表 1 参数重新计算表 2 和第 397 页报告的均值变化。只使用 Python 3.12 标准库。
+Bentolila 与 Bertola（1990），[原文](../literature/bb.pdf)，第 383–390、395–397 页。运行以下命令，从表 1 参数重新计算表 2 和第 397 页报告的均值变化。
 
 ~~~powershell
-uv run --no-project --python 3.12 python src/research/bb.py
+uv run --locked python -c "from ai_labor.experiments.historical import replicate_bb; print(*replicate_bb(), sep='\n')"
 ~~~
 
-[求解代码](../../src/research/bb.py)将参数和原文比较值分别录入。[逐项对照](../../data/results/bb.csv)中 base 和 new 为水平，pct 和 BB_pct 为相对变化百分数，gap_pp 为计算值减原文值（百分点）。第一期为 1961–1973 年，第二期为 1975–1986 年。单项实验每次仅替换一个第一期参数，all 同时替换五个。固定 $A=Z=w=1$，$\mu=0.6$，$r=0.15$，$H=0.083$。
+[模型参数](../../src/ai_labor/parameters.py)与[原文比较值](../../src/ai_labor/experiments/historical.py)分别录入。[求解代码](../../src/ai_labor/models/bb.py)计算就业边界和均值。`replicate_bb()` 返回 52 组对照，其中 `base` 和 `new` 为水平，`pct` 和 `bb_pct` 为相对变化百分数，`gap_pp` 为计算值减原文值（百分点）。第一期为 1961–1973 年，第二期为 1975–1986 年。单项实验每次仅替换一个第一期参数，all 同时替换五个。固定 $A=Z=w=1$，$\mu=0.6$，$r=0.15$，$H=0.083$。
 
 ### 求解与核验
 
