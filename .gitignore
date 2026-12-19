@@ -64,14 +64,13 @@ db.sqlite3-journal
 db.sqlite3-wal
 db.sqlite3-shm
 
-<<<<<<< HEAD
 # 操作系统和编辑器生成文件
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 docs/AI论文项目交接任务书.docx
-=======
+
 # Flask stuff:
 instance/
 .webassets-cache
@@ -237,4 +236,3 @@ out/
 # Rebuilt by scripts/generate_paper.py
 /paper/figures/*.pdf
 /paper/tables/*.tex
->>>>>>> 266ac950115862403fca22f5f8e5c1dfa27d5794
