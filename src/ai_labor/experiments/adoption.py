@@ -84,4 +84,12 @@ def price_curve(crossings: Thresholds, extra_prices: tuple[float, ...]) -> list[
 
 
 def firing_curve() -> list[CurvePoint]:
-    return [CurvePoint(i / 400, impact(replace(BASE, firing=i / 400), 1.0)) for i in range(121)]
+    """Include the cost at which the firm first retains its entire workforce."""
+
+    def outcome(cost: float) -> Impact:
+        return impact(replace(BASE, firing=cost), 1.0)
+
+    costs = [i / 400 for i in range(121)]
+    threshold = bisect(lambda cost: outcome(cost).jobs < 100, costs[0], costs[-1], 35)
+    costs.append(threshold)
+    return [CurvePoint(cost, outcome(cost)) for cost in sorted(costs)]

@@ -7,7 +7,14 @@ from ai_labor.paper.tables import TableData
 def test_grids_and_crossings(paper_data: tuple[TableData, Curves]) -> None:
     _, curves = paper_data
     assert len(curves.prices) == len(curves.demand) == 125
-    assert len(curves.firing) == 121
+    assert len(curves.firing) == 122
+    firing = {point.x: point.outcome for point in curves.firing}
+    assert list(firing) == sorted(firing)
+    (threshold,) = firing.keys() - {i / 400 for i in range(121)}
+    assert threshold == pytest.approx(0.2045656204, abs=1e-9)
+    kink = firing[threshold]
+    assert kink.jobs == pytest.approx(100, abs=1e-8)
+    assert kink.firing_hours == pytest.approx(kink.retained_hours, abs=1e-9)
     assert curves.demand[0].demand_jobs == pytest.approx(78.260057685, abs=1e-9)
     assert curves.firing[0].outcome.jobs == pytest.approx(81.328674650, abs=1e-9)
     assert curves.firing[-1].outcome.jobs == 100
