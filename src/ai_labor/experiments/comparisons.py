@@ -67,6 +67,10 @@ def matched_outcomes(
 
 def price_for_week(week: float) -> float:
     """Find the AI price making the conditional schedule optimal at X=N0=1."""
+    if not 0 < week <= WEEK:
+        raise ValueError(f"The retained workweek must be in (0, {WEEK:g}]")
+    if week == WEEK:
+        return inf
     labor = Technology(inf)
     h = week / WEEK
     sigma, epsilon = labor.substitution, labor.demand_elasticity

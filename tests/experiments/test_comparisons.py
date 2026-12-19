@@ -1,4 +1,4 @@
-from math import log
+from math import inf, log
 
 import pytest
 
@@ -37,6 +37,13 @@ def test_matched_comparison(p: float, c: float, sigma: float) -> None:
             assert nd > na and hd < ha and nd * hd > na * ha and gd < ga
         else:
             assert (nd, hd, ha, gd, ga) == pytest.approx((100, shared, shared, 0, 0))
+
+
+def test_retained_week_price_domain() -> None:
+    assert price_for_week(40) == inf
+    for week in (-1, 0, 41):
+        with pytest.raises(ValueError):
+            price_for_week(week)
 
 
 def test_matched_38_hour_week_and_alternative_target() -> None:
