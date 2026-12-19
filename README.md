@@ -15,18 +15,7 @@ uv run --locked python scripts/generate_paper.py
 - `paper/tables/` 下的 12 份 `.tex` 包含基准参数和各表的数据行。主稿保留标题、列名、注释及引用标签。
 - `paper/figures/` 下的 `demand.pdf`、`savings.pdf`、`price.pdf` 和 `firing.pdf` 由 Matplotlib 直接绘制。生成图表只需要 Python 环境。
 
-## 编译论文
-
-先生成图表，再在仓库根目录执行以下命令。编译主稿需要 `latexmk`、pdfLaTeX 和 BibTeX。
-
-```sh
-cd paper
-latexmk -pdf -halt-on-error -outdir=../.cache/manuscript ai_labor.tex
-cd ..
-```
-
-编译结果位于 `.cache/manuscript/ai_labor.pdf`。只改正文或书目时，可沿用现有图表。[引文格式说明](docs/design/ai-references.md)列出了三个期刊版本的编译方式。
-
+## 
 ## 修改模型或实验
 
 | 想做的事 | 从这里入手 |
@@ -66,15 +55,3 @@ monitoring = historical.monitoring_shocks()  # 40 组监督机制
 jobs = historical.job_shocks()             # 60 组无 AI 就业和工时
 adoption = adoption_grid()                 # 54 组 AI 价格实验
 ```
-
-## 检查代码与结果
-
-```sh
-uv run --locked ruff check src scripts tests
-uv run --locked ruff format --check src scripts tests
-uv run --locked ty check src scripts tests
-uv run --locked pyright src scripts tests
-uv run --locked pytest -q
-```
-
-[测试](tests/)涵盖数值方法、经济模型、实验结论、图表内容和主稿引用。图表测试使用 pytest 临时目录。测试期间无需编译 LaTeX。
