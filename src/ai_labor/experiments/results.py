@@ -1,6 +1,7 @@
 """Economic quantities shared by the experiments. All employment indices start at 100."""
 
 from dataclasses import dataclass
+from math import nan
 
 from ai_labor.parameters import WEEK, Regime
 
@@ -17,10 +18,11 @@ class Impact:
     hiring_hours: float
     ai_services: float
     output: float
+    initial_week: float = WEEK
 
     @property
     def total_hours(self) -> float:
-        return self.jobs * self.weekly_hours / WEEK
+        return self.jobs * self.weekly_hours / self.initial_week
 
     @property
     def lost(self) -> float:
@@ -30,7 +32,7 @@ class Impact:
     @property
     def shorter(self) -> float:
         """Percentage points saved by shorter weeks for the retained workforce."""
-        return self.jobs * (WEEK - self.weekly_hours) / WEEK
+        return self.jobs * (self.initial_week - self.weekly_hours) / self.initial_week
 
     @property
     def saved(self) -> float:
@@ -38,8 +40,9 @@ class Impact:
 
     @property
     def job_share(self) -> float:
-        """Percentage contribution of headcount when total hours change."""
-        return 100 * self.lost / self.saved
+        """Percentage of hours saved through job cuts, undefined without positive savings."""
+        saved = self.saved
+        return 100 * self.lost / saved if saved > 0 else nan
 
 
 @dataclass(frozen=True)

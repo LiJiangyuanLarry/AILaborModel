@@ -1,4 +1,4 @@
-from math import isclose, isinf
+from math import inf, isclose, isinf, isnan, log
 
 import pytest
 
@@ -30,6 +30,33 @@ def test_all_inputs_and_first_order_conditions() -> None:
             assert x.weekly_hours == (x.firing_hours if n < 1 else x.hiring_hours)
         if sigma == 2.5 or isinf(q):
             assert (n, h) == (1, 1)
+
+
+@pytest.mark.parametrize("price,sigma", [(inf, 4), (1, 2.5), (1, 1.5)])
+def test_job_share_requires_positive_savings(price: float, sigma: float) -> None:
+    x = impact(BASE, price, sigma=sigma)
+    assert x.saved <= 0
+    assert isnan(x.job_share)
+
+
+@pytest.mark.parametrize("week", [0, -1, inf])
+def test_invalid_initial_week(week: float) -> None:
+    with pytest.raises(ValueError, match="initial workweek"):
+        impact(BASE, 1, initial_week=week)
+
+
+def test_hours_relative_to_inherited_week() -> None:
+    state = 3.5 * log(38 / 40)
+    x = impact(BASE, 1, state=state, initial_week=38)
+    assert x.shorter == pytest.approx(-0.34162509, abs=1e-8)
+    assert x.total_hours == pytest.approx(x.jobs * x.weekly_hours / 38)
+    assert x.saved == pytest.approx(100 - x.total_hours)
+    assert x.job_share > 100
+    # The same post-shock state can also follow a demand contraction from 40 hours.
+    demand = impact(BASE, 1, state=state)
+    assert demand.shorter > 0
+    assert demand.jobs == x.jobs
+    assert x.output == pytest.approx(demand.output * 40 / 38)
 
 
 def test_saved_hours_and_thresholds() -> None:

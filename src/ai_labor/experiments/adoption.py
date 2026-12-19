@@ -23,21 +23,26 @@ def impact(
     panels: int = 512,
     curvature_share: float = BENCHMARK.curvature_share,
     state: float = 0.0,
+    initial_week: float = WEEK,
 ) -> Impact:
-    """Optimal headcount and weekly schedules at state = log(X/N0)."""
+    """Adjust at post-shock log(X/N0), indexing quantities to the pre-shock week."""
+    if not 0 < initial_week < inf:
+        raise ValueError("The initial workweek must be finite and positive")
     tech = Technology(price, substitution=sigma, power=power, curvature_share=curvature_share)
     band = hours_band(regime, tech, panels=panels)
     decision = adjust(tech, band, state)
-    services, output = tech.production(decision.jobs * decision.hours, decision.hours)
+    services, bundle = tech.production(decision.jobs * decision.hours, decision.hours)
+    scale = 100 * WEEK / initial_week
     return Impact(
+        initial_week=initial_week,
         target_jobs=100 * decision.target,
         jobs=100 * decision.jobs,
         weekly_hours=WEEK * decision.hours,
         retained_hours=WEEK * decision.desired,
         firing_hours=WEEK * decision.lower,
         hiring_hours=WEEK * decision.upper,
-        ai_services=100 * services,
-        output=100 * output,
+        ai_services=scale * services,
+        output=scale * bundle,
     )
 
 

@@ -47,13 +47,13 @@ def initial_conditions(week: float) -> InitialConditions:
     if abs(gap) > 1e-8:
         raise ArithmeticError("The firing threshold is outside the search range")
     _, quantity = replace(labor, ai_price=q).production(floor, floor)
-    result = impact(BASE, 1, state=state, panels=4096)
+    result = impact(BASE, 1, state=state, initial_week=week, panels=4096)
     return InitialConditions(
         q,
         100 * (quantity * WEEK / week - 1),
         result.jobs,
         result.weekly_hours,
-        result.jobs * (week - result.weekly_hours),
+        result.shorter * week,  # Weekly hours saved per 100 initial employees.
     )
 
 
