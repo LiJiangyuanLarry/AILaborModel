@@ -55,12 +55,15 @@ def employment(
     hiring_limit = (mu / u) ** power
     firing_limit = (mu / d) ** power
 
-    # Integrate eq. (12) in log MRPL, measuring distance down from u.
+    # Integrate eq. (12) from the end with higher density to avoid exponential overflow.
     def integral(exponent: float) -> float:
         return -expm1(-width * exponent) / exponent if exponent else width
 
     exponent = 2 * slope / variance
-    mean = hiring_limit * integral(exponent - power) / integral(exponent)
+    if exponent < 0:
+        mean = firing_limit * integral(power - exponent) / integral(-exponent)
+    else:
+        mean = hiring_limit * integral(exponent - power) / integral(exponent)
     if not hiring_limit <= mean <= firing_limit or abs(d * top - upper_value) > 1e-10:
         raise ArithmeticError("Inconsistent BB solution")
     return hiring_limit, firing_limit, mean

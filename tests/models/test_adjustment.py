@@ -9,6 +9,16 @@ from ai_labor.models.technology import Technology
 from ai_labor.parameters import BASE, BENCHMARK, REGIMES, Regime
 
 
+@pytest.mark.parametrize(
+    "price,low,high",
+    [(inf, 0.9914193235, 1.0786725984), (1, 0.9914270480, 1.0709615494)],
+)
+def test_narrow_shocks_with_negative_growth(price: float, low: float, high: float) -> None:
+    # Independent moment solutions in hours, integrating the marginal profit derivative.
+    regime = replace(BASE, demand=-0.1, volatility=0.005)
+    assert hours_band(regime, Technology(price)) == pytest.approx((low, high), abs=1e-9)
+
+
 @pytest.mark.parametrize("sigma", [1.5, 4.0])
 def test_marginal_value_at_hiring(sigma: float) -> None:
     # Integrate the original ODE by RK4, independently of the moment quadrature.
