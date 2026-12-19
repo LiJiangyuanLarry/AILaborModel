@@ -90,10 +90,10 @@ $$
 
 ## 4. 相同生产率冲击下的对照
 
-[计算程序](../../src/research/bb_monitoring.py)生成[四国两期的 40 组结果](../../data/results/bb_monitoring.csv)。
+用[监督与激励模型](../../src/ai_labor/models/monitoring.py)计算四国两期的 40 组监督实验。在仓库根目录运行以下命令，逐行查看 [`monitoring_shocks()`](../../src/ai_labor/experiments/historical.py) 返回的结果。
 
 ~~~powershell
-uv run --no-project --python 3.12 -m src.research.bb_monitoring
+uv run --locked python -c "from ai_labor.experiments.historical import monitoring_shocks; print(*monitoring_shocks(), sep='\n')"
 ~~~
 
 沿用法国第一期的订单与调整成本参数。取 $B=0.3,\psi=0.1,c=0.6$，使 $P=0.4$，与上一版两部制示例的固定部分相同。标准工时每周 40 小时，AI 提效 25%。核验参数用于区分机制，未作经验估计。下表工资按满班参与工资 $P+c=1$ 计，概率均指省略复核时被发现的条件概率。

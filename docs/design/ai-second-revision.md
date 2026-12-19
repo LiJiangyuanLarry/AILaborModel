@@ -1,6 +1,6 @@
 # 第二轮大修说明
 
-[论文 PDF](../../paper/ai_labor.pdf) · [LaTeX 主稿](../../paper/ai_labor.tex) · [第二轮审稿报告](ai-novelty-review.md) · [文献与编译](ai-references.md)
+[编译论文](../../README.md#编译论文) · [LaTeX 主稿](../../paper/ai_labor.tex) · [第二轮审稿报告](ai-novelty-review.md) · [文献与编译](ai-references.md)
 
 ## 先读哪几处
 
@@ -33,12 +33,11 @@
 
 第 4.6 节表 7–8 分别改变用工成本和初始排班。第 3.5 节按初始就业人数加权计算跨企业的裁员暴露，第 4.7 节讨论如何用员工记录追踪失业风险。下一步应以岗位可取消成本、缩时工资、AI 支出和扩产幅度共同约束参数，并用采用前信息预测边界距离。
 
-[表图生成](../../src/research/paper_ai.py)沿用 54 组基础结果。[反例](../../src/research/bb_counterexample.py)复用边界求解器并独立积分两个核。[保岗估值](../../src/research/bb_retention.py)分别输出指定路径、可扩招的自然流失下限与固定下限。旧审稿脚本保留当时口径，最新保岗结果以表 6 为准。
+[图表生成程序](../../src/ai_labor/paper/build.py)运行正文所需的基准算例。完整的 54 组实验可用 [adoption_grid()](../../src/ai_labor/experiments/adoption.py) 复现。[反例](../../src/ai_labor/models/counterexample.py)复用边界求解器并独立积分两个核。[保岗估值](../../src/ai_labor/models/retention.py)分别报告指定路径、可扩招的自然流失下限与固定下限。审稿记录沿用当时口径，最新保岗结果以表 6 为准。
 
 ```powershell
-uv run --no-project --python 3.12 -m src.research.bb_ai
-uv run --no-project --python 3.12 -m src.research.paper_ai
-uv run --frozen python -m pytest -q
+uv run --locked python scripts/generate_paper.py
+uv run --locked pytest -q
 ```
 
-图形和主稿的构建命令见[首轮说明的复现部分](ai-revision.md#五复现)与[三刊文献格式说明](ai-references.md)。已有四张矢量图，仅修改文字或书目时直接编译主稿即可。
+图形和主稿的构建命令见[首轮说明的复现部分](ai-revision.md#五复现)与[三刊文献格式说明](ai-references.md)。首次生成图表后，仅修改文字或书目时可直接编译主稿。

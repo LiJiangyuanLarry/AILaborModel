@@ -1,0 +1,2 @@
+import * as A from 'file:///C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs';
+for (let q of ['DocumentFile','layoutDocumentPages','renderRenderedDocumentPage','paintRenderedDocumentPage','drawDocumentToCtx']) console.log(q,A[q].toString().slice(0,670));console.log(Object.getOwnPropertyNames(A.DocumentModel.prototype));

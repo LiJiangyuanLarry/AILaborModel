@@ -107,10 +107,10 @@ $$
 
 ## 4. 数值实验
 
-运行[合同选择程序](../../src/research/bb_contracts.py)生成[四国两期、四种固定补偿占比的两类合同对照](../../data/results/bb_contracts.csv)。
+用[合同选择模型](../../src/ai_labor/models/contracts.py)计算四国两期、四种固定补偿占比下的 64 组合同对照。在仓库根目录运行以下命令，逐行查看 [`contract_shocks()`](../../src/ai_labor/experiments/historical.py) 返回的结果。
 
 ~~~powershell
-uv run --no-project --python 3.12 -m src.research.bb_contracts
+uv run --locked python -c "from ai_labor.experiments.historical import contract_shocks; print(*contract_shocks(), sep='\n')"
 ~~~
 
 借用 BB 法国第一期参数描述订单与人员流动，$g=0.006$、$\sigma=0.065$、$\delta=0.127$、$H=0.083$、$F=0.687$、$r=0.15$。将 $B+c$ 归一为 1，以一份全职工作的年度最低可接受报酬为货币单位。示例取 $B=0.4,c=0.6$，标准周工时 40 小时。参数用于机制比较。

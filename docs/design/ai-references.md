@@ -38,16 +38,15 @@
 
 ## 从仓库根目录编译
 
-已附四张矢量图，只改文字或书目时可以直接运行下列 PowerShell 命令。仅需主稿时将循环中的期刊列表缩为 `'JF'`。三个版本使用各自的作业名，避免切换样式时沿用旧的辅助文件。
+首次编译或修改模型后，先运行 `uv run --locked python scripts/generate_paper.py`。仅修改文字或书目时，可直接运行下列 PowerShell 命令。仅需主稿时将循环中的期刊列表缩为 `'JF'`。三个版本使用各自的作业名，避免切换样式时沿用旧的辅助文件。
 
 ```powershell
-$out = (New-Item -ItemType Directory -Force -Path outputs/out/references).FullName
+$out = (New-Item -ItemType Directory -Force -Path .cache/references).FullName
 Push-Location paper
 try {
     foreach ($style in 'JF','RFS','JFE') {
         latexmk -pdf -halt-on-error "-outdir=$out" "-jobname=ai_labor_$style" "-usepretex=\def\refstyle{$style}" ai_labor.tex
         if ($LASTEXITCODE -ne 0) { throw "Compilation failed for $style" }
     }
-    Copy-Item -LiteralPath "$out/ai_labor_JF.pdf" -Destination ai_labor.pdf
 } finally { Pop-Location }
 ```
