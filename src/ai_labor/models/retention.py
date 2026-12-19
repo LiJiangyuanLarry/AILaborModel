@@ -3,7 +3,7 @@
 from collections.abc import Iterator
 from functools import lru_cache
 from itertools import pairwise
-from math import erfc, exp, inf, isfinite, log, log1p, sqrt
+from math import erfc, exp, inf, isfinite, log, sqrt
 
 from ai_labor.numerics import simpson_weights
 from ai_labor.parameters import BASE, BENCHMARK
@@ -143,7 +143,7 @@ def _floor_costs(q: float, years: float, panels: int) -> tuple[Interval, Interva
     # L^B = D_B + P_B + hire_fixed. The same tail above y_H enters U_B,
     # so it cancels in L^B - U_B. Here extra = U_B - hire_fixed integrates
     # only from y_* (where m = (r+delta)H) to y_H.
-    start = tech.workload(log1p(DISCOUNT * HIRE / tech.fixed_cost) / tech.power)[0]
+    start = tech.workload(tech.log_hours_at_marginal_profit(DISCOUNT * HIRE))[0]
     extra = 0.0
     if start < min(hire, radius):
         for z, weight, _ in grid(start, min(hire, radius)):

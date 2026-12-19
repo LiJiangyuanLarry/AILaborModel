@@ -52,6 +52,10 @@ class LaborTechnology(ABC):
     def marginal_profit(self, log_hours: float) -> float:
         return self.fixed_cost * expm1(self.power * log_hours)
 
+    def log_hours_at_marginal_profit(self, profit: float) -> float:
+        """Invert m = k(exp(p u) - 1) in log hours u."""
+        return log1p(profit / self.fixed_cost) / self.power
+
     def log_hours(self, state: float, *, tolerance: float = 1e-12, steps: int = 30) -> float:
         """Invert the workload map at fixed headcount, with state = log(X/N)."""
         u = 0.0

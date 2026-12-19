@@ -2,10 +2,11 @@ from dataclasses import replace
 from math import exp, inf, log
 
 import pytest
+from scipy.integrate import quad
 
 from ai_labor.models.adjustment import adjustment_rates, hours_band
 from ai_labor.models.technology import Technology
-from ai_labor.parameters import BASE, REGIMES, Regime
+from ai_labor.parameters import BASE, BENCHMARK, REGIMES, Regime
 
 
 @pytest.mark.parametrize("sigma", [1.5, 4.0])
@@ -105,6 +106,39 @@ def test_low_volatility_boundary_grid() -> None:
     tech = Technology(1, substitution=4)
     band = hours_band(regime, tech)
     assert hours_band(regime, tech, panels=8192) == pytest.approx(band, abs=1e-8)
+
+
+@pytest.mark.parametrize(
+    "power,share,sigma,volatility",
+    [(10, 0.02, 1.5, 0.8), (1.1, 0.7, 1.1, 0.005)],
+)
+def test_extreme_hours_bands(power: float, share: float, sigma: float, volatility: float) -> None:
+    regime = replace(BASE, volatility=volatility)
+    tech = Technology(1, power=power, curvature_share=share, substitution=sigma)
+    band = hours_band(regime, tech)
+    assert hours_band(regime, tech, panels=8192) == pytest.approx(band, abs=1e-9)
+    low, high = map(log, band)
+    discount = BENCHMARK.rate + regime.attrition
+    fire_gap = -discount * regime.firing - tech.marginal_profit(low)
+    hire_gap = tech.marginal_profit(high) - discount * BENCHMARK.hiring
+    assert fire_gap > 0 and hire_gap > 0
+
+    # Check the integrated-by-parts moments with independent adaptive quadrature.
+    def check_moment(root: float) -> None:
+        anchor = tech.workload(low if root > 0 else high)[0]
+
+        def weight(u: float) -> float:
+            return exp(-root * (tech.workload(u)[0] - anchor))
+
+        def integrand(u: float) -> float:
+            return weight(u) * tech.fixed_cost * power * exp(power * u)
+
+        integral, _ = quad(integrand, low, high, epsabs=1e-13, epsrel=1e-13)
+        boundary_terms = weight(low) * fire_gap + weight(high) * hire_gap
+        assert integral == pytest.approx(boundary_terms, abs=1e-11)
+
+    for root in regime.workload_roots(BENCHMARK.rate):
+        check_moment(root)
 
 
 def test_domain() -> None:
