@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import nan
 
-from ai_labor.parameters import WEEK, Regime
+from ai_labor.parameters import BASE, WEEK, Regime
 
 
 @dataclass(frozen=True)
@@ -18,6 +18,7 @@ class Impact:
     hiring_hours: float
     ai_services: float
     output: float
+    regime: Regime = BASE
     initial_week: float = WEEK
 
     @property

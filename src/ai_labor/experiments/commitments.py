@@ -1,12 +1,14 @@
 """Flow losses and discounted policy costs relative to annual labor cost."""
 
 from dataclasses import dataclass
-from math import exp, inf
+from math import exp, inf, log
 from typing import NamedTuple
 
-from ai_labor.models.retention import DISCOUNT, Interval, retention_bounds, retention_costs
+from scipy.integrate import quad
+
+from ai_labor.models.retention import Interval, retention_bounds, retention_costs
 from ai_labor.models.technology import Technology
-from ai_labor.parameters import BASE, WEEK
+from ai_labor.parameters import BASE, BENCHMARK, WEEK
 
 from .adoption import impact
 from .results import Impact
@@ -18,20 +20,20 @@ class InitialCosts(NamedTuple):
     waiting: float
 
 
-def _profit(tech: Technology, state: float, jobs: float, hours: float) -> float:
-    """Operating profit per initial employee, with the optimal AI input."""
-    services, quantity = tech.production(jobs * hours, hours)
-    payment = 0.0 if tech.ai_price == inf else tech.ai_price * services
-    revenue = exp((1 - tech.mu) * state) * quantity**tech.mu / tech.mu
-    return revenue - jobs * tech.cost(hours) - payment
-
-
 def flow_costs(tech: Technology, state: float, outcome: Impact) -> InitialCosts:
     """Costs of sharing realized work, reoptimizing with all employees and waiting."""
     n, h = outcome.jobs / 100, outcome.weekly_hours / WEEK
+    if n == 1:
+        return InitialCosts(0, 0, 0)
     equal_work = tech.cost(n * h) - n * tech.cost(h)
-    operating = _profit(tech, state, n, h) - _profit(tech, state, 1, outcome.retained_hours / WEEK)
-    waiting = operating - DISCOUNT * BASE.firing * (1 - n)
+
+    # Integrate dπ/dN in log employment instead of subtracting large profits at low prices.
+    def marginal(z: float) -> float:
+        return exp(z) * tech.marginal_profit(tech.log_hours(state - z))
+
+    operating, _ = quad(marginal, 0, log(n), epsabs=1e-13, epsrel=1e-13)
+    fee = outcome.regime.firing * (1 - n) if n < 1 else BENCHMARK.hiring * (n - 1)
+    waiting = operating - (BENCHMARK.rate + outcome.regime.attrition) * fee
     return InitialCosts(equal_work, operating, waiting)
 
 

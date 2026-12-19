@@ -34,6 +34,7 @@ def impact(
     services, bundle = tech.production(decision.jobs * decision.hours, decision.hours)
     scale = 100 * WEEK / initial_week
     return Impact(
+        regime=regime,
         initial_week=initial_week,
         target_jobs=100 * decision.target,
         jobs=100 * decision.jobs,
