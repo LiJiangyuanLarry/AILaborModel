@@ -43,3 +43,7 @@ logs/
 Thumbs.db
 .vscode/
 .idea/
+
+# Rebuilt by scripts/generate_paper.py
+/paper/figures/*.pdf
+/paper/tables/*.tex
