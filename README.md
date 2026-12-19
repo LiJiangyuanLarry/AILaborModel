@@ -15,7 +15,10 @@ uv run --locked python scripts/generate_paper.py
 - `paper/tables/` 下的 12 份 `.tex` 包含基准参数和各表的数据行。主稿保留标题、列名、注释及引用标签。
 - `paper/figures/` 下的 `demand.pdf`、`savings.pdf`、`price.pdf` 和 `firing.pdf` 由 Matplotlib 直接绘制。生成图表只需要 Python 环境。
 
-## 
+## 下载论文 PDF
+
+每次推送到 GitHub 后，GitHub Actions 都会重新生成图表并编译主稿。打开 [Build paper](https://github.com/LiJiangyuanLarry/AILaborModel/actions/workflows/paper.yml)，选择对应提交的成功运行记录，在 **Artifacts** 下点击 `ai_labor.pdf` 即可下载。每份 PDF 保留 30 天。
+
 ## 修改模型或实验
 
 | 想做的事 | 从这里入手 |
