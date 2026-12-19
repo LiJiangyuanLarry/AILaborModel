@@ -116,10 +116,12 @@ def starting_weeks() -> list[tuple[float, InitialConditions]]:
 def productivity_cases() -> list[tuple[float, Impact]]:
     """Joint AI and productivity shock. X/N0 scales with productivity to epsilon - 1."""
     exponent = BENCHMARK.mu / (1 - BENCHMARK.mu)
-    return [
-        (factor, impact(BASE, 1, state=exponent * log(factor), panels=4096))
-        for factor in (1, 1.1, 1.15, 1.25, 1.3, 1.5)
-    ]
+    cases = []
+    for factor in (1, 1.1, 1.15, 1.25, 1.3, 1.5):
+        outcome = impact(BASE, 1, state=exponent * log(factor), panels=4096)
+        # The state determines inputs; physical output is A times the CES bundle.
+        cases.append((factor, replace(outcome, output=factor * outcome.output)))
+    return cases
 
 
 @dataclass(frozen=True)

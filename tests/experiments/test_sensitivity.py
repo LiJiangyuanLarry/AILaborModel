@@ -3,7 +3,7 @@ from math import exp, log
 import pytest
 
 from ai_labor.experiments.adoption import impact
-from ai_labor.experiments.sensitivity import initial_conditions
+from ai_labor.experiments.sensitivity import initial_conditions, productivity_cases
 from ai_labor.models.adjustment import hours_band
 from ai_labor.models.technology import Technology
 from ai_labor.parameters import BASE
@@ -48,6 +48,14 @@ def test_unusually_short_initial_week() -> None:
         (5.238, 0.709, 71.931, 38.180, -12.982), abs=0.00051
     )
     assert jobs * hours < 3800
+
+
+def test_joint_output_includes_productivity() -> None:
+    for factor, outcome in productivity_cases():
+        labor = outcome.total_hours / 100
+        services = outcome.ai_services / 100
+        bundle = (labor**0.75 + services**0.75) ** (1 / 0.75)
+        assert outcome.output == pytest.approx(100 * factor * bundle, abs=1e-10)
 
 
 def test_common_productivity_offsets_replacement() -> None:
