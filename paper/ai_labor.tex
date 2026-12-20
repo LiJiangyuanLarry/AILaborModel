@@ -112,24 +112,38 @@ Section~\ref{sec:model} sets up the firm's problem. Section~\ref{sec:solution} d
 
 \section{Model Setup}\label{sec:model}
 
-A firm facing uncertain demand chooses how many workers to employ, how many hours each works, and how much AI service to buy. It can change schedules and AI purchases at no adjustment cost. Changing the number of employees is costly. A firm deciding whether to keep a worker through a slow week must therefore consider how it would meet a recovery in demand.
+We consider a firm facing uncertain demand for its product. Once the firm gains access to AI, it can substitute AI services for human labor. The firm incurs costs when it hires or dismisses workers and therefore takes future demand into account when choosing employment. It can vary hours per worker and purchases of AI services without incurring adjustment costs. For a given workforce, the firm chooses both to maximize current operating profit.
 
 \subsection{Working hours and the cost of a position}
 
-The firm employs $N$ workers on a common schedule of $\ell$ hours per week. We measure labor in units of a standard week of $\bar\ell$ hours. Each employee supplies $h=\ell/\bar\ell$ units, for a total of $L=Nh$. \citet{AP} find that hours vary more across job changes than within jobs. We treat the schedule as a feature of the position. Employees are identical, and convex costs make equal schedules efficient.
-
-The firm pays $C(h)$ per employee per unit of time. We take the cost schedule as given. It may include benefits and equipment as well as wages. The distinction between recurring and one-time expenses matters. A health insurance premium can remain due each month for a covered employee even when the employer shortens the workweek. \citet{CM} find that higher health insurance costs were associated with longer hours among covered workers. We include a recurring payment in $C(0)$ only if eliminating the position would save it. Recruiting and initial training costs instead enter the hiring charge.
-
-\citet{HT} find that extending daily overtime premiums to men in California reduced daily overtime. \citet{Trejo} finds no discernible overtime response to changes in federal coverage after accounting for industry trends. We hold the pay schedule fixed to study the firm's response before wage renegotiation. A statutory overtime premium creates a kink, as in the model of \citet{CF}. We use a smooth approximation to rising marginal costs so that hours and the value of a position respond continuously to demand.
+For a given workforce of size \(N>0\), the firm chooses weekly hours \(\ell_i\geq0\) for each employee \(i\in[0,N]\). We measure labor in units of a standard workweek of \(\bar\ell\) hours, so that \(h_i=\ell_i/\bar\ell\). As in \citet{CMS}, we assume that employees are identical and that their hours enter production through total labor input \(L=\int_0^N h_i\,\dd i\). The firm takes the cost schedule \(C\) as given. It pays \(C(h_i)\) per unit of time to employ worker \(i\).
 
 \medskip
 \noindent\textbf{Assumption 1 (Cost of a position).}
 The function \(C\) is continuous on \([0,\infty)\) and twice continuously differentiable on \((0,\infty)\). It satisfies
 \begin{equation}\label{eq:cost}
-  C(0)=k>0,\quad C(1)=C'(1)=1,\quad C'(h)>0,\quad C''(h)>0,\quad
+  C(0)=k>0,\quad C(1)=C'(1)=1,\quad C'(h)>0,\quad C''(h)>0\quad (h>0),\quad
   \lim_{h\to\infty} C'(h)=\infty .
 \end{equation}
-The derivative restrictions apply to positive hours. The firm can employ people on any schedule, including overtime. The normalization fixes the units of time and cost at the schedule that minimizes cost per hour. Strict curvature at every positive schedule is a maintained restriction. It gives a unique choice of hours and raises the marginal cost of human labor relative to the price of AI as the firm gets busier. Evidence on overtime alone does not identify curvature on a short week.
+
+The firm pays a fixed cost of \(k\) per unit of time for each employee it retains, even at zero hours. By reducing an employee's hours from \(h\) to zero, the firm saves \(C(h)-k\) per unit of time. Eliminating the position saves the remaining \(k\). Consider, for example, an employer who pays a fixed health insurance premium for each employee regardless of hours worked. Following \citet{Hamermesh}, we distinguish such recurring expenses from the one-time cost \(H\) of recruiting and training a new employee.
+
+The longer an employee's workweek, the more the firm pays for an additional hour.\footnote{Using data on U.S. nondurable goods manufacturing, \citet{GMS} estimate that the marginal cost of extending the workweek is about \(4\%\) higher at 41 hours per worker than at 40. Their estimates include compensation for any increase in effort that accompanies longer hours.} At \(\ell=\bar\ell h\) hours per week, the firm's marginal cost per hour is \(C'(h)/\bar\ell>0\). We assume that this marginal cost increases with hours worked, \(C''(h)>0\), even below the standard workweek. We impose \(\lim_{h\to\infty}C'(h)=\infty\) so that the firm chooses finite hours at any finite marginal value of labor.
+
+For given \(N\) and \(L\), the firm minimizes its labor bill by assigning the same weekly hours to all employees. Suppose one employee works longer hours than another. Since the two employees are equally productive, the firm can transfer a small amount of work from the former to the latter without affecting output. The firm saves more on the hours it cuts than it pays for the hours it adds. Each employee therefore works \(h=L/N\) in standard units, and the firm's minimum labor cost per unit of time is
+\[
+  \mathcal C(N,L)=N C\!\left(\frac{L}{N}\right)=N C(h).
+\]
+We prove the optimality of this equal-hours allocation in Appendix~\ref{app:equal-hours}.
+
+We define the standard workweek \(\bar\ell\) as the number of hours that minimizes the firm's average cost per hour.\footnote{\citet{BBR} document a concentration of usual weekly hours around 40 in the United States. We set \(\bar\ell=40\) in our quantitative analysis.} At low hours, the firm can reduce its average cost by spreading the fixed cost \(k\) over more hours. Once the marginal cost of an additional hour exceeds average cost, extending the workweek raises average cost. Following \citet{Bloom}, we use the standard workweek as our unit of hours and the cost of employing one worker at standard hours as our unit of cost. Thus, \(C(1)=1\). Since \(h=1\) minimizes \(C(h)/h\), the first-order condition gives \(C'(1)=C(1)=1\). We derive this normalization in Appendix~\ref{app:normalization}.
+
+For the quantitative analysis, we extend \citeauthor{Bloom}'s wage schedule. In his model, the firm pays a fixed amount per employee plus an amount proportional to \(h^p\). We allow the firm to pay a regular hourly wage as well. Under our normalization, the cost of a position is
+\begin{equation}\label{eq:family}
+  C_{c,p}(h)=c\left(1-\frac{1}{p}\right)+(1-c)h+\frac{c}{p}h^p,
+  \qquad 0<c\leq 1,\quad p>1.
+\end{equation}
+At standard hours, the firm spends a fraction \(c\) of its labor bill on two items: the fixed cost \(k=c(1-1/p)\) and the nonlinear payment \(c/p\). It pays the remaining fraction \(1-c\) as a regular hourly wage. The firm's marginal cost of labor, \(C'_{c,p}(h)=1-c+ch^{p-1}\), approaches \(1-c\) as hours approach zero. For a given \(p\), a higher \(c\) lowers marginal cost below standard hours, so the firm saves less when it shortens the workweek from \(1\) to a given \(h<1\). We recover Bloom's specification at \(c=1\). At \(p=2\), the cost per employee is quadratic in hours, as in the compensation schedule that \citet{GMS} estimate for U.S. nondurable goods manufacturers. In Appendix~\ref{app:cost-schedule}, we show how we adapt these two specifications to obtain \eqref{eq:family}.
 
 \subsection{Product demand and technology}
 
@@ -553,12 +567,7 @@ How much time do employees gain before the firm starts cutting jobs? We solve th
 
 \subsection{Parameter choices}
 
-We use the CES technology in \eqref{eq:ces} and specify the cost of a position as
-\begin{equation}\label{eq:family}
- C_{c,p}(h)=(1-c)h+c\left(1-\frac1p+\frac{h^p}{p}\right),
- \qquad 0<c\le1,\quad p>1 .
-\end{equation}
-Here $k=c(1-1/p)$ and $C''(1)=c(p-1)$. The linear term accommodates a regular hourly wage. We can change the curvature at a given fixed cost by varying both parameters. Under purely proportional pay ($c=0$) every allocation of a fixed volume of work costs the same. Assumption 1 excludes that limiting case.
+We use the CES technology in \eqref{eq:ces} and the cost schedule in \eqref{eq:family}. At standard hours, \(C''_{c,p}(1)=c(p-1)=kp\). To compare curvatures at a common fixed cost \(k\), we choose pairs \((c,p)\) that satisfy \(c=kp/(p-1)\). Under purely proportional pay (\(c=0\)) every allocation of a fixed volume of work costs the same. Assumption 1 excludes that limiting case.
 
 We measure time in years and monetary costs in units of annual compensation at standard hours. Table~\ref{tab:parameters} reports the benchmark. We take $\mu$, $r$, and $H$ from \citet[p.~395, Table~1]{BB}. Their one-month hiring cost becomes 0.083 in units of annual labor cost at standard hours. We use their historical values to make the labor-only benchmark comparable. We set both growth rates to zero to isolate a change in the price of AI. With relatively low dismissal costs and attrition, both full retention and job cuts occur over the plotted price range.
 
@@ -577,7 +586,7 @@ We measure time in years and monetary costs in units of annual compensation at s
 
 We set $\bar\ell=40$. The benchmark implies $\eps=2.5$ and $k=0.5$. The benchmark firm starts at the labor-only frictionless allocation, $N_-=X=1$, which is inside the pre-adoption band. The effective price $q$ is expressed relative to the marginal cost of labor at standard hours. The unit of AI service is chosen so that at $q=1$ a frictionless firm spends equal amounts on AI and labor.
 
-We set $\sigma=4$ to put substitution above the demand elasticity of 2.5 and vary it in Table~\ref{tab:sensitivity} in Appendix~\ref{app:params}. The quadratic case $p=2$, $c=1$ is convenient because its no-AI solution maps directly to BB (Appendix~\ref{app:numerics}). It implies that fixed expenses account for half the cost of a standard week and that marginal pay approaches zero on very short schedules. The studies of insurance and overtime motivate the two cost components but pin down neither magnitude. Table~\ref{tab:costs} therefore varies the linear wage component and compares different curvatures at a common fixed cost.
+We set $\sigma=4$ to put substitution above the demand elasticity of 2.5 and vary it in Table~\ref{tab:sensitivity} in Appendix~\ref{app:params}. We choose \(c=1\) to recover the BB problem in the absence of AI (Appendix~\ref{app:numerics}). With \(p=2\), the marginal cost of labor then equals \(h\). In this benchmark, fixed expenses account for half the cost of a standard week, and the marginal cost of labor approaches zero as hours approach zero. In Table~\ref{tab:costs}, we vary the regular hourly wage and compare different curvatures at a common fixed cost.
 
 For each price we solve \eqref{eq:moment} for the two employment boundaries and apply \eqref{eq:projection} to the inherited workforce. We then use \eqref{eq:Phi} and \eqref{eq:inputs} to recover hours and AI purchases. Repeating the last step at the original workforce gives the schedule under full retention. Appendix~\ref{app:numerics} describes the numerical procedure.
 
@@ -814,6 +823,96 @@ Preserving positions has a private price even if the firm can expand. Its increm
 \clearpage
 \appendix
 \section{The employment problem}\label{app:control}
+
+\subsection{Working hours and the cost of a position}\label{app:hours}
+
+\subsubsection{Equal working hours}\label{app:equal-hours}
+
+For given employment \(N>0\) and total labor input \(L\geq0\), the firm solves
+\[
+  \min_{\{h_i\geq0\}_{i\in[0,N]}} \int_0^N C(h_i)\,\dd i
+  \qquad \text{subject to} \qquad \int_0^N h_i\,\dd i=L.
+\]
+Applying Jensen's inequality with respect to the probability measure \(\dd i/N\), we obtain
+\[
+  \int_0^N C(h_i)\,\dd i
+  \geq N C\!\left(\frac{1}{N}\int_0^N h_i\,\dd i\right)
+  =N C\!\left(\frac{L}{N}\right).
+\]
+Since \(C\) is strictly convex, the firm attains the lower bound if and only if \(h_i=L/N\) for almost every employee \(i\).
+
+\subsubsection{Standard hours and normalization}\label{app:normalization}
+
+Let \(\widetilde C(\ell)\) denote the cost per employee per unit of time in the original units. We assume that \(\widetilde C(0)>0\) and impose the smoothness, monotonicity, and curvature conditions of Assumption~1, including \(\lim_{\ell\to\infty}\widetilde C'(\ell)=\infty\). Since the firm incurs a positive cost at zero hours, its average cost \(\widetilde C(\ell)/\ell\) tends to infinity as \(\ell\downarrow0\). At the other extreme, convexity gives
+\[
+  \frac{\widetilde C(\ell)}{\ell}
+  \geq \frac{\widetilde C(\ell)-\widetilde C(\ell/2)}{\ell}
+  \geq \frac{1}{2}\widetilde C'(\ell/2)
+  \longrightarrow\infty \qquad \text{as } \ell\to\infty.
+\]
+The firm therefore minimizes average cost at an interior workweek \(\bar\ell\). The first-order condition is
+\[
+  \bar\ell\,\widetilde C'(\bar\ell)-\widetilde C(\bar\ell)=0.
+\]
+Since the derivative of \(\ell\widetilde C'(\ell)-\widetilde C(\ell)\) is \(\ell\widetilde C''(\ell)>0\), the minimizer is unique. We choose units of hours and cost so that
+\[
+  h=\frac{\ell}{\bar\ell},\qquad
+  C(h)=\frac{\widetilde C(\bar\ell h)}{\widetilde C(\bar\ell)}.
+\]
+Then \(C(1)=1\), and the first-order condition gives \(C'(1)=\bar\ell\,\widetilde C'(\bar\ell)/\widetilde C(\bar\ell)=1\).
+
+\subsubsection{The cost schedule for the quantitative analysis}\label{app:cost-schedule}
+
+\citet{Bloom} specifies the wage bill per employee as a fixed payment plus a power function of hours. In our notation, the firm pays
+\[
+  W_B(\ell)=w_1(1+w_2\ell^\gamma).
+\]
+For \(w_1,w_2>0\) and \(\gamma>1\), the firm incurs a cost of \(w_1\) at zero hours, but its marginal cost \(W_B'(\ell)=\gamma w_1w_2\ell^{\gamma-1}\) tends to zero as \(\ell\downarrow0\). We retain the fixed payment and the power term but allow the firm to face a positive marginal cost even at zero hours.
+
+\citet{GMS} estimate a quadratic compensation schedule in deviations from normal weekly hours, which we denote by \(\ell_n\). At a given date, we can write their fitted compensation per employee as
+\[
+  W_G(\ell)=W_n+w^s\left[\mu_1(\ell-\ell_n)+\frac{\mu_2}{2}(\ell-\ell_n)^2\right],
+\]
+where \(w^s\) is the straight-time hourly wage and \(W_n\) is compensation at normal hours, including benefits that do not vary with hours. The authors take \(\ell_n\) as a reference workweek. We define \(\bar\ell\) by minimizing average cost per hour. Expanding the quadratic gives
+\[
+  W_G(\ell)=
+  \left(W_n-w^s\mu_1\ell_n+\frac{w^s\mu_2}{2}\ell_n^2\right)
+  +w^s(\mu_1-\mu_2\ell_n)\ell+\frac{w^s\mu_2}{2}\ell^2.
+\]
+If we extrapolate this schedule to zero hours, we obtain a marginal cost of \(w^s(\mu_1-\mu_2\ell_n)\). This coefficient can differ from both zero and the straight-time wage \(w^s\).
+
+We combine the linear term in the expanded quadratic with Bloom's power function by adding a payment of \(\widetilde a\) per hour to \(W_B\). Writing \(\widetilde k=w_1\), \(\widetilde b=w_1w_2\), and \(p=\gamma\), we obtain
+\[
+  \widetilde C(\ell)=W_B(\ell)+\widetilde a\ell
+  =\widetilde k+\widetilde a\ell+\widetilde b\ell^p,
+  \qquad \widetilde k,\widetilde b>0,\quad \widetilde a\geq 0,\quad p>1.
+\]
+At \(p=2\), we obtain the quadratic form of \(W_G\) subject to our sign restrictions. We impose \(\widetilde k>0\) and \(\widetilde a\geq 0\) rather than infer the cost and marginal cost at zero hours from estimates around normal hours.
+
+For a given \(W_B\), the hourly payment raises average cost \(\widetilde C(\ell)/\ell\) by \(\widetilde a\) at every positive \(\ell\). The firm therefore minimizes average cost at the same workweek \(\bar\ell\) as under \(W_B\). Using the units in Appendix~\ref{app:normalization}, we write \(C(h)=k+ah+bh^p\), where
+\[
+  (k,a,b)=\frac{1}{\widetilde C(\bar\ell)}
+  \left(\widetilde k,\widetilde a\bar\ell,\widetilde b\bar\ell^p\right).
+\]
+The two conditions \(C(1)=C'(1)=1\) imply \(k+a+b=1\) and \(a+pb=1\). Subtracting gives \(k=(p-1)b\). Let \(c=pb=1-a\). Since \(b>0\) and \(a\geq 0\), we have \(0<c\leq 1\). Substituting
+\[
+  k=c\left(1-\frac{1}{p}\right),\qquad a=1-c,\qquad b=\frac{c}{p}
+\]
+into \(C(h)=k+ah+bh^p\) gives \eqref{eq:family}.
+
+At standard hours, the firm spends a fraction \(1-c=\widetilde a\bar\ell/\widetilde C(\bar\ell)\) of its labor bill on the hourly payment. The remaining fraction \(c=W_B(\bar\ell)/\widetilde C(\bar\ell)\) covers the fixed payment and the power term. We recover Bloom's schedule at \(c=1\).
+
+For \(p=2\), the firm spends the same amount on the fixed and quadratic payments at standard hours. To see why, consider average cost per hour in the original units:
+\[
+  \frac{\widetilde C(\ell)}{\ell}=\frac{\widetilde k}{\ell}+\widetilde a+\widetilde b\ell.
+\]
+By extending the workweek, the firm spreads the fixed cost over more hours but pays more per hour through the quadratic term. At the workweek \(\bar\ell\) that minimizes average cost, these two effects offset each other at the margin:
+\[
+  -\frac{\widetilde k}{\bar\ell^2}+\widetilde b=0
+  \quad\Longleftrightarrow\quad
+  \widetilde k=\widetilde b\bar\ell^2.
+\]
+Substituting \(\ell=\bar\ell h\), we can therefore write the quadratic payment as \(\widetilde b\ell^2=\widetilde k h^2\). Dividing both payments by \(\widetilde C(\bar\ell)\), we obtain \(k=b=c/2\) and hence \(C_{c,2}(h)=c/2+(1-c)h+(c/2)h^2\).
 
 \subsection{Marginal value and boundary conditions}
 
