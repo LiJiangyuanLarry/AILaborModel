@@ -112,103 +112,176 @@ Section~\ref{sec:model} sets up the firm's problem. Section~\ref{sec:solution} d
 
 \section{Model Setup}\label{sec:model}
 
-We consider a firm facing uncertain demand for its product. Once the firm gains access to AI, it can substitute AI services for human labor. The firm incurs costs when it hires or dismisses workers and therefore takes future demand into account when choosing employment. It can vary hours per worker and purchases of AI services without incurring adjustment costs. For a given workforce, the firm chooses both to maximize current operating profit.
+We consider a firm that faces uncertain demand for a differentiated product. Time is continuous, and the horizon is infinite. At each date, the firm chooses how many workers to employ, how many hours they work, and how much AI service to purchase. The firm incurs adjustment costs only when it hires or dismisses workers.
 
 \subsection{Working hours and the cost of a position}
 
-For a given workforce of size \(N>0\), the firm chooses weekly hours \(\ell_i\geq0\) for each employee \(i\in[0,N]\). We measure labor in units of a standard workweek of \(\bar\ell\) hours, so that \(h_i=\ell_i/\bar\ell\). As in \citet{CMS}, we assume that employees are identical and that their hours enter production through total labor input \(L=\int_0^N h_i\,\dd i\). The firm takes the cost schedule \(C\) as given. It pays \(C(h_i)\) per unit of time to employ worker \(i\).
+The firm employs a workforce of size \(N>0\) and chooses weekly hours \(\ell_i\geq0\) for each employee \(i\in[0,N]\). We measure hours in units of a standard workweek of \(\bar\ell\) hours, so \(h_i=\ell_i/\bar\ell\). As in \citet{CMS}, employees are identical and their hours enter production through total labor input \(L=\int_0^N h_i\,\dd i\). The firm pays \(C(h_i)\) per employee per unit of time.
 
 \medskip
 \noindent\textbf{Assumption 1 (Cost of a position).}
 The function \(C\) is continuous on \([0,\infty)\) and twice continuously differentiable on \((0,\infty)\). It satisfies
 \begin{equation}\label{eq:cost}
-  C(0)=k>0,\quad C(1)=C'(1)=1,\quad C'(h)>0,\quad C''(h)>0\quad (h>0),\quad
+  C(0)=k>0,
+  \quad
+  C'(h)>0,\quad C''(h)>0,
+  \quad
+  C(1)=C'(1)=1,
+  \quad
   \lim_{h\to\infty} C'(h)=\infty .
 \end{equation}
 
-The firm pays a fixed cost of \(k\) per unit of time for each employee it retains, even at zero hours. By reducing an employee's hours from \(h\) to zero, the firm saves \(C(h)-k\) per unit of time. Eliminating the position saves the remaining \(k\). Consider, for example, an employer who pays a fixed health insurance premium for each employee regardless of hours worked. Following \citet{Hamermesh}, we distinguish such recurring expenses from the one-time cost \(H\) of recruiting and training a new employee.
+The condition \(C(0)=k>0\) captures recurring costs that the firm pays while it retains a position.\footnote{\citet{Oi} treats labor as a quasi-fixed factor because part of the cost of employing a worker does not vary with current hours. We represent the recurring component of that cost by \(C(0)\).} Reducing an employee's hours from \(h\) to zero saves \(C(h)-k\) per unit of time. Eliminating the position saves the remaining \(k\). We place one-time recruiting and training costs in the hiring charge \(H\), following \citet{Hamermesh}.
 
-The longer an employee's workweek, the more the firm pays for an additional hour.\footnote{Using data on U.S. nondurable goods manufacturing, \citet{GMS} estimate that the marginal cost of extending the workweek is about \(4\%\) higher at 41 hours per worker than at 40. Their estimates include compensation for any increase in effort that accompanies longer hours.} At \(\ell=\bar\ell h\) hours per week, the firm's marginal cost per hour is \(C'(h)/\bar\ell>0\). We assume that this marginal cost increases with hours worked, \(C''(h)>0\), even below the standard workweek. We impose \(\lim_{h\to\infty}C'(h)=\infty\) so that the firm chooses finite hours at any finite marginal value of labor.
+The conditions \(C'(h)>0\) and \(C''(h)>0\) describe the marginal cost of extending an employee's workweek. At \(\ell=\bar\ell h\) hours per week, the firm's marginal cost per hour is \(C'(h)/\bar\ell\). We assume that this marginal cost rises with hours worked.\footnote{Using data on U.S. nondurable goods manufacturing, \citet{GMS} estimate that the marginal cost of extending the workweek is about \(4\%\) higher at 41 hours per worker than at 40. Their estimates include compensation for any increase in effort that accompanies longer hours.} The condition \(\lim_{h\to\infty}C'(h)=\infty\) keeps the firm's optimal workweek finite at every finite marginal value of labor.
 
-For given \(N\) and \(L\), the firm minimizes its labor bill by assigning the same weekly hours to all employees. Suppose one employee works longer hours than another. Since the two employees are equally productive, the firm can transfer a small amount of work from the former to the latter without affecting output. The firm saves more on the hours it cuts than it pays for the hours it adds. Each employee therefore works \(h=L/N\) in standard units, and the firm's minimum labor cost per unit of time is
-\[
+For a given workforce and total labor input, the firm chooses how to distribute hours across employees. Suppose employee \(i\) works more hours than employee \(j\). Because employees have identical productivity, the firm can transfer a small amount of work from \(i\) to \(j\) without changing output. Strict convexity makes the cost of the hours removed exceed the cost of the hours added. Repeating this transfer leads to \(h_i=L/N\) for all employees, and the firm's minimum labor cost per unit of time becomes
+\begin{equation}\label{eq:aggregate-cost}
   \mathcal C(N,L)=N C\!\left(\frac{L}{N}\right)=N C(h).
-\]
-We prove the optimality of this equal-hours allocation in Appendix~\ref{app:equal-hours}.
+\end{equation}
+Appendix~\ref{app:equal-hours} proves the equal-hours allocation.
 
-We define the standard workweek \(\bar\ell\) as the number of hours that minimizes the firm's average cost per hour.\footnote{\citet{BBR} document a concentration of usual weekly hours around 40 in the United States. We set \(\bar\ell=40\) in our quantitative analysis.} At low hours, the firm can reduce its average cost by spreading the fixed cost \(k\) over more hours. Once the marginal cost of an additional hour exceeds average cost, extending the workweek raises average cost. Following \citet{Bloom}, we use the standard workweek as our unit of hours and the cost of employing one worker at standard hours as our unit of cost. Thus, \(C(1)=1\). Since \(h=1\) minimizes \(C(h)/h\), the first-order condition gives \(C'(1)=C(1)=1\). We derive this normalization in Appendix~\ref{app:normalization}.
+The standard workweek follows from the firm's average cost per hour. Let \(\widetilde C(\ell)\) denote the cost per employee in the original units of weekly hours. At schedule \(\ell>0\), average cost per hour is \(\widetilde C(\ell)/\ell\). The fixed cost \(\widetilde C(0)>0\) raises average cost at very short schedules. Convex marginal costs raise average cost at long schedules. We define \(\bar\ell\) as the workweek that minimizes this average cost.\footnote{\citet{BBR} document a concentration of usual weekly hours around 40 in the United States. We set \(\bar\ell=40\) in the quantitative analysis.} We choose the units of hours so that \(h=1\) corresponds to \(\bar\ell\), and choose the units of cost so that \(C(1)=1\). The first-order condition for the minimum of average cost then gives \(C'(1)=C(1)=1\). Appendix~\ref{app:normalization} derives this normalization.
 
-For the quantitative analysis, we extend \citeauthor{Bloom}'s wage schedule. In his model, the firm pays a fixed amount per employee plus an amount proportional to \(h^p\). We allow the firm to pay a regular hourly wage as well. Under our normalization, the cost of a position is
+\paragraph{A parametric cost schedule.}
+For the quantitative analysis, we extend \citeauthor{Bloom}'s wage schedule. Bloom combines a fixed payment per employee with a power function of hours. We add a regular hourly component so that the model allows positive labor costs at short schedules. Under the normalization in Assumption~1, the cost schedule is
 \begin{equation}\label{eq:family}
-  C_{c,p}(h)=c\left(1-\frac{1}{p}\right)+(1-c)h+\frac{c}{p}h^p,
+  C_{c,p}(h)
+  =\underbrace{c\left(1-\frac{1}{p}\right)}_{\text{recurring position cost}}
+  +\underbrace{(1-c)h}_{\text{regular hourly pay}}
+  +\underbrace{\frac{c}{p}h^p}_{\text{nonlinear hours cost}},
   \qquad 0<c\leq 1,\quad p>1.
 \end{equation}
-At standard hours, the firm spends a fraction \(c\) of its labor bill on two items: the fixed cost \(k=c(1-1/p)\) and the nonlinear payment \(c/p\). It pays the remaining fraction \(1-c\) as a regular hourly wage. The firm's marginal cost of labor, \(C'_{c,p}(h)=1-c+ch^{p-1}\), approaches \(1-c\) as hours approach zero. For a given \(p\), a higher \(c\) lowers marginal cost below standard hours, so the firm saves less when it shortens the workweek from \(1\) to a given \(h<1\). We recover Bloom's specification at \(c=1\). At \(p=2\), the cost per employee is quadratic in hours, as in the compensation schedule that \citet{GMS} estimate for U.S. nondurable goods manufacturers. In Appendix~\ref{app:cost-schedule}, we show how we adapt these two specifications to obtain \eqref{eq:family}.
+At \(h=1\), the recurring position cost and the nonlinear hours cost together account for the fraction \(c\) of the labor bill, while regular hourly pay accounts for the remaining fraction \(1-c\). The parameter \(p\) controls the curvature of the nonlinear hours cost. We recover Bloom's specification at \(c=1\). At \(p=2\), the nonlinear term is quadratic, as in the compensation schedule estimated by \citet{GMS}. Appendix~\ref{app:cost-schedule} derives \eqref{eq:family} from the two specifications and records the implied marginal cost and curvature.
 
-\subsection{Product demand and technology}
+\subsection{AI services and production technology}
 
-We follow \citet[pp.~382--383, equations~(1)--(3)]{BB} in using isoelastic demand, a stochastic demand shifter, and a deterministic trend in productivity. Constant elasticity allows an input price change to affect sales while keeping the elasticity of that response independent of firm size. A multiplicative demand shock preserves the same scaling. The firm faces the inverse demand schedule \(p^o_t=(Z_t/Q_t)^{1-\mu}\), where \(Q_t\) denotes output and \(0<\mu<1\). Revenue is \(R_t=Z_t^{1-\mu}Q_t^\mu\). The absolute price elasticity of product demand is \(\eps=1/(1-\mu)>1\). Demand and common productivity evolve according to
-\begin{equation}\label{eq:gbm}
-  \frac{\dd Z_t}{Z_t}=\theta_z\dd t+\nu\dd W_t,\qquad
-  \frac{\dd A_t}{A_t}=\theta_a\dd t ,
+The firm can purchase an AI service as a variable operating input. Let \(K_t\) denote the quantity of service purchased in period \(t\), measured in the provider's billing units. Let \(v\) denote the posted price per billing unit, and let \(B>0\) denote the effective service delivered by one billing unit. We write
+\begin{equation}\label{eq:ai-service}
+  S_t=BK_t,
+  \qquad
+  q=\frac{v}{B},
+  \qquad
+  vK_t=qS_t,
 \end{equation}
-where \(W_t\) is a standard Brownian motion and \(\nu>0\). The firm observes the current state before choosing its inputs.
+where \(S_t\) is effective AI service and \(q\) is its price per unit. An LLM API provides one example of this mapping. \(K_t\) could measure millions of tokens processed in period \(t\), \(v\) the price per million tokens, and \(B\) the effective task capacity generated by one million tokens. The notation also covers other metered AI services.
+We assume that \(v\) and \(B\) are exogenous and fixed over the operating horizon.\footnote{Cloud computing and LLM APIs provide usage-based services. Their pricing schedules and model capabilities vary across providers and models, so \(v\) and \(B\) depend on the selected service \citep{DeStefano,DimitriCloud,ByrneCloud,DemirerLLM}.}
 
-AI can enter production in two different ways. In the customer support setting of \citet[pp.~900--901]{BLR}, workers can edit or ignore the assistant's suggestions. In the insurance experiment of \citet{Liao}, AI handles calls itself. This second use motivates an input that can perform work independently. A metered service has a natural unit price. For example, \citet{OpenAI} quotes separate rates per million input and output tokens. We hold the mix of services fixed and abstract from setup costs, volume discounts, and capacity limits.
+Let \(L_t\) denote the firm's human-labor input. We write the firm's production function as
+\begin{equation}\label{eq:production}
+  Q_t = A_t G(L_t,S_t),
+\end{equation}
+where \(Q_t\) denotes output, \(A_t\) denotes productivity, and \(G\) describes the contribution of human labor and effective AI service to production.
 
-The firm buys \(K\) units of AI services at price \(v\) per unit. One purchased unit provides \(B\) units of effective service. Write \(S=BK\) and \(q=v/B\). Production is
+We assume that \(A_t\) evolves according to
+\begin{equation}\label{eq:productivity}
+  \frac{\dd A_t}{A_t}=\theta_a\dd t,
+\end{equation}
+where \(\theta_a\) is the growth rate of productivity. The factor \(A_t\) is Hicks-neutral productivity common to both inputs.\footnote{The factor \(A_t\) captures productivity common to human labor and effective AI service. The parameter \(B\) captures AI-specific effectiveness and determines the effective AI price \(q=v/B\).}
+
+We use a CES aggregator for human labor and effective AI service:
 \begin{equation}\label{eq:ces}
-  Q=A\,G(L,S),\qquad
-  G(L,S)=(L^\rho+S^\rho)^{1/\rho},\qquad
-  \rho=1-1/\sigma,\quad \sigma>1 .
+  G(L,S)=(L^\rho+S^\rho)^{1/\rho},
+  \qquad
+  \rho=1-\frac{1}{\sigma},
+  \qquad
+  \sigma>1 .
 \end{equation}
-We first use CES to separate the response of the input mix from the response of sales. \citet[Section~3.1, equation~(1)]{BC} use a CES aggregate of AI services and routine labor within automatable tasks. We focus on a production unit where either input can perform the work. The restriction \(\sigma>1\) allows strictly positive output when either input is absent. Essential human tasks would limit the scope for substitution. The choice of units for effective services absorbs their relative weight in the aggregator. This normalization makes \(q\) an effective price specific to the production process. Comparing levels of \(q\) across technologies requires a common unit of effective service.
+The parameter \(\sigma\) is the elasticity of substitution between human labor and effective AI service. The restriction \(\sigma>1\) implies \(\rho>0\), so either input can produce positive output when the other input is absent.
 
-Let \(P(w,q)\) be the minimum cost of one unit of \(G\) when a unit of human labor costs \(w\) and a unit of effective AI service costs \(q\). For the CES technology in \eqref{eq:ces},
-\begin{equation}\label{eq:P}
-  P(w,q)=(w^{1-\sigma}+q^{1-\sigma})^{1/(1-\sigma)} .
+The CES form is a standard representation of substitution between productive inputs \citep{ArrowCES}. We apply it to tasks in which human labor and effective AI service enter as direct productive inputs and can substitute for one another. The specification therefore describes AI services that contribute directly to task output.\footnote{\citet{BC} provide a direct theoretical precedent for this specification. They model an automatable bundle as a CES aggregate of routine labor \(L_R\) and AI services \(a\), with non-routine labor entering a separate bundle. Their automatable bundle is \(X_A=[\beta L_R^{(\sigma-1)/\sigma}+(1-\beta)a^{(\sigma-1)/\sigma}]^{\sigma/(\sigma-1)}\). We use a reduced-form version of this structure in \(G(L,S)\), where \(L\) is human-labor input and \(S\) is effective AI service.}
+
+\subsection{Product demand and productivity}
+
+Following \citet{BB}, we assume that the firm faces a constant-elasticity demand function for its product,
+\begin{equation}\label{eq:demand}
+  Q_t=Z_t p_t^{1/(\mu-1)},
+  \qquad 0<\mu<1.
 \end{equation}
+The firm carries no inventories, so \(Q_t\) denotes both production and sales at time \(t\). Here \(p_t\) is the product price, and \(Z_t\) indexes the position of the direct demand curve. We denote the absolute price elasticity of demand by \(\eps=1/(1-\mu)>1\).
 
-The CES specification ties the response of labor demand to a single substitution elasticity. To isolate the role of substitution at different workloads, we also allow for a broader class of technologies described by their unit costs.
+We assume that \(Z_t\) follows a geometric Brownian motion,
+\begin{equation}\label{eq:gbm}
+  \frac{\dd Z_t}{Z_t}=\theta_z\dd t+\sigma_z\dd W_t,
+\end{equation}
+where \(W_t\) is a standard Wiener process. At a given product price, \(\theta_z\) is the expected growth rate of demand and \(\sigma_z>0\) is its instantaneous volatility.
 
-\medskip
-\noindent\textbf{Assumption 2 (Technology).}
-The composite input has a positive, twice continuously differentiable, concave unit cost \(P(w,q)\) on positive prices. It is homogeneous of degree one, with \(P_w,P_q>0\). We normalize \(P(w,\infty)=w\) and \(P(\infty,q)=q\). The first limit and \(P_w\to1\) hold locally uniformly in \(w>0\).
+Using \eqref{eq:production} and \eqref{eq:demand}, we write the firm's revenue as
+\begin{equation}\label{eq:revenue}
+  R_t = p_t Q_t = Z_t^{1-\mu}A_t^\mu[G(L_t,S_t)]^\mu.
+\end{equation}
+The parameter \(\mu\) is the elasticity of revenue with respect to output. The firm must lower its price to sell more, so marginal revenue declines with output (Appendix~\ref{app:inverse-demand}).
 
-When \(S=0\), the firm produces \(AL\). A tool that raises output per hour in this benchmark increases \(A\). Once both inputs are present, \(A\) raises their joint productivity, whereas an increase in \(B\) makes effective AI services cheaper. Our main experiment gives the firm unexpected access to a permanent price \(q\) starting from zero AI use. After the shock the firm chooses \(S\) continuously at that price. Comparing unanticipated permanent prices holds the inherited workforce fixed and isolates the response to the price level. Anticipated price changes could induce firms to stop replacing departures before adoption. Our experiment rules out that channel and keeps the dynamic problem one-dimensional after normalization.
-
-Define the scale of the labor-only firm by
+Demand and productivity enter revenue through the single term \(Z_t^{1-\mu}A_t^\mu\). We measure their joint effect in terms of the firm's \emph{labor-only frictionless employment}, \(X_t\). Given current demand and productivity, \(X_t\) is the number of workers the firm would employ if it used no AI and could hire and dismiss workers at no cost. In Appendix~\ref{app:labor-only}, we show that
 \begin{equation}\label{eq:X}
-  X=\mu^\eps Z A^{\eps-1},\qquad
-  \frac{\dd X}{X}=g\dd t+\nu\dd W,\qquad
-  g=\theta_z+(\eps-1)\theta_a .
+  X_t=\mu^\eps Z_t A_t^{\eps-1}.
 \end{equation}
-We assume \(r>\max(0,g)\), where \(r\) is the discount rate, so the present value of frictionless operating profits is finite.
-
-\subsection{Employment adjustment and the firm's objective}
-
-Let \(I_t\) and \(J_t\) be cumulative hiring and firing. They are adapted nondecreasing processes. Employment evolves as
-\begin{equation}
-  \dd N_t=\dd I_t-\dd J_t-\delta N_t\dd t,\qquad \delta\geq 0 .
+By It\^o's lemma, \(X_t\) follows a geometric Brownian motion,
+\begin{equation}\label{eq:X-dynamics}
+  \frac{\dd X_t}{X_t}=g\dd t+\sigma_z\dd W_t,
+  \qquad
+  g=\theta_z+(\eps-1)\theta_a,
 \end{equation}
-Following \citet[pp.~383--384]{BB}, we assign a cost \(H\) to each hire and \(F\) to each dismissal. Natural departures occur at the exogenous proportional rate \(\delta\) and carry no dismissal charge. A per-worker charge captures the cost of training a replacement or making a severance payment. Proportionality permits partial adjustment without a fixed cost of opening a recruitment or layoff round. The deterministic outflow approximates independent quits in a large workforce. We take \(H,F>0\) in the dynamic analysis, except for the case \(F=0<H\) in Appendix~\ref{app:F}. We examine the frictionless case separately.
+where \(g\) is the expected growth rate of labor-only frictionless employment. We assume that the discount rate satisfies \(r>\max\{0,g\}\) to ensure a finite firm value (Appendix~\ref{app:discount}).
 
-Admissible policies keep employment nonnegative and have finite expected discounted costs. We treat employment as divisible. The firm discounts cash flows at the same rate across experiments. \citet{BDLL} find a substantial role for time-varying discount rates in aggregate hiring. Holding \(r\) fixed makes the value of future cash flows comparable across AI prices.
+For any combination of human labor and effective AI service, we can write the firm's revenue as
+\begin{equation}\label{eq:revenue-X}
+  R_t=\frac{X_t^{1/\eps}}{\mu}[G(L_t,S_t)]^\mu.
+\end{equation}
 
-\citet[p.~388]{BB} compare the cost of dismissal with the discounted wage bill of an idle worker. In our setting hours can fall to zero, so only the recurring expense \(k\) remains. We impose \((r+\delta)F<k\) for a finite firing boundary. A position kept idle until natural separation costs at most \(k/(r+\delta)\) in present value. If the dismissal charge exceeds that bound, the firm can save money by waiting for attrition.
+\subsection{The firm's dynamic problem}
 
-The firm observes demand and the AI price before adjusting employment at date zero. In comparisons at adoption, subscripts 0 and 1 refer to allocations just before and just after this adjustment. Thus the inherited workforce \(N_0\) is the left limit \(N_{0-}\) of the employment path. Given initial scale \(X\) and workforce \(N_0\), the firm chooses hours, AI services, hiring, and dismissals to maximize the present value of profits,
+Given its workforce \(N\), the firm can vary hours per worker \(h\) and effective AI service \(S\) without incurring adjustment costs. For finite \(q\), the firm chooses these inputs at each date to maximize current operating profit,
+\begin{equation}\label{eq:pi}
+  \pi(X,N;q)
+  =\max_{h\geq0,\,S\geq0}
+  \left\{
+    \frac{X^{1/\eps}}{\mu}\bigl[G(Nh,S)\bigr]^\mu
+    -NC(h)-qS
+  \right\}.
+\end{equation}
+When \(q=\infty\), the firm uses labor alone. We obtain \(\pi(X,N;\infty)\) by setting \(S=0\) and omitting \(qS\) in \eqref{eq:pi}.
+
+Following \citet{BB}, we assume that the firm pays \(H>0\) for each worker it hires and \(F>0\) for each worker it dismisses. Workers quit voluntarily at a constant rate \(\delta\geq0\). The firm pays no dismissal cost when a worker quits. We assume that \(F<k/(r+\delta)\).\footnote{Even at zero hours, the firm pays \(k=C(0)\) per unit of time to retain a worker. With a constant quit rate \(\delta\), the probability that the worker stays through date \(t\) is \(e^{-\delta t}\). If the firm keeps the worker idle until departure, the expected present value of these payments is \(\int_0^\infty e^{-rt}k e^{-\delta t}\,\dd t=k/(r+\delta)\). The firm pays less by dismissing the worker immediately.}
+
+Let \(I_t\) and \(J_t\) denote cumulative hires and dismissals through date \(t\), respectively. Given \(X_0\), its inherited workforce \(N_0\), and the effective AI price \(q\), the firm chooses \(I\) and \(J\) to maximize the expected present value of operating profits net of adjustment costs,
 \begin{equation}\label{eq:obj}
-  V(X,N_0;q)=\sup_{h,S,I,J}
-  \E_0\int_0^\infty e^{-rt}
-  \left\{\left[Z_t^{1-\mu}Q_t^\mu-N_tC(h_t)-qS_t\right]\dd t
-  -H\dd I_t-F\dd J_t\right\}.
+  V(X_0,N_0;q)=\sup_{I,J}
+  \E_0\left[
+    \int_0^\infty e^{-rt}\pi(X_t,N_t;q)\,\dd t
+    -\int_{[0,\infty)}e^{-rt}\bigl(H\,\dd I_t+F\,\dd J_t\bigr)
+  \right],
 \end{equation}
-An initial hire or dismissal enters the integral at date zero. In the labor-only benchmark, denoted by \(q=\infty\), the firm sets \(S=0\) and incurs no AI expense.
+subject to
+\begin{equation}
+  \dd N_t=\dd I_t-\dd J_t-\delta N_t\dd t.
+\end{equation}
+
+We treat employment as divisible. An admissible employment policy consists of two nondecreasing processes \(I\) and \(J\) adapted to the filtration generated by \(Z\). The firm must maintain nonnegative employment and have finite expected discounted adjustment costs. The firm may hire or dismiss workers at any date, including date zero.
 
 \section{Model Solution}\label{sec:solution}
 
 Starting from a standard week, a firm that can adjust employment freely saves human hours entirely by cutting jobs. A firm that faces adjustment costs can also shorten schedules. A position that costs more than it contributes today may still be worth keeping if the firm would have to hire a replacement when orders recover.
+
+\subsection{The unit-cost representation}
+
+Let \(P(w,q)\) denote the minimum cost of one unit of \(G\) when human labor costs \(w\) per unit and effective AI service costs \(q\) per unit. Under the CES technology,
+\begin{equation}\label{eq:P}
+  P(w,q)=(w^{1-\sigma}+q^{1-\sigma})^{1/(1-\sigma)} .
+\end{equation}
+The CES specification gives a benchmark with one substitution elasticity. The results below also use a broader class of technologies through their unit cost function.
+
+\medskip
+\noindent\textbf{Assumption 2 (Technology).}
+The unit cost function \(P(w,q)\) is positive, twice continuously differentiable, and concave on positive prices. It is homogeneous of degree one and satisfies \(P_w,P_q>0\). We normalize
+\begin{equation}\label{eq:unit-cost-limits}
+  P(w,\infty)=w,
+  \qquad
+  P(\infty,q)=q.
+\end{equation}
+The first limit and \(P_w\to1\) hold locally uniformly in \(w>0\).
+
+When \(S_t=0\), the production unit produces \(A_tL_t\). A change in \(A_t\) raises the productivity of both inputs. A change in \(B\) lowers the effective price \(q\) of AI service when \(v\) stays fixed. The labor-only benchmark corresponds to \(q=\infty\), so the firm sets \(S_t=0\).
 
 \subsection{The frictionless benchmark}
 
@@ -259,7 +332,7 @@ Let \(s(u,q)=q^{1-\sigma}/(w^{1-\sigma}+q^{1-\sigma})\) be the AI share at margi
 \end{equation}
 Thus \(\Phi\) maps the real line onto itself, with inverse \(u(y,q)\) satisfying \(0<u_y<1\). For \(\sigma>\eps\) a fall in \(q\) lowers hours at a fixed headcount. The limiting case \(q=\infty\) represents no AI, with \(P=w\) and \(s=0\).
 
-Let \(\pi(X,N;q)\) denote maximized operating profit after choosing hours and AI. The envelope theorem yields
+Applying the envelope theorem to \(\pi\) in \eqref{eq:pi} gives
 \begin{equation}\label{eq:m}
   m(y,q)\equiv\pi_N=hC'(h)-C(h),\qquad m_y=h^2 C''(h)u_y>0 .
 \end{equation}
@@ -270,8 +343,8 @@ The current return to a position is the negative of the cost derivative in \eqre
 The firm's hiring and dismissal decisions depend on the marginal value of a position, \(D=V_N\), where \(V\) solves \eqref{eq:obj}. Homogeneity of degree one in \((X,N)\) implies that \(D\) depends on scale and employment only through \(y\). Because the firm may hire or dismiss immediately, \(-F\le D(y,q)\le H\). In the interior of this interval the firm waits. Its marginal value satisfies
 \begin{equation}\label{eq:ode}
   \mathcal{L}D+m=0,\qquad
-  \mathcal{L}=\tfrac12\nu^2\partial_{yy}+b\partial_y-\lambda,\quad
-  b=g+\delta-\tfrac12\nu^2,\quad \lambda=r+\delta .
+  \mathcal{L}=\tfrac12\sigma_z^2\partial_{yy}+b\partial_y-\lambda,\quad
+  b=g+\delta-\tfrac12\sigma_z^2,\quad \lambda=r+\delta .
 \end{equation}
 Natural attrition raises the drift of workload per worker and shortens the period over which an additional employee is valuable.
 
@@ -281,14 +354,14 @@ Natural attrition raises the drift of workload per worker and shortens the perio
     D(y_F,q)=-F,\quad D_y(y_F,q)=0,\quad
     D(y_H,q)=H,\quad D_y(y_H,q)=0 .
   \end{equation}
-  Let \(\alpha_+>0>\alpha_-\) solve \(\nu^2\alpha^2/2+b\alpha-\lambda=0\). The two thresholds solve, for \(\alpha\in\{\alpha_+,\alpha_-\}\),
+  Let \(\alpha_+>0>\alpha_-\) solve \(\sigma_z^2\alpha^2/2+b\alpha-\lambda=0\). The two thresholds solve, for \(\alpha\in\{\alpha_+,\alpha_-\}\),
   \begin{equation}\label{eq:moment}
     \alpha\int_{y_F}^{y_H}e^{-\alpha y}m(y,q)\,\dd y+
     \lambda\big(F e^{-\alpha y_F}+H e^{-\alpha y_H}\big)=0 .
   \end{equation}
-  Write \(N_-=N_0\) for the inherited workforce and \(N^+=N_1\) for employment immediately after adjustment. The firm's policy is
+  Write \(N^+=N_1\) for employment immediately after adjustment. The firm's policy is
   \begin{equation}\label{eq:projection}
-    N^+=\min\{Xe^{-y_F},\max\{N_-,Xe^{-y_H}\}\}.
+    N^+=\min\{Xe^{-y_F},\max\{N_0,Xe^{-y_H}\}\}.
   \end{equation}
   The thresholds are continuously differentiable in \(\log q\) for finite prices and converge to the labor-only boundaries as \(q\to\infty\).
 \end{proposition}
@@ -418,8 +491,8 @@ The denominator is employment at the time of each intervention. We measure adjus
   \begin{equation}\label{eq:flows}
     \kappa_F=
     \begin{cases}
-      b/(\exp(2bd/\nu^2)-1),& b\ne0,\\
-      \nu^2/(2d),&b=0,
+      b/(\exp(2bd/\sigma_z^2)-1),& b\ne0,\\
+      \sigma_z^2/(2d),&b=0,
     \end{cases}
     \qquad \kappa_H=\kappa_F+b.
   \end{equation}
@@ -455,7 +528,7 @@ The comparison at \(h_R\) concerns an immediate decision. How much would the emp
 
 The schedule a firm would choose at its inherited headcount is a static comparison. To value a commitment we need a duration. A restriction at a single instant can be evaded by waiting an arbitrarily short time. Instead, suppose that for \(T\) years the firm suspends hiring and dismissal, allowing natural departures, and then resumes its optimal policy. Denote the value loss relative to unrestricted adjustment by \(L^{\mathrm{wait}}(T)\). Hours, AI purchases and output remain flexible throughout.
 
-Let \(\mathcal R=\pi+gXV_X+\nu^2X^2V_{XX}/2-\delta NV_N-rV\) be the net return to waiting for an instant and then acting optimally. It is zero inside the band and nonpositive everywhere by Appendix~\ref{app:control}. The initial loss rate is \(\Gamma=\lim_{T\downarrow0}L^{\mathrm{wait}}(T)/T=-\mathcal R(X,N_0)\).
+Let \(\mathcal R=\pi+gXV_X+\sigma_z^2X^2V_{XX}/2-\delta NV_N-rV\) be the net return to waiting for an instant and then acting optimally. It is zero inside the band and nonpositive everywhere by Appendix~\ref{app:control}. The initial loss rate is \(\Gamma=\lim_{T\downarrow0}L^{\mathrm{wait}}(T)/T=-\mathcal R(X,N_0)\).
 
 \begin{proposition}[The incentive to dismiss]\label{prop:cost}
   Under the technology conditions of Proposition~\ref{prop:reversal}, consider an inherited state at or below the hiring boundary. For \(y_-\ge y_F\), \(\Gamma=0\). For \(y_-<y_F\), write \(N_F=Xe^{-y_F(q)}\). Then
@@ -585,7 +658,7 @@ We measure time in years and monetary costs in units of annual compensation at s
   \figtext{Hiring and firing costs are expressed in years of standard labor cost per employee. The AI price is varied across experiments. The bottom panel contains no estimates from AI adoption data.}
 \end{table}
 
-We set \(\bar\ell=40\). The benchmark implies \(\eps=2.5\) and \(k=0.5\). The benchmark firm starts at the labor-only frictionless allocation, \(N_-=X=1\), which is inside the pre-adoption band. The effective price \(q\) is expressed relative to the marginal cost of labor at standard hours. The unit of AI service is chosen so that at \(q=1\) a frictionless firm spends equal amounts on AI and labor.
+We set \(\bar\ell=40\). The benchmark implies \(\eps=2.5\) and \(k=0.5\). The benchmark firm starts at the labor-only frictionless allocation, \(N_0=X=1\), which is inside the pre-adoption band. The effective price \(q\) is expressed relative to the marginal cost of labor at standard hours. The unit of AI service is chosen so that at \(q=1\) a frictionless firm spends equal amounts on AI and labor.
 
 We set \(\sigma=4\) to put substitution above the demand elasticity of 2.5 and vary it in Table~\ref{tab:sensitivity} in Appendix~\ref{app:params}. We choose \(c=1\) to recover the BB problem in the absence of AI (Appendix~\ref{app:numerics}). With \(p=2\), the marginal cost of labor then equals \(h\). In this benchmark, fixed expenses account for half the cost of a standard week, and the marginal cost of labor approaches zero as hours approach zero. In Table~\ref{tab:costs}, we vary the regular hourly wage and compare different curvatures at a common fixed cost.
 
@@ -897,9 +970,16 @@ For a given \(W_B\), the hourly payment raises average cost \(\widetilde C(\ell)
 \]
 The two conditions \(C(1)=C'(1)=1\) imply \(k+a+b=1\) and \(a+pb=1\). Subtracting gives \(k=(p-1)b\). Let \(c=pb=1-a\). Since \(b>0\) and \(a\geq 0\), we have \(0<c\leq 1\). Substituting
 \[
-  k=c\left(1-\frac{1}{p}\right),\qquad a=1-c,\qquad b=\frac{c}{p}
+  k=c\left(1-\frac{1}{p}\right),\qquad a=1-c,
+  \qquad b=\frac{c}{p}
 \]
-into \(C(h)=k+ah+bh^p\) gives \eqref{eq:family}.
+into \(C(h)=k+ah+bh^p\) gives \eqref{eq:family}. The implied derivatives are
+\[
+  C'_{c,p}(h)=1-c+ch^{p-1},
+  \qquad
+  C''_{c,p}(h)=c(p-1)h^{p-2}.
+\]
+Thus the right derivative at zero is \(C'_{c,p}(0)=1-c\), and curvature at standard hours is \(C''_{c,p}(1)=c(p-1)\).
 
 At standard hours, the firm spends a fraction \(1-c=\widetilde a\bar\ell/\widetilde C(\bar\ell)\) of its labor bill on the hourly payment. The remaining fraction \(c=W_B(\bar\ell)/\widetilde C(\bar\ell)\) covers the fixed payment and the power term. We recover Bloom's schedule at \(c=1\).
 
@@ -915,21 +995,129 @@ By extending the workweek, the firm spreads the fixed cost over more hours but p
 \]
 Substituting \(\ell=\bar\ell h\), we can therefore write the quadratic payment as \(\widetilde b\ell^2=\widetilde k h^2\). Dividing both payments by \(\widetilde C(\bar\ell)\), we obtain \(k=b=c/2\) and hence \(C_{c,2}(h)=c/2+(1-c)h+(c/2)h^2\).
 
+\subsection{Product demand, revenue, and labor-only frictionless employment}\label{app:demand-state}
+
+\subsubsection{Inverse demand and revenue}\label{app:inverse-demand}
+
+Solving \eqref{eq:demand} for \(p_t\), we obtain the inverse demand function
+\begin{equation}\label{eq:app-inverse-demand}
+  p_t=\left(\frac{Z_t}{Q_t}\right)^{1-\mu},\qquad Q_t>0.
+\end{equation}
+For a given \(Z_t\), the firm must lower its price to sell more. Its revenue is
+\[
+  R_t=p_tQ_t
+  =\left(\frac{Z_t}{Q_t}\right)^{1-\mu}Q_t
+  =Z_t^{1-\mu}Q_t^\mu.
+\]
+Substituting \(Q_t=A_tG(L_t,S_t)\) gives \eqref{eq:revenue}.
+
+Holding \(Z_t\) fixed, we obtain
+\begin{align*}
+  \frac{\partial R_t}{\partial Q_t}
+  &=\mu Z_t^{1-\mu}Q_t^{\mu-1}=\mu p_t>0,\\
+  \frac{\partial^2 R_t}{\partial Q_t^2}
+  &=\mu(\mu-1)Z_t^{1-\mu}Q_t^{\mu-2}<0.
+\end{align*}
+Thus marginal revenue is positive and decreasing in output. Since marginal revenue equals \(\mu\) times the price, the elasticity of revenue with respect to output is \((Q_t/R_t)(\partial R_t/\partial Q_t)=\mu\).
+
+The firm operates under constant returns to scale. If it multiplies both inputs by \(a>1\), it produces \(aQ_t\) units because \(G(aL_t,aS_t)=aG(L_t,S_t)\). To sell this quantity, the firm cuts its price to \(a^{\mu-1}p_t\) by \eqref{eq:app-inverse-demand}. Revenue therefore rises to \(a^\mu R_t<aR_t\).
+
+\subsubsection{Labor-only frictionless employment}\label{app:labor-only}
+
+Suppose the firm uses labor alone and can hire and dismiss workers at no cost. It chooses employment and hours at each date to maximize current profit. For any \(L_t=N_th_t>0\), the firm produces \(A_tL_t\) units of output and pays \(N_tC(h_t)=L_t C(h_t)/h_t\) for labor. By Appendix~\ref{app:normalization}, the firm minimizes this cost at \(h_t=1\). Since \(C(1)=1\), it employs \(N_t=L_t\) workers at a total cost of \(L_t\).
+
+The firm therefore solves
+\[
+  \max_{L_t\geq0}\left\{Z_t^{1-\mu}A_t^\mu L_t^\mu-L_t\right\}.
+\]
+For \(L_t>0\), the marginal revenue product of labor is
+\begin{equation}\label{eq:mrpl}
+  \left.\frac{\partial R_t}{\partial L_t}\right|_{S_t=0}
+  =\mu Z_t^{1-\mu}A_t^\mu L_t^{\mu-1}
+  =\mu A_t p_t.
+\end{equation}
+As \(L_t\) increases from zero to infinity, the marginal revenue product falls from infinity to zero. Equating it to the unit cost of labor gives the unique optimum
+\[
+  N_t^*=L_t^*
+  =\left(\mu Z_t^{1-\mu}A_t^\mu\right)^{1/(1-\mu)}
+  =\mu^\eps Z_t A_t^{\eps-1}=X_t.
+\]
+At this optimum, \eqref{eq:mrpl} implies \(\mu A_t p_t^*=1\). Equivalently, the firm equates marginal revenue, \(\mu p_t^*\), to marginal cost, \(1/A_t\), and sets
+\begin{equation}\label{eq:app-price}
+  p_t^*=\frac{1}{\mu A_t}.
+\end{equation}
+
+\subsubsection{Dynamics of \texorpdfstring{\(X_t\)}{X\_t} and the revenue representation}\label{app:X-dynamics}
+
+Substituting the firm's optimal price \eqref{eq:app-price} into \eqref{eq:demand}, we obtain
+\[
+  Q_t^*=Z_t(p_t^*)^{-\eps}=\mu^\eps Z_t A_t^\eps,
+  \qquad X_t=\frac{Q_t^*}{A_t}.
+\]
+At a given productivity level, the firm charges the same price for any \(Z_t\). Output and employment therefore vary in proportion to demand. When productivity rises, the firm cuts its price in proportion to the fall in marginal cost. The elasticity of output with respect to \(A_t\) is \(\eps\). Since each worker produces \(A_t\) units, the corresponding employment elasticity is \(\eps-1\).
+
+We apply It\^o's lemma using \eqref{eq:productivity} and \eqref{eq:gbm}. Both \(Q_t^*\) and \(X_t\) are linear in \(Z_t\), and \(A_t\) has finite variation, so the second-order terms vanish. We obtain
+\begin{align*}
+  \frac{\dd Q_t^*}{Q_t^*}
+  &=\frac{\dd Z_t}{Z_t}+\eps\frac{\dd A_t}{A_t}
+  =(\theta_z+\eps\theta_a)\dd t+\sigma_z\dd W_t,\\
+  \frac{\dd X_t}{X_t}
+  &=\frac{\dd Q_t^*}{Q_t^*}-\frac{\dd A_t}{A_t}
+  =\bigl[\theta_z+(\eps-1)\theta_a\bigr]\dd t+\sigma_z\dd W_t.
+\end{align*}
+Thus \(g\) in \eqref{eq:X-dynamics} equals expected output growth less productivity growth.
+
+From \eqref{eq:X} and \(1/\eps=1-\mu\), we have \(X_t^{1/\eps}/\mu=Z_t^{1-\mu}A_t^\mu\). Substituting this identity into \eqref{eq:revenue} gives \eqref{eq:revenue-X} for any input mix.
+
+\subsubsection{The discount rate condition}\label{app:discount}
+
+Fix \(q\in(0,\infty]\) and suppose \(r>\max\{0,g\}\). By \eqref{eq:X-dynamics}, \(\E_0[X_t]=X_0e^{gt}\). Since \(r>g\), we have
+\begin{equation}\label{eq:app-discount-X}
+  \E_0\!\left[\int_0^\infty e^{-rt}X_t\,\dd t\right]
+  =X_0\int_0^\infty e^{-(r-g)t}\,\dd t
+  =\frac{X_0}{r-g}.
+\end{equation}
+
+To bound operating profit, we use the tangent to \(C\) at \(h=1\). Convexity and \(C(1)=C'(1)=1\) imply \(C(h)\geq h\), so the firm pays at least \(L=Nh\) for labor. Under constant returns to scale, it must therefore spend at least \(P(1,q)G\) to obtain \(G\) units of the composite input. For labor alone, \(P(1,\infty)=1\). The firm can also set hours and AI purchases to zero and pay \(kN\) to retain its workers. Hence
+\begin{equation}\label{eq:app-profit-bounds}
+  -kN\leq \pi(X,N;q)
+  \leq \max_{G\geq0}\left\{\frac{X^{1/\eps}}{\mu}G^\mu-P(1,q)G\right\}
+  =\frac{1-\mu}{\mu}P(1,q)^{1-\eps}X.
+\end{equation}
+The maximizer in the upper bound satisfies \(X^{1/\eps}G^{\mu-1}=P(1,q)\), or \(G=XP(1,q)^{-\eps}\).
+
+Consider any admissible employment policy. Since \(N_t\leq N_0+I_t\), changing the order of integration gives
+\[
+  \E_0\!\left[\int_0^\infty e^{-rt}N_t\,\dd t\right]
+  \leq \frac{N_0}{r}+\frac{1}{r}\E_0\!\left[\int_{[0,\infty)}e^{-rs}\,\dd I_s\right]<\infty.
+\]
+Each hire at date \(s\) contributes at most \(\int_s^\infty e^{-rt}\,\dd t=e^{-rs}/r\) to discounted employment. The expected discounted number of hires is finite by admissibility and \(H>0\). Together with \eqref{eq:app-discount-X} and \eqref{eq:app-profit-bounds}, this gives
+\[
+  \E_0\!\left[\int_0^\infty e^{-rt}|\pi(X_t,N_t;q)|\,\dd t\right]<\infty.
+\]
+
+If the firm neither hires nor dismisses workers and sets both inputs to zero, it earns \(-kN_0e^{-\delta t}\) at date \(t\). This policy gives a lower bound on firm value. For the upper bound, we omit adjustment costs from \eqref{eq:obj} and apply \eqref{eq:app-discount-X} and \eqref{eq:app-profit-bounds}. Thus
+\[
+  -\frac{kN_0}{r+\delta}\leq V(X_0,N_0;q)
+  \leq \frac{1-\mu}{\mu}P(1,q)^{1-\eps}\frac{X_0}{r-g}.
+\]
+In \hyperlink{subsection.A.5}{Appendix~A.5}, we show that the expected discounted terminal value of the candidate solution tends to zero.
+
 \subsection{Marginal value and boundary conditions}
 
 Let \(V\) denote the firm's value after the AI price is known and suppress \(q\) in the notation. Scaling \((X,N,S,I,J)\) by the same positive factor scales all cash flows by that factor. In particular, \(\pi(X,N)=N f(y)\) with \(y=\log(X/N)\), and \(V=Nv(y)\). In the absence of active hiring or firing the Bellman equation is
 \begin{equation}\label{eq:bellman}
-  rV=\pi+gX V_X+\tfrac12\nu^2 X^2 V_{XX}-\delta N V_N.
+  rV=\pi+gX V_X+\tfrac12\sigma_z^2 X^2 V_{XX}-\delta N V_N.
 \end{equation}
 Dividing by \(N\) gives \(\mathcal L v+f=0\). Since \(D=v-v'\) and \(m=f-f'\), subtraction of its derivative gives \eqref{eq:ode}. The intervention inequalities follow by comparing the value at \(N\) with the value after hiring or firing an arbitrarily small number of workers. Linear intervention costs imply constant marginal values outside the band. Smooth pasting at regular endpoints yields \eqref{eq:bc}.
 
 For a derivation of the moment equations, multiply \eqref{eq:ode} by \(e^{-\alpha y}\) and integrate by parts twice. The coefficient on the integral of \(D\) vanishes for either characteristic root. The remaining terms are
 \[
-  \left[e^{-\alpha y}\left\{\tfrac12\nu^2 D_y+
-  (b+\tfrac12\nu^2\alpha)D\right\}\right]_{y_F}^{y_H}
+  \left[e^{-\alpha y}\left\{\tfrac12\sigma_z^2 D_y+
+  (b+\tfrac12\sigma_z^2\alpha)D\right\}\right]_{y_F}^{y_H}
   +\int_{y_F}^{y_H} e^{-\alpha y}m(y,q)\,\dd y=0 .
 \]
-Use \(\alpha(b+\nu^2\alpha/2)=\lambda\) and substitute \eqref{eq:bc} to obtain \eqref{eq:moment}. Conversely, starting the second-order equation at the two lower boundary conditions, the two moment equations imply the two upper conditions because the roots are distinct.
+Use \(\alpha(b+\sigma_z^2\alpha/2)=\lambda\) and substitute \eqref{eq:bc} to obtain \eqref{eq:moment}. Conversely, starting the second-order equation at the two lower boundary conditions, the two moment equations imply the two upper conditions because the roots are distinct.
 
 \subsection{Existence and uniqueness of the boundaries}
 
@@ -1021,10 +1209,10 @@ For completeness, the candidate has at most linear growth in \(X+N\) by homogene
 
 \begin{proof}
   After the initial projection, \(x=y-y_F\) stays in \([0,d]\) and obeys
-  \(\dd x=b\,\dd t+\nu\,\dd W+\dd \mathcal{K}_F-\dd \mathcal{K}_H\).
-  Taking expectations gives \(\E[\mathcal{K}_H(T)-\mathcal{K}_F(T)]=bT+O(1)\). For \(b\ne0\), apply It\^o's formula to \(\exp(-2bx/\nu^2)\). The interior drift vanishes. Since the function is bounded and the two interventions occur only at \(0\) and \(d\), respectively,
-  \(\E[\mathcal{K}_F(T)-e^{-2bd/\nu^2}\mathcal{K}_H(T)]=O(1)\).
-  These two equations give the limits in \eqref{eq:flows}. For \(b=0\), applying the same argument to \(x^2\) gives \(2d\E[\mathcal{K}_H(T)]=\nu^2T+O(1)\). These standard reflection rates (see \citealt[Example~8.7]{AAGP}) decrease strictly in \(d\), which rises as the price falls by Proposition~\ref{prop:reversal}.
+  \(\dd x=b\,\dd t+\sigma_z\,\dd W+\dd \mathcal{K}_F-\dd \mathcal{K}_H\).
+  Taking expectations gives \(\E[\mathcal{K}_H(T)-\mathcal{K}_F(T)]=bT+O(1)\). For \(b\ne0\), apply It\^o's formula to \(\exp(-2bx/\sigma_z^2)\). The interior drift vanishes. Since the function is bounded and the two interventions occur only at \(0\) and \(d\), respectively,
+  \(\E[\mathcal{K}_F(T)-e^{-2bd/\sigma_z^2}\mathcal{K}_H(T)]=O(1)\).
+  These two equations give the limits in \eqref{eq:flows}. For \(b=0\), applying the same argument to \(x^2\) gives \(2d\E[\mathcal{K}_H(T)]=\sigma_z^2T+O(1)\). These standard reflection rates (see \citealt[Example~8.7]{AAGP}) decrease strictly in \(d\), which rises as the price falls by Proposition~\ref{prop:reversal}.
 
   For the finite-horizon comparison both firms start after projection at \(x_i=0\), with \(d_2>d_1\). The cumulative regulator ordering from zero follows from \citet[Lemma~3.1]{BKR}. To see the ordering on every subinterval, let \(R=x_2-x_1\). It is continuous with bounded variation on each compact interval because the demand shocks cancel. Where \(R<0\), firm 2 cannot hire and firm 1 cannot dismiss, so \(\dd R\ge0\). Where \(R>d_2-d_1\) the reverse inequalities hold. Starting from \(R=0\), a continuous path with these properties cannot leave \([0,d_2-d_1]\).
 
@@ -1174,10 +1362,10 @@ Since \(m(t)>\lambda H\), we have \(y_*<t\). Subtracting \(U_B\) from \(L^B\) ca
 \]
 The replacement term follows from \(H-D(y)=\int_f^t D_y(z)\mathbf{1}_{\{y<z\}}\,\dd z\). All integrands are nonnegative. Applying the discounted It\^o formula under each restriction and using \(V\) at horizon \(T\) gives \eqref{eq:wait} and \eqref{eq:fix}. Continuity of their expected integrands at zero justifies the derivative in Proposition~\ref{prop:cost}. In particular \(\pi\) is bounded above by frictionless profit proportional to \(X\) and below by \(-kN\). Together with the linear extensions of \(V\) this bounds the residual by a constant times \(X+N\).
 
-Let \(b_i=\delta-\nu^2/2\) under the pause and \(b_i=-\nu^2/2\) at fixed employment. For time \(s>0\), \(y_s\) has mean \(b_i s\) and variance \(\nu^2s\). Completing the square gives
+Let \(b_i=\delta-\sigma_z^2/2\) under the pause and \(b_i=-\sigma_z^2/2\) at fixed employment. For time \(s>0\), \(y_s\) has mean \(b_i s\) and variance \(\sigma_z^2s\). Completing the square gives
 \[
   \E[X_s\mathbf{1}_{\{y_s<z\}}]
-  =\mathcal N\!\left(\frac{z-(b_i+\nu^2)s}{\nu\sqrt{s}}\right),
+  =\mathcal N\!\left(\frac{z-(b_i+\sigma_z^2)s}{\sigma_z\sqrt{s}}\right),
 \]
 where \(\mathcal N\) is the standard normal distribution function. Use its complement for the upper tail and the unshifted drift \(b_i\) for the replacement term. We integrate over \(z\) and \(\sqrt{s}\) by composite Simpson quadrature, splitting at zero and at the band edges. The lower and upper tail integrals are truncated beyond the corresponding twelve-standard-deviation envelope including drift. We obtain \(D_y\) by fourth-order Runge--Kutta integration from \(D(f)=-F\), \(D_y(f)=0\). Raising the resolution from 256 to 512 subintervals per integration segment changes each reported contract cost and each endpoint of the incremental bounds by less than \(2\times10^{-10}\) of initial annual labor cost.
 
@@ -1192,7 +1380,7 @@ After dividing all cash flows by \(k\), this is the BB problem with revenue elas
 
 For \(c<1\) the marginal profit at given hours is multiplied by \(c\) relative to \(c=1\), while the mapping from hours to workload also changes. As an initial guess only, we use the \(c=1\) no-AI boundaries with adjustment costs divided by \(c\). We then solve both moments with the actual marginal cost, even in the no-AI case.
 
-When numerical solution is required, we bound log hours using \eqref{eq:strict} and apply the trust-region reflective method in SciPy's \texttt{least\_squares}. For each root \(\alpha\), we scale \eqref{eq:moment} by \(e^{\alpha y_j}\), with \(j=F\) for \(\alpha_+\) and \(j=H\) for \(\alpha_-\). This sets the largest exponential weight to one. We integrate in log hours by composite Simpson quadrature, using \(\dd y=\Phi_u\,\dd u\). To form the Jacobian, we differentiate the scale factors and use the endpoint derivatives in Appendix~\ref{app:control}. We accept a solution only if \(m(y_F,q)<-\lambda F\), \(m(y_H,q)>\lambda H\), and both scaled residuals are below \(10^{-11}\) in absolute value. Given the boundaries, we solve \(\Phi(u,q)=\log(X/N_-)\) for the schedule at the inherited workforce and restrict hours to \([h_F,h_H]\). In the CES case, \eqref{eq:Phi} and \eqref{eq:inputs} then recover employment and service purchases.
+When numerical solution is required, we bound log hours using \eqref{eq:strict} and apply the trust-region reflective method in SciPy's \texttt{least\_squares}. For each root \(\alpha\), we scale \eqref{eq:moment} by \(e^{\alpha y_j}\), with \(j=F\) for \(\alpha_+\) and \(j=H\) for \(\alpha_-\). This sets the largest exponential weight to one. We integrate in log hours by composite Simpson quadrature, using \(\dd y=\Phi_u\,\dd u\). To form the Jacobian, we differentiate the scale factors and use the endpoint derivatives in Appendix~\ref{app:control}. We accept a solution only if \(m(y_F,q)<-\lambda F\), \(m(y_H,q)>\lambda H\), and both scaled residuals are below \(10^{-11}\) in absolute value. Given the boundaries, we solve \(\Phi(u,q)=\log(X/N_0)\) for the schedule at the inherited workforce and restrict hours to \([h_F,h_H]\). In the CES case, \eqref{eq:Phi} and \eqref{eq:inputs} then recover employment and service purchases.
 
 The main tables of impact choices use 4,096 subintervals. We check hours and AI first-order conditions, the total-hours identity, and the frictionless formula over 54 parameter combinations. At \(q=1\), forward integration of \eqref{eq:ode} from the firing endpoint at \(\sigma=1.5\) and \(4\) gives absolute errors below \(10^{-8}\) for both upper boundary conditions in the benchmark. For the three environments at \(q=0.8\) with these elasticities, and for the five \(p=2\) cost specifications at \(q=1\), doubling resolution changes the hours boundaries by less than \(10^{-8}\) of a standard week. When the scaled weight at the opposite endpoint falls below \(10^{-11}\), we use a cubic change of variable to cluster nodes near the dominant endpoint.
 
@@ -1260,7 +1448,7 @@ Table~\ref{tab:regimes} varies growth, volatility, attrition and firing costs jo
     \toprule
     & & & & \multicolumn{1}{c}{Firing} & \multicolumn{2}{c}{On impact}\\
     \cmidrule(lr){6-7}
-    Environment & \(F\) & \(\delta\) (\%) & \(\nu\) (\%) & hours & Jobs & Hours\\
+    Environment & \(F\) & \(\delta\) (\%) & \(\sigma_z\) (\%) & hours & Jobs & Hours\\
     \midrule
     \tableinput tables/regimes.tex
     \bottomrule

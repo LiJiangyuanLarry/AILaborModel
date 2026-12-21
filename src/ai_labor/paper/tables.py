@@ -45,7 +45,7 @@ def _parameters(p: Benchmark) -> str:
 \(c\) & {p.curvature_share:.2f} & Weight on fixed and convex costs\\
 \(F\) & {regime.firing:.2f} & Cost per dismissal\\
 \(\delta\) & {regime.attrition:.2f} & Annual natural attrition rate\\
-\(\nu\) & {regime.volatility:.2f} & Annual demand volatility\\
+\(\sigma_z\) & {regime.volatility:.2f} & Annual demand volatility\\
 \(\theta_z,\theta_a\) & {growth} & Demand and common productivity growth\\
 """
 
