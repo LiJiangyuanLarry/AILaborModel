@@ -13,7 +13,7 @@ uv run --locked python scripts/generate_paper.py
 首次检出仓库或修改模型、参数、图表样式后，运行一次即可。命令会覆盖同名文件。Git 忽略这两类生成物。
 
 - `paper/tables/` 下的 13 份 `.tex` 包含基准参数和各表的数据行。主稿保留标题、列名、注释及引用标签。
-- `paper/figures/` 下的 `demand.pdf`、`savings.pdf`、`price.pdf`、`weights.pdf` 和 `firing.pdf` 由 Matplotlib 直接绘制。生成图表只需要 Python 环境。
+- `paper/ai_labor.tex` 使用 LaTeX 的 `picture` 环境绘制图 1 的就业区间。其余五张图由 Matplotlib 生成，保存在 `paper/figures/` 下的 `demand.pdf`、`savings.pdf`、`price.pdf`、`weights.pdf` 和 `firing.pdf`。
 
 ## 下载论文 PDF
 
