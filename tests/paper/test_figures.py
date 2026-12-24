@@ -2,13 +2,13 @@ from math import exp, log, sumprod
 
 import pytest
 
-from ai_labor.experiments.adoption import displacement
+from ai_labor.experiments.adoption import displacement, solution
 from ai_labor.models.adjustment import hours_band
 from ai_labor.models.technology import Technology
 from ai_labor.numerics import simpson_weights
 from ai_labor.paper.figures import Curves, figures, paper_style
 from ai_labor.paper.tables import TableData
-from ai_labor.parameters import BASE
+from ai_labor.parameters import BASE, BENCHMARK, WEEK
 
 
 def test_grids_and_crossings(paper_data: tuple[TableData, Curves]) -> None:
@@ -56,6 +56,20 @@ def test_displacement_weights(price: float) -> None:
         response = sumprod(weights, weighted) * dx / 3
         assert response == pytest.approx((profile.xi_f, profile.xi_h)[j], abs=1e-12)
         assert response == pytest.approx((low[j] - high[j]) / (2 * step), abs=1e-7)
+
+
+def test_solution() -> None:
+    data = solution()
+    f, h = data.workload.index(data.firing), data.workload.index(data.hiring)
+    assert 0 < f < h < len(data.workload) - 1
+    assert data.value[: f + 1] == pytest.approx([-BASE.firing] * (f + 1))
+    assert data.value[h:] == pytest.approx([BENCHMARK.hiring] * (len(data.workload) - h))
+    assert data.value[f : h + 1] == sorted(data.value[f : h + 1])
+    low, high = hours_band(BASE, Technology(1.0))
+    assert data.weekly_hours[: f + 1] == pytest.approx([WEEK * low] * (f + 1))
+    assert data.weekly_hours[h:] == pytest.approx([WEEK * high] * (len(data.workload) - h))
+    assert data.weekly_hours[f : h + 1] == pytest.approx(data.retained_hours[f : h + 1])
+    assert data.retained_hours[0] < WEEK * low < WEEK < WEEK * high < data.retained_hours[-1]
 
 
 def test_axes_and_annotations(paper_data: tuple[TableData, Curves]) -> None:

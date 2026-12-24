@@ -1,7 +1,10 @@
 """Immediate adjustment after access to AI and the two price thresholds."""
 
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
-from math import inf, log, sumprod
+from math import exp, inf, log, sumprod
+
+from scipy.integrate import solve_ivp
 
 from ai_labor.models.adjustment import adjust, boundary_kernels, hours_band
 from ai_labor.models.technology import Technology
@@ -57,6 +60,51 @@ def adoption_grid(
         for sigma in substitutions
         for price in PRICES
     ]
+
+
+@dataclass(frozen=True)
+class Solution:
+    workload: list[float]
+    value: list[float]
+    weekly_hours: list[float]
+    retained_hours: list[float]
+    firing: float
+    hiring: float
+
+
+def solution() -> Solution:
+    """Marginal value and workweeks at q=1, indexed by inherited workload X/N."""
+    tech = Technology(1.0)
+    band = hours_band(BASE, tech)
+    low, high = (tech.workload(log(h))[0] for h in band)
+    variance = BASE.volatility**2
+    growth = BASE.demand + (tech.demand_elasticity - 1) * BASE.productivity
+    drift = growth + BASE.attrition - variance / 2
+    discount = BENCHMARK.rate + BASE.attrition
+
+    def ode(z: float, state: Iterable[float]) -> tuple[float, float]:
+        value, slope = state
+        profit = tech.marginal_profit(tech.log_hours(z))
+        return slope, 2 * (discount * value - drift * slope - profit) / variance
+
+    # Solve in log workload from the two firing conditions, then plot in levels.
+    panels = 128
+    grid = [low + i * (high - low) / panels for i in range(panels)] + [high]
+    result = solve_ivp(ode, (low, high), (-BASE.firing, 0.0), t_eval=grid, rtol=1e-10, atol=1e-12)
+    if max(abs(result.y[0, -1] - BENCHMARK.hiring), abs(result.y[1, -1])) > 1e-8:
+        raise ArithmeticError("The marginal value does not meet the hiring conditions")
+
+    fire, hire = exp(low), exp(high)
+    step = (hire - fire) / panels
+    tail = panels // 2
+    x = [fire - i * step for i in range(tail, 0, -1)]
+    x.extend(exp(z) for z in grid)
+    x.extend(hire + i * step for i in range(1, tail + 1))
+    value = [-BASE.firing] * tail + result.y[0].tolist() + [BENCHMARK.hiring] * tail
+    choices = [adjust(tech, band, log(y)) for y in x]
+    hours = [WEEK * point.hours for point in choices]
+    retained = [WEEK * point.desired for point in choices]
+    return Solution(x, value, hours, retained, fire, hire)
 
 
 @dataclass(frozen=True)
