@@ -6,7 +6,7 @@ from math import exp, expm1, log, log1p
 from ai_labor.numerics import simpson_weights
 from ai_labor.parameters import BASE, BENCHMARK, WEEK
 
-from .adjustment import adjust, hours_band
+from .adjustment import adjust, boundary_kernels, hours_band
 from .technology import LaborTechnology
 
 
@@ -61,15 +61,14 @@ def counterexample(q: float, *, curvature_share: float = 0.5, panels: int = 512)
 
     # Integrate each normalized kernel in u = log h. With p = 2, m_y dy = c h^2 du.
     # Constant factors cancel. Rescale the two kernels at their respective endpoints.
-    positive, negative = BASE.workload_roots(BENCHMARK.rate)
-    gap = positive - negative
+    roots = BASE.workload_roots(BENCHMARK.rate)
     mass_f = mass_h = shift_f = shift_h = 0.0
     for i, w in enumerate(simpson_weights(panels)):
         u = left + (right - left) * i / panels
         y, _, a = tech.state(u)
         weight = w * exp(2 * u)
-        k_f = weight * exp(-positive * (y - f)) * -expm1(-gap * (t - y))
-        k_h = weight * exp(-negative * (y - t)) * -expm1(-gap * (y - f))
+        kernel_f, kernel_h = boundary_kernels(y, (f, t), roots)
+        k_f, k_h = weight * kernel_f, weight * kernel_h
         mass_f += k_f
         mass_h += k_h
         shift_f += k_f * a

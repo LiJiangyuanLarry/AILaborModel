@@ -1,7 +1,14 @@
+from math import exp, log, sumprod
+
 import pytest
 
+from ai_labor.experiments.adoption import displacement
+from ai_labor.models.adjustment import hours_band
+from ai_labor.models.technology import Technology
+from ai_labor.numerics import simpson_weights
 from ai_labor.paper.figures import Curves, figures, paper_style
 from ai_labor.paper.tables import TableData
+from ai_labor.parameters import BASE
 
 
 def test_grids_and_crossings(paper_data: tuple[TableData, Curves]) -> None:
@@ -25,6 +32,30 @@ def test_grids_and_crossings(paper_data: tuple[TableData, Curves]) -> None:
     for ai, demand in zip(curves.prices, curves.demand, strict=True):
         assert ai.outcome.retained_hours == demand.retained_hours
         assert ai.outcome.weekly_hours == demand.ai_hours
+
+
+@pytest.mark.parametrize("price", [0.8, 1.0, 1.25])
+def test_displacement_weights(price: float) -> None:
+    profile = displacement(price)
+    panels = len(profile.hours) - 1
+    dx = (profile.hours[-1] - profile.hours[0]) / panels
+    weights = simpson_weights(panels)
+    assert profile.firing[-1] == profile.hiring[0] == 0
+    assert profile.local[0] < profile.xi_f < profile.xi_h < profile.local[-1]
+
+    def boundaries(q: float) -> list[float]:
+        tech = Technology(q)
+        return [tech.workload(log(h))[0] for h in hours_band(BASE, tech)]
+
+    step = 1e-4
+    low, high = boundaries(price * exp(-step)), boundaries(price * exp(step))
+    for j, density in enumerate((profile.firing, profile.hiring)):
+        assert min(density) >= 0
+        assert sumprod(weights, density) * dx / 3 == pytest.approx(1.0, abs=1e-12)
+        weighted = [d * a for d, a in zip(density, profile.local, strict=True)]
+        response = sumprod(weights, weighted) * dx / 3
+        assert response == pytest.approx((profile.xi_f, profile.xi_h)[j], abs=1e-12)
+        assert response == pytest.approx((low[j] - high[j]) / (2 * step), abs=1e-7)
 
 
 def test_axes_and_annotations(paper_data: tuple[TableData, Curves]) -> None:

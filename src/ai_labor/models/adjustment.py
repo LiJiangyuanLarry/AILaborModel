@@ -15,6 +15,17 @@ from .technology import LaborTechnology
 type _Pair = tuple[float, float]
 
 
+def boundary_kernels(y: float, band: _Pair, roots: _Pair) -> _Pair:
+    """K_F and K_H up to positive constants, scaled at their own endpoints."""
+    low, high = band
+    positive, negative = roots
+    gap = positive - negative
+    return (
+        exp(-positive * (y - low)) * -expm1(-gap * (high - y)),
+        exp(-negative * (y - high)) * -expm1(-gap * (y - low)),
+    )
+
+
 @lru_cache(maxsize=128)
 def hours_band(
     regime: Regime,

@@ -1,11 +1,11 @@
 """Immediate adjustment after access to AI and the two price thresholds."""
 
-from dataclasses import replace
-from math import inf
+from dataclasses import dataclass, replace
+from math import inf, log, sumprod
 
-from ai_labor.models.adjustment import adjust, hours_band
+from ai_labor.models.adjustment import adjust, boundary_kernels, hours_band
 from ai_labor.models.technology import Technology
-from ai_labor.numerics import bisect
+from ai_labor.numerics import bisect, simpson_weights
 from ai_labor.parameters import BASE, BENCHMARK, REGIMES, WEEK, Regime
 
 from .results import Adoption, CurvePoint, Impact, Thresholds
@@ -57,6 +57,50 @@ def adoption_grid(
         for sigma in substitutions
         for price in PRICES
     ]
+
+
+@dataclass(frozen=True)
+class Displacement:
+    """Displacement by weekly hours, densities per hour and their weighted means."""
+
+    hours: list[float]
+    local: list[float]
+    firing: list[float]
+    hiring: list[float]
+    xi_f: float
+    xi_h: float
+
+
+def displacement(price: float = 1.0, panels: int = 512) -> Displacement:
+    """Integrate the boundary responses on a uniform grid in actual weekly hours."""
+    tech = Technology(price)
+    low, high = hours_band(BASE, tech)
+    band = (tech.workload(log(low))[0], tech.workload(log(high))[0])
+    growth = BASE.demand + (tech.demand_elasticity - 1) * BASE.productivity
+    roots = replace(BASE, demand=growth, productivity=0).workload_roots(BENCHMARK.rate)
+    weights = simpson_weights(panels)
+    step = (high - low) / panels
+    hours, local, firing, hiring = [], [], [], []
+    for i in range(panels + 1):
+        h = low + step * i if i < panels else high
+        y, _ = tech.workload(log(h))
+        k_f, k_h = boundary_kernels(y, band, roots)
+        # m_y dy is proportional to h^(p-1) dh. Normalize in hours, not standard weeks.
+        slope = h ** (tech.power - 1)
+        odds = (tech.marginal_cost(h) / price) ** (tech.substitution - 1)
+        hours.append(WEEK * h)
+        local.append((tech.substitution - tech.demand_elasticity) * odds / (1 + odds))
+        firing.append(k_f * slope)
+        hiring.append(k_h * slope)
+
+    def normalize(values: list[float]) -> tuple[list[float], float]:
+        mass = sumprod(weights, values)
+        mean = sumprod(weights, [v * a for v, a in zip(values, local, strict=True)]) / mass
+        return [v * 3 / (mass * step * WEEK) for v in values], mean
+
+    firing, xi_f = normalize(firing)
+    hiring, xi_h = normalize(hiring)
+    return Displacement(hours, local, firing, hiring, xi_f, xi_h)
 
 
 def thresholds() -> Thresholds:
