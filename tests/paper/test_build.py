@@ -10,7 +10,7 @@ def test_build_from_empty_directory(tmp_path: Path) -> None:
     )
     inputs = set(re.findall(r"\\tableinput (tables/\w+\.tex)", manuscript))
     charts = set(re.findall(r"\\includegraphics\[[^]]*\]\{(figures/\w+\.pdf)\}", manuscript))
-    assert len(inputs) == 12 and len(charts) == 4
+    assert len(inputs) == 13 and len(charts) == 5
     build(tmp_path)
     files = {p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file()}
     assert files == inputs | charts

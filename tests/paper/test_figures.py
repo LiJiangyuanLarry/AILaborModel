@@ -66,4 +66,5 @@ def test_axes_and_annotations(paper_data: tuple[TableData, Curves]) -> None:
     assert "1.289" in labels[0] and "1.177" in labels[1]
     for name, figure in charts.items():
         assert len(figure.axes) == (1 if name == "savings" else 2)
-        assert all(ax.xaxis_inverted() == (name != "firing") for ax in figure.axes)
+        descending = name in {"demand", "price", "savings"}
+        assert all(ax.xaxis_inverted() == descending for ax in figure.axes)

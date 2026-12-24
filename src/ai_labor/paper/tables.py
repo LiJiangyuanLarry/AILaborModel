@@ -109,6 +109,14 @@ def render_tables(data: TableData) -> dict[str, str]:
                 m.ai_jobs,
                 m.demand_hours,
                 m.ai_hours,
+                digits=3,
+            )
+            for q, m in data.matched
+        ),
+        "matched_delay": "".join(
+            _row(
+                f"{q:.4f}",
+                m.retained_hours,
                 m.demand_loss,
                 m.ai_loss,
                 digits=3,

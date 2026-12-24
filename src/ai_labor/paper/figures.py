@@ -1,4 +1,4 @@
-"""Matplotlib versions of the four manuscript figures, drawn from experiment results."""
+"""Manuscript figures drawn from the model experiments."""
 
 from collections.abc import Generator, Iterator
 from contextlib import contextmanager
@@ -9,6 +9,7 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.ticker import StrMethodFormatter
 
+from ai_labor.experiments.adoption import Displacement
 from ai_labor.experiments.comparisons import DemandPoint
 from ai_labor.experiments.results import CurvePoint, Thresholds
 
@@ -54,6 +55,7 @@ class Curves:
     demand: list[DemandPoint]
     firing: list[CurvePoint]
     thresholds: Thresholds
+    displacement: Displacement
 
 
 def _axis(ax: Axes, xlabel: str, limits: tuple[float, float], ticks: list[float]) -> None:
@@ -168,6 +170,36 @@ def price_figure(points: list[CurvePoint], thresholds: Thresholds) -> Figure:
     return fig
 
 
+def displacement_figure(data: Displacement) -> Figure:
+    fig = Figure(figsize=(6.6, 2.9), layout="constrained")
+    weights, response = fig.subplots(1, 2)
+    x = data.hours
+    for ax in (weights, response):
+        _axis(ax, "Weekly hours per worker", (x[0], x[-1]), [38.5, 39.5, 40.5, 41.5])
+    weights.set_title("(a) Weight per hour")
+    _actual(weights, x, data.firing, "Dismissal")
+    _alternative(weights, x, data.hiring, "Hiring")
+    weights.set_ylim(bottom=0)
+    weights.legend(loc="upper center")
+    response.set_title("(b) Displacement elasticity")
+    response.plot(x, data.local, color="0.15", linewidth=1.6)
+    response.axhline(data.xi_f, color=INK, linewidth=1.55)
+    response.axhline(data.xi_h, color=COPPER, linestyle="--", linewidth=1.3)
+    for i, name, value, color, align in (
+        (0, "H", data.xi_h, COPPER, "left"),
+        (-1, "F", data.xi_f, INK, "right"),
+    ):
+        response.annotate(
+            rf"$\xi_{name}={value:.3f}$",
+            (x[i], value),
+            xytext=(4 if i == 0 else -4, 4),
+            textcoords="offset points",
+            color=color,
+            ha=align,
+        )
+    return fig
+
+
 def firing_figure(points: list[CurvePoint]) -> Figure:
     fig, jobs, hours = _panels(r"Firing cost $F$", (0, 0.30), [0, 0.1, 0.2, 0.3])
     x = [p.x for p in points]
@@ -184,4 +216,5 @@ def figures(curves: Curves) -> Iterator[tuple[str, Figure]]:
     yield "demand", demand_figure(curves.demand)
     yield "savings", savings_figure(curves.prices, curves.thresholds)
     yield "price", price_figure(curves.prices, curves.thresholds)
+    yield "weights", displacement_figure(curves.displacement)
     yield "firing", firing_figure(curves.firing)

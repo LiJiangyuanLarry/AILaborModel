@@ -19,7 +19,8 @@ def test_parameter_rows_follow_calibration(paper_data: tuple[TableData, Curves])
 @pytest.mark.parametrize(
     "name,nrows,ncols,anchor",
     [
-        ("matched", 5, 8, "0.8000 & 35.396 & 78.260 & 71.148"),
+        ("matched", 5, 6, "0.8000 & 35.396 & 78.260 & 71.148 & 37.964 & 38.241"),
+        ("matched_delay", 5, 4, "1.2567 & 38.000 & 0.000 & 0.046"),
         ("savings", 5, 5, "1.00 & 17.84 & 13.92 & 3.92 & 78.05"),
         ("adoption", 6, 6, "1.00 & 70.71 & 86.08 & 38.18 & 82.16 & 189.24"),
         ("retention", 4, 8, "0.80 & 5.0452 & 2.2600 & 2.0148"),

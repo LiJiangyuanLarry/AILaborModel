@@ -27,7 +27,13 @@ def collect() -> tuple[TableData, Curves]:
     thresholds = adoption.thresholds()
     extra = (comparisons.price_for_week(comparisons.demand_floor()), comparisons.price_for_week(38))
     prices = adoption.price_curve(thresholds, extra)
-    curves = Curves(prices, comparisons.demand_curve(prices), adoption.firing_curve(), thresholds)
+    curves = Curves(
+        prices,
+        comparisons.demand_curve(prices),
+        adoption.firing_curve(),
+        thresholds,
+        adoption.displacement(),
+    )
     return tables, curves
 
 
