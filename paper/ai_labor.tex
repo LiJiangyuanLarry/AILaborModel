@@ -263,18 +263,18 @@ We treat employment as divisible. An admissible employment policy consists of tw
 
 \section{Model Solution}\label{sec:solution}
 
-For a given AI price \(q\), we solve the firm's optimization problem in \eqref{eq:obj} and characterize its optimal employment, hours per worker, and AI purchases. Since the firm incurs no adjustment costs when varying hours and AI purchases, we first solve for these two inputs conditional on employment. We then use the marginal contribution of an additional worker to operating profit to determine the value of retaining that worker and derive the firm's hiring and firing boundaries.
+For a given AI price \(q\), we solve the firm's optimization problem in~\eqref{eq:obj}. We exploit the model's homogeneity to simplify the analysis. Holding employment fixed, we determine optimal hours per worker and AI purchases. We then use the resulting operating profit function to derive the firm's optimal employment policy.
 
-\subsection{Homogeneity and the HJB Equation}\label{sec:workload}
+\subsection{Homogeneity and the Employment Decision}\label{sec:workload}
 
-For tractability, it is helpful to parameterize the firm's operating costs as \(N[C(h)+q(S/N)]\) for \(N>0\), where \(S/N\) denotes AI purchases per employee. Given the revenue function in \eqref{eq:revenue-X} and proportional hiring and firing costs, both \(\Pi\) and \(V\) are homogeneous of degree one in \((X,N)\). Specifically, we write
+Suppose we multiply \(X\), \(N\), and \(S\) by a common positive factor, holding hours per worker fixed. Both revenue and operating costs in~\eqref{eq:pi} change by the same factor. Thus, maximized operating profit \(\Pi\) is homogeneous of degree one in \((X,N)\). Since \(X\) follows a geometric Brownian motion and hiring and firing costs are proportional, firm value \(V\) has the same property. For \(N>0\), we can therefore write
 \begin{equation}\label{eq:homogeneity}
   \Pi(X,N;q)=N\pi(y,q),\qquad
   V(X,N;q)=Nv(y,q),\qquad
   y\equiv\frac{X}{N},
 \end{equation}
 where \(\pi(y,q)\) and \(v(y,q)\) denote operating profit and firm value per employee, respectively.
-If the firm divided the \(\bar\ell X\) hours of labor implied by \eqref{eq:X} equally among its \(N\) employees, each would work \(\bar\ell y\) hours per week. We interpret \(y\) as the \emph{workload per employee}, measured in standard workweeks.
+If the firm divided the \(\bar\ell X\) hours of labor implied by \eqref{eq:X} equally among its \(N\) employees, each would work \(\bar\ell y\) hours per week. We interpret \(y\) as the \emph{workload per employee}.
 
 When the firm neither hires nor fires, employment declines at the quit rate \(\delta\). From \eqref{eq:X-dynamics} and \eqref{eq:homogeneity}, we obtain
 \begin{equation}\label{eq:y-dynamics}
@@ -282,7 +282,7 @@ When the firm neither hires nor fires, employment declines at the quit rate \(\d
 \end{equation}
 For a given \(X\), the firm would have to divide the same \(\bar\ell X\) hours of labor among fewer employees as workers quit. Quits therefore raise the expected growth rate of workload per employee from \(g\) to \(g+\delta\).
 
-The firm can reduce \(y\) by hiring workers, increase it by dismissing workers, or let it evolve according to \eqref{eq:y-dynamics}. To determine whether to adjust employment, the firm compares the marginal value of employment, \(V_N(X,N;q)\), with the costs of hiring and firing.\footnote{By homogeneity, we can write the marginal value of employment and the marginal operating profit as \(V_N(y,q)\) and \(\Pi_N(y,q)\), respectively.} In valuing an additional worker, the firm takes into account the effect on operating profits and future hiring and firing costs.
+The firm can reduce \(y\) by hiring workers, increase it by dismissing workers, or let it evolve according to \eqref{eq:y-dynamics}. To determine whether to adjust employment, the firm compares the marginal value of employment, \(V_N(X,N;q)\), with the costs of hiring and firing.\footnote{By homogeneity, we can write the marginal value of employment and the marginal operating profit as \(V_N(y,q)\) and \(\Pi_N(y,q)\), respectively.}
 
 At the margin, the firm gains \(V_N-H\) from hiring and \(-V_N-F\) from firing. Since the firm can adjust employment at any time, neither gain can be positive under an optimal policy. Using \eqref{eq:homogeneity}, we obtain
 \begin{equation}\label{eq:value-bounds}
@@ -290,30 +290,13 @@ At the margin, the firm gains \(V_N-H\) from hiring and \(-V_N-F\) from firing. 
 \end{equation}
 The firm fires only at the lower bound in~\eqref{eq:value-bounds} and hires only at the upper bound. When both inequalities are strict, the firm lets employment decline through quits.
 
-Since \(V\) is concave in \(N\), \(V_N\) is nondecreasing in \(y=X/N\) (Appendix~\ref{app:employment-hjb}). The inaction region is therefore an interval \((y_F(q),y_H(q))\). At the firing and hiring boundaries, we have the value-matching conditions \(V_N(y_F,q)=-F\) and \(V_N(y_H,q)=H\), respectively.
+Since \(V\) is concave in \(N\), \(V_N\) is nondecreasing in \(y=X/N\) (Appendix~\ref{app:employment-hjb}). The inaction region is therefore an interval \((y_F(q),y_H(q))\). We call \(y_F(q)\) the firing boundary and \(y_H(q)\) the hiring boundary.
 
-In the inaction region, the firm earns \(\pi(y,q)\) per employee and workload follows~\eqref{eq:y-dynamics}. Combining the Hamilton-Jacobi-Bellman (HJB) equation in this region with the conditions for firing and hiring, we obtain
-\begin{subequations}
-  \begin{equation}\label{eq:hjb}
-    \left\{
-      \begin{alignedat}{2}
-        v-yv_y &= -F, &\qquad & y\leq y_F(q),\\[3pt]
-        (r+\delta)v &= \pi+(g+\delta)yv_y+\tfrac12\sigma_z^2 y^2v_{yy},
-        && y_F(q)<y<y_H(q),\\[3pt]
-        v-yv_y &= H, && y\geq y_H(q).
-      \end{alignedat}
-    \right.
-  \end{equation}
-  Since the firm optimally chooses both boundaries, smooth pasting also requires \(\partial_y V_N=0\) at \(y_F\) and \(y_H\). Using \(\partial_y V_N=-yv_{yy}\), we obtain
-  \begin{equation}\label{eq:smooth-pasting}
-    v_{yy}(y_F(q),q)=v_{yy}(y_H(q),q)=0.
-  \end{equation}
-\end{subequations}
-Given \(\pi(y,q)\), we solve~\eqref{eq:hjb} and~\eqref{eq:smooth-pasting} jointly for \(v(y,q)\), \(y_F(q)\), and \(y_H(q)\).
+To value an additional employee, the firm must account for changes in operating profits and future adjustment costs. We first determine the employee's contribution to current operating profit, \(\Pi_N(y,q)\).
 
 \subsection{Optimal Working Hours and AI Purchases}
 
-We first solve the firm's operating problem. For \(0<q<\infty\), we use the homogeneity of \(G\) to write the maximization problem for \(\pi(y,q)\) as
+For \(0<q<\infty\), we use the homogeneity of \(G\) to write operating profit per employee as
 \begin{equation}\label{eq:pi-per-employee}
   \pi(y,q)=\max_{h\geq 0,\,s\geq 0}
   \left\{
@@ -354,9 +337,40 @@ We differentiate~\eqref{eq:hours-foc} and~\eqref{eq:inputs} with respect to \(\l
 \end{equation}
 As workload rises, the firm lengthens the workweek and purchases more AI services per employee. Longer hours raise the marginal cost of labor relative to that of AI, so the firm increases its AI-labor ratio. Thus \(s^*\) grows faster than \(h^*\).
 
+To express \(\Pi_N\) in terms of hours, we take \(L=Nh\) and \(S\) as the choice variables in~\eqref{eq:pi}. By the envelope theorem, we hold both inputs fixed as we vary \(N\). Only the labor cost \(NC(L/N)\) changes. Using~\eqref{eq:homogeneity}, we obtain
+\begin{equation}\label{eq:fixed}
+  \Pi_N(y,q)=\pi(y,q)-y\pi_y(y,q)=h^*\left[
+    \underbrace{C'(h^*)}_{\text{Marginal cost}}
+    -\underbrace{\frac{C(h^*)}{h^*}}_{\text{Average cost}}
+  \right].
+\end{equation}
+At the margin, the firm saves \(h^*C'(h^*)\) by shortening the workweek and pays \(C(h^*)\) for the new employee. The AI price affects \(\Pi_N\) only through \(h^*\).
+The firm can raise current operating profit by hiring when \(h^*>1\) and by firing when \(h^*<1\). With costless employment adjustment, the firm maintains a standard workweek (\(h^*=1\)).
+
 \subsection{Optimal Employment}\label{sec:statics}
 
-By~\eqref{eq:value-bounds}, the firm hires when the value of an additional employee reaches \(H\) and fires when it falls to \(-F\). For \(y_F<y<y_H\), we can express this value as
+With hiring and firing costs, the firm may retain an employee even when \(\Pi_N<0\). To determine when the firm hires or fires, we solve for the marginal value of employment \(V_N\).
+
+In the inaction region, the firm earns \(\pi(y,q)\) per employee and workload follows~\eqref{eq:y-dynamics}. The Hamilton--Jacobi--Bellman (HJB) equation for firm value per employee is
+\begin{equation}\label{eq:hjb}
+  (r+\delta)v=\pi+(g+\delta)yv_y+\tfrac12\sigma_z^2 y^2v_{yy},
+  \qquad y_F(q)<y<y_H(q).
+\end{equation}
+By~\eqref{eq:value-bounds} and~\eqref{eq:fixed}, \(V_N=v-yv_y\) and \(\Pi_N=\pi-y\pi_y\). Applying \(1-y\partial_y\) to~\eqref{eq:hjb}, we obtain
+\begin{subequations}\label{eq:marginal-problem}
+  \begin{equation}\label{eq:marginal-hjb}
+    (r+\delta)V_N
+    =\Pi_N+(g+\delta)y\,\partial_y V_N
+    +\tfrac12\sigma_z^2 y^2\partial_{yy}V_N,
+    \qquad y_F<y<y_H.
+  \end{equation}
+  The firm values an additional employee at \(-F\) in the firing region and at \(H\) in the hiring region. Value matching and smooth pasting therefore require
+  \begin{alignat}{2}
+    V_N(y_F,q)&=-F, &\qquad V_N(y_H,q)&=H, \label{eq:marginal-matching}\\
+    \partial_y V_N(y_F,q)&=0, &\qquad \partial_y V_N(y_H,q)&=0. \label{eq:marginal-pasting}
+  \end{alignat}
+\end{subequations}
+For any candidate boundaries \(y_F<y_H\), we solve~\eqref{eq:marginal-hjb} subject to~\eqref{eq:marginal-matching}. For \(y_F<y<y_H\), we obtain
 \begin{equation}\label{eq:value-position}
   \begin{aligned}
     V_N(y,q)
@@ -375,30 +389,7 @@ where \(\zeta\equiv\inf\{t\geq0:y_t\notin(y_F,y_H)\}\) is the first time workloa
 
 Until \(\zeta\), retaining an additional employee changes operating profit by \(\Pi_N(y_t,q)\) per unit of time. At \(y_H\), the firm hires one fewer worker and saves \(H\). At \(y_F\), it dismisses one more worker and pays \(F\). We discount both terms at \(r+\delta\) because, with quits at rate \(\delta\), a fraction \(e^{-\delta t}\) of the initial workforce remains at time \(t\leq\zeta\).
 
-To compute \(\Pi_N\), we apply the envelope theorem to~\eqref{eq:pi} and hold total labor input \(L\) and AI purchases \(S\) fixed. At the margin, the firm saves \(h^*C'(h^*)\) by shortening the workweek of its existing employees and pays \(C(h^*)\) for the new employee. Hence,
-\begin{equation}\label{eq:fixed}
-  \Pi_N(y,q)=h^*\left[
-    \underbrace{C'(h^*)}_{\text{Marginal cost}}
-    -\underbrace{\frac{C(h^*)}{h^*}}_{\text{Average cost}}
-  \right].
-\end{equation}
-The firm can raise current operating profit by hiring when \(h^*>1\) and by firing when \(h^*<1\). With costless employment adjustment, the firm maintains a standard workweek (\(h^*=1\)), at which marginal and average labor costs coincide.
-
-In~\eqref{eq:value-position}, both the time \(\zeta\) and the payoff at \(\zeta\) depend on \(y_F\) and \(y_H\). We therefore solve for \(V_N\) and the two boundaries jointly. Differentiating the HJB equation for total firm value with respect to employment and using homogeneity, we obtain
-\begin{subequations}\label{eq:marginal-problem}
-  \begin{equation}\label{eq:marginal-hjb}
-    (r+\delta)V_N
-    =\Pi_N+(g+\delta)y\,\partial_y V_N
-    +\tfrac12\sigma_z^2 y^2\partial_{yy}V_N,
-    \qquad y_F<y<y_H.
-  \end{equation}
-  Using \(V_N=v-yv_y\), we write the value-matching and smooth-pasting conditions in~\eqref{eq:hjb}--\eqref{eq:smooth-pasting} as
-  \begin{alignat}{2}
-    V_N(y_F,q)&=-F, &\qquad V_N(y_H,q)&=H, \label{eq:marginal-matching}\\
-    \partial_y V_N(y_F,q)&=0, &\qquad \partial_y V_N(y_H,q)&=0. \label{eq:marginal-pasting}
-  \end{alignat}
-\end{subequations}
-For any candidate pair of boundaries, we obtain the present value in~\eqref{eq:value-position} by solving~\eqref{eq:marginal-hjb} subject to~\eqref{eq:marginal-matching}. In Appendix~\ref{app:employment}, we use smooth pasting in~\eqref{eq:marginal-pasting} to derive two equations for \(y_F\) and \(y_H\). Given these boundaries, we recover \(v\) from~\eqref{eq:hjb}.
+Both the time \(\zeta\) and the payoff at \(\zeta\) depend on \(y_F\) and \(y_H\). In Appendix~\ref{app:boundary-equations}, we use the smooth-pasting conditions~\eqref{eq:marginal-pasting} to derive two equations for these boundaries. Once we have solved for \(y_F\), \(y_H\), and \(V_N\), we recover \(v\) from~\eqref{eq:hjb} (Appendix~\ref{app:verify}).
 
 \begin{figure}[H]
   \centering
@@ -1340,7 +1331,7 @@ In the absence of hiring and firing, \(\dd N_t/N_t=-\delta\,\dd t\). Applying It
 \begin{equation}\label{eq:bellman}
   rV\geq\Pi+gX V_X+\tfrac12\sigma_z^2 X^2 V_{XX}-\delta N V_N ,
 \end{equation}
-with equality in the inaction region. By \eqref{eq:homogeneity}, \(V_X=v_y\), \(V_{XX}=v_{yy}/N\), and \(V_N=v-yv_y\). In the inaction region, we substitute these derivatives into \eqref{eq:bellman} and divide by \(N\) to obtain the second line of \eqref{eq:hjb}. The firm can hire or dismiss \(\Delta N>0\) workers at once, so
+with equality in the inaction region. By \eqref{eq:homogeneity}, \(V_X=v_y\), \(V_{XX}=v_{yy}/N\), and \(V_N=v-yv_y\). In the inaction region, we substitute these derivatives into \eqref{eq:bellman} and divide by \(N\) to obtain~\eqref{eq:hjb}. The firm can hire or dismiss \(\Delta N>0\) workers at once, so
 \[
   V(X,N;q)\geq\max\{V(X,N+\Delta N;q)-H\Delta N,\,
   V(X,N-\Delta N;q)-F\Delta N\}
@@ -1353,6 +1344,16 @@ for \(\Delta N\leq N\). Letting \(\Delta N\downarrow0\) gives \eqref{eq:value-bo
   \right\}=0.
 \]
 We verify this inequality in Appendix~\ref{app:verify}.
+
+To express the free-boundary problem in terms of \(v\), we use~\eqref{eq:hjb} on \((y_F,y_H)\). In the firing and hiring regions, respectively, we have
+\[
+  v-yv_y=-F\quad\text{for }y\leq y_F,\qquad
+  v-yv_y=H\quad\text{for }y\geq y_H.
+\]
+Since \(\partial_y V_N=-yv_{yy}\), the smooth-pasting conditions in~\eqref{eq:marginal-pasting} are equivalent to
+\begin{equation}\label{eq:smooth-pasting}
+  v_{yy}(y_F(q),q)=v_{yy}(y_H(q),q)=0.
+\end{equation}
 
 \subsubsection{The marginal value of employment}\label{app:moments}
 
